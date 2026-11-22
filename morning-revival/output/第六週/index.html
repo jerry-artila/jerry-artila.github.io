@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 首頁 (經文) | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1 active">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <article class="reading-article">
+        <!-- Title Card -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="badge">第六週 經文匯總</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture" style="margin-top: 0.5rem; font-size: 0.9em; color: var(--text-muted);">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- 週一經文卡片 -->
+        <section id="sec-mon" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週一 經文</h3>
+            <a href="週一.html" class="daily-tag" style="margin-left: auto;" title="進入週一信息">進入 週一</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八11～12</span>
+              『到了一個地方，因爲太陽落了，就在那裏過夜；他〔雅各〕拾起那地方的一塊石頭枕在頭下，在那裏躺臥睡了。他夢見一個梯子立在地上，梯子的頂通着天，有神的使者在梯子上，上去下來。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週二經文卡片 -->
+        <section id="sec-tue" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週二 經文</h3>
+            <a href="週二.html" class="daily-tag" style="margin-left: auto;" title="進入週二信息">進入 週二</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八18</span>
+              『雅各清早起來，把所枕的石頭立作柱子，澆油在上面。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">創二八22</span>
+              『我所立爲柱子的石頭，也必作神的家…。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週三經文卡片 -->
+        <section id="sec-wed" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週三 經文</h3>
+            <a href="週三.html" class="daily-tag" style="margin-left: auto;" title="進入週三信息">進入 週三</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">彼前二5</span>
+              『〔你們〕也就像活石，被建造成爲屬靈的殿，成爲聖別的祭司體系，藉着耶穌基督獻上神所悅納的屬靈祭物。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">啓三12</span>
+              『得勝的，我要叫他在我神殿中作柱子，他也絕不再從那裏出去；我又要將我神的名，和我神城的名，（這城就是由天上從我神那裏降下來的新耶路撒冷，）並我的新名，都寫在他上面。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週四經文卡片 -->
+        <section id="sec-thu" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週四 經文</h3>
+            <a href="週四.html" class="daily-tag" style="margin-left: auto;" title="進入週四信息">進入 週四</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八18～19</span>
+              『雅各清早起來，把所枕的石頭立作柱子，澆油在上面。他就給那地方起名叫伯特利…。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週五經文卡片 -->
+        <section id="sec-fri" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週五 經文</h3>
+            <a href="週五.html" class="daily-tag" style="margin-left: auto;" title="進入週五信息">進入 週五</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八12</span>
+              『他〔雅各〕夢見一個梯子立在地上，梯子的頂通着天，有神的使者在梯子上，上去下來。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">約一51</span>
+              『〔耶穌〕又對他〔拿但業〕說，我實實在在的告訴你們，你們將要看見天開了，神的使者上去下來在人子身上。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週六經文卡片 -->
+        <section id="sec-sat" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週六 經文</h3>
+            <a href="週六.html" class="daily-tag" style="margin-left: auto;" title="進入週六信息">進入 週六</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">來四16</span>
+              『所以我們只管坦然無懼的來到施恩的寶座前，爲要受憐憫，得恩典，作應時的幫助。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">來十19</span>
+              『弟兄們，我們旣因耶穌的血，得以坦然進入至聖所。』
+            </div>
+          </div>
+        </section>
+
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

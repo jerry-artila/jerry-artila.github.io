@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 週五 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1 active">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第六週</span>
+            <span class="badge">週五</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八12</span>
+              『他〔雅各〕夢見一個梯子立在地上，梯子的頂通着天，有神的使者在梯子上，上去下來。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">約一51</span>
+              『〔耶穌〕又對他〔拿但業〕說，我實實在在的告訴你們，你們將要看見天開了，神的使者上去下來在人子身上。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              雅各的夢是基督的啓示，因爲基督這梯子乃是這夢的中心、焦點。這裏隨着這天梯有敞開的天、變化過的人、這人身上的膏油塗抹、以及用這人所建造神的家。今天的召會生活是雅各之夢完全的應驗，因爲召會生活是天的門，是柱子和梯子的所在地，也是使者升到天上報好消息，並降到地上帶來屬天之物的地方。伯特利就在召會生活這裏。我們是今日的伯特利。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              〔在約翰一章五十一節〕人子這名稱指明神不再只是神，祂也成了人。這啓示神不再只是在天上，祂也成了一個活在地上的人。梯子已經立在地上，因爲神已經成了人。…當主耶穌告訴拿但業說，他要看見使者上去下來在人子身上，拿但業必定立刻明白，這是雅各之夢的應驗。
+            </p>
+              <p class="content-paragraph">
+              雅各說到天的門，這指明天是敞開的，人有可能進入天裏面。換句話說，人有可能進入神裏面。…那條梯子是介於地和天之間，就是從人上到神那裏，從神下到人這裏一條垂直的路。在這梯子，這條垂直的路上面，乃是神所在之天的開口之處。這表徵有一條途徑，讓人可以來摸着神並接觸神。
+            </p>
+              <p class="content-paragraph">
+              在約翰十四章六節主說，『我就是道路…；若不藉着我，沒有人能到父那裏去。』祂不是水平的路，而是垂直的路，我們憑着祂並藉着祂，可以到神那裏去。作爲道路，祂乃是梯子。乃是祂將天帶到地上，也是祂將地聯於天。…祂是那條垂直的路，把神和人帶在一起，使天和地成爲一。
+            </p>
+              <p class="content-paragraph">
+              神建造的主要原則，乃是神被帶進我們裏面，我們被帶進神裏面。…祂成了肉體，就將神帶到人裏面。在那時以前，神從未在肉體裏，但是藉着主的成爲肉體，神就進到人裏面。…主帶着神下來之後，又帶着人上去。祂藉着成爲肉體將神帶到人裏面，然後又藉着死與復活，將人帶回到神裏面。
+            </p>
+              <p class="content-paragraph">
+              在約翰福音，有主的來和主的去。祂的來是祂的成爲肉體，祂的去是祂的死與復活。藉着祂的來，祂將神帶到人裏面；藉着祂的去，祂將人帶到神裏面。在七章三十三至三十四節，主告訴人，祂要去的地方，他們那時不能到；然而過了一些時間，在十四章二至六節，祂告訴祂的門徒，祂要接他們到祂那裏。祂所在的地方不是天，而是神自己。祂似乎是說，『我在父裏面，父乃是我所在的地方。我藉着我的成爲肉體將神帶給你們，然而現在我需要受死並復活。藉着我的死與復活，我要把你們帶到神裏面。到那時候，你們就會在我所在的地方。』
+            </p>
+              <p class="content-paragraph">
+              主的來與去，乃是神聖建造的過程。主的來把神帶到我們裏面，主的去把我--帶到神裏面。藉着祂的來和祂的去，祂將神與我們調和。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

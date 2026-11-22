@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 週二 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1 active">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第六週</span>
+            <span class="badge">週二</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八18</span>
+              『雅各清早起來，把所枕的石頭立作柱子，澆油在上面。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">創二八22</span>
+              『我所立爲柱子的石頭，也必作神的家…。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              雅各的夢是整本創世記中最緊要的點。（二八10 ～ 22。）…這夢最顯著的一面是石頭。雅各經過了長途的跋涉，疲倦而孤寂，拾起一塊石頭作枕頭，露天而睡。…首先，雅各把石頭作枕頭；其次，他把這石頭立作柱子。（18。）枕頭是爲着休息，柱子是爲着建造。…除了石頭、柱子和家（殿）之外，〔22，〕還有澆在石頭頂上的油。（18。）…因此，在這夢中有四個基本元素：石頭、柱子、家（殿）和油。這四項是組成聖經的基本因素。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              聖經中的石頭主要是爲着神的建造。當彼得第一次來到主面前，主把他的名字從西門改爲磯法，（約一 42，）說，『你是約翰的兒子西門，你要稱爲磯法。（磯法繙出來，就是彼得。）』約在三年之後，主問祂的門徒說，『人說人子是誰？』（太十六13。）彼得說，『你是基督，是活神的兒子。』主耶穌就對他說，『我還告訴你，你是彼得，我要把我的召會建造在這磐石上。』（16，18。）主說這話是題醒彼得，三年前把他的名字從西門改爲磯法的事。後來，彼得寫第一封書信時說，你們『也就像活石，被建造成爲屬靈的殿〔直譯，家〕』。（彼前二 5。）在這一節彼得題到石頭和殿（家）。在林前三章，保羅有同樣的觀念，他告訴哥林多信徒說，他們是神的建築。（9。）在十節保羅告訴我們，要謹慎怎樣建造。我們必須小心怎樣建造，並用甚麼來建造，因爲我們的工程要受到火的試驗。我們若用金、銀、寶石建造，我們的工程就存得住。所以我們看見，在三章，保羅也說到石頭是爲着神的建造。到了啓示錄，聖經的終結，我們看見一座用寶石建造的城。按照聖經的原則，城總是家（殿）的擴大。…在新耶路撒冷中沒有殿，因爲殿已經擴大成了一座城。那城是用寶石所建，擴大的家（殿）。聖經是何等的一貫！由聖經這些話我們看見，石頭是建造神家（殿）的材料。
+            </p>
+              <p class="content-paragraph">
+              神的家就是神的滿足、安息和彰顯。你住在怎樣的家裏，就顯出你是怎樣的人。你若是骯髒的人，就會有骯髒的家；你若是清潔的人，就會有清潔的家。…我們的家是我們的彰顯。…同樣，神的家也是神的彰顯。至終，祂的家要擴大成爲一座城，那城顯出來的樣子與神一樣。按照啓示錄四章二至三節，神顯出來的樣子好像碧玉；按照二十一章十一節，整座新耶路撒冷城顯出來的樣子也好像碧玉。這就是說，那城有神顯出來的樣子，而成了祂的彰顯。我們甚至可以說，這城就是神的擴大。
+            </p>
+              <p class="content-paragraph">
+              雖然石頭和家（殿）是最緊要的，但仍然需要油。在豫表裏，油表徵臨到人的神。神是三一的。父是源頭，子是流道，靈是臨到我們的流。雅各澆油在石頭上，表徵三一神流到了人。神是在天上，但祂已經澆灌到人身上。當三一神臨到人的時候，祂就使人成爲神的家（殿）。在油澆石頭以前，石頭僅僅是石頭；但在油澆石頭以後，石頭就成了神的家（殿）。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

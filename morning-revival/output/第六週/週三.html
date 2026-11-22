@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 週三 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1 active">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第六週</span>
+            <span class="badge">週三</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">彼前二5</span>
+              『〔你們〕也就像活石，被建造成爲屬靈的殿，成爲聖別的祭司體系，藉着耶穌基督獻上神所悅納的屬靈祭物。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">啓三12</span>
+              『得勝的，我要叫他在我神殿中作柱子，他也絕不再從那裏出去；我又要將我神的名，和我神城的名，（這城就是由天上從我神那裏降下來的新耶路撒冷，）並我的新名，都寫在他上面。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              雅各拾起一塊石頭，當作枕頭。…在我們得救以前，我們沒有安息。…我們沒有堅固的東西可抓住、支持或維持。雖然你也許是百萬富翁，但你的錢財不能支持你；相反的，錢財奪去你的平安和安息。我們無論男女老幼，在得救以前，都沒有堅固的支持。但有一天我們得救了，有件事情在我們深處發生；我們在深處所經歷的，產生了一樣東西，成了我們堅固的支持。在得救以後，我們也許有難處，但我們在裏面深處卻有把握，有一塊堅固的磐石，我們可安息在其上。這塊堅固的磐石就是基督那已經作到我們裏面的性情、元素。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              我們人是用地上的塵土造的。（創二 7。）羅馬九章指明我們是泥土器皿，不是石頭器皿。…我們人的生命，天然人的生命和所是，不能成爲我們的安息。無論我們受了多好的教育，得着多高的地位，只要我們裏面沒有神聖的性情，我們就不過是泥土。這種泥土不能作我們堅固的支持。我們沒有一個人尋得安息，直到我們得救的時候。在那一天，一種神聖、屬基督的東西，作到我們裏面，成了我們裏面堅固的支持。這是我們的安息，我們的枕頭。我們的枕頭就是那已經作到我們裏面的神聖元素，基督。當我們行走人生路程的時候，我們突然作了一個夢，在夢中基督自己作到我們裏面。基督的性情就是那已經作到我們泥土性情裏的磐石。因此，我們有一塊可以安枕的磐石。
+            </p>
+              <p class="content-paragraph">
+              我們的枕頭是石頭，是已經作到我們裏面的神聖元素，基督自己。…表面看來，在石頭上不能安息；但照着我們的經歷，這枕頭供給我們堅固的安息。這石頭不是客觀的基督，離我們很遠的基督；乃是作到我們裏面的基督，是我們可以安枕其上的主觀基督。這是那成爲我們經歷的基督，祂的神聖元素已經作到我們裏面。這位基督是我們人生的枕頭。
+            </p>
+              <p class="content-paragraph">
+              雅各夢醒以後，就把這塊石頭立作柱子。（創二八 18。）我們所安枕的石頭，必須成爲建造的材料。…現在我們已進入召會生活，領悟我們所安枕的石頭必須成爲柱子，也就是說，那塊石頭必須成爲神建造的材料。讚美主，我們已經得救，且在安息中。但神有沒有安息？除非我們把所安枕的石頭立起來，作爲祂建造的柱子，祂就不能有安息。神不會立起這柱子，必須我們來立。我們的枕石必須立作柱子。換句話說，我們對基督的經歷必須成爲柱子。
+            </p>
+              <p class="content-paragraph">
+              在進入召會生活以後，一天又一天，我們把我們對基督的經歷立作柱子。它不再只是枕頭，乃是柱子。這不僅是我們安息的問題，乃是神的建造爲着祂安息的問題。你所經歷的那基督，僅僅是你的安息呢，或者祂是爲着神家的建造材料？答案可由我們的經歷來證明。首先，我們安枕於基督，尋得了安息。至終，我們使我們對基督的經歷成爲柱子，成爲爲着神建造的材料。凡我們對基督所經歷的，必須成爲建造神家的材料。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

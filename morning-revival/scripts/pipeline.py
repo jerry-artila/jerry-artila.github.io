@@ -149,13 +149,13 @@ def parse_morning_revival_data(lines: list) -> dict:
             scripture = l.strip()
 
     # 2. 解析綱目結構 (Outline Parser)
-    # 綱目界於 【週   一】 與 "第X週 • 週一" 之間
+    # 綱目界於 【週   一】 與 "第X週 • 週一" (或 ■ / ・ / ‧) 之間
     outline_start = -1
     outline_end = -1
     for i, l in enumerate(lines):
         if ("【週" in l and "一" in l or re.match(r"^(第?壹大?點?)[、\s]", l)) and outline_start == -1:
             outline_start = i
-        if re.search(r"第[一二三四五六七八九十0-9]+週\s*•\s*週一", l) and outline_start != -1:
+        if re.search(r"第[一二三四五六七八九十0-9]+週\s*[•■・‧·]\s*週一", l) and outline_start != -1:
             outline_end = i
             break
 
@@ -273,7 +273,7 @@ def parse_morning_revival_data(lines: list) -> dict:
     day_indices = []
     for d in DAYS:
         for i, l in enumerate(lines):
-            if re.search(rf"{re.escape(week_str)}\s*•\s*{d}", l):
+            if re.search(rf"{re.escape(week_str)}\s*[•■・‧·]\s*{d}", l):
                 day_indices.append((d, i))
                 break
 
@@ -297,10 +297,10 @@ def parse_morning_revival_data(lines: list) -> dict:
         nourish_paras = []
         for l in nourish_lines:
             if not l: continue
-            m_verse = re.match(r"^([^\s『「]+?\d+[\d~節\-]*)\s*([『「].*[』」])$", l)
+            m_verse = re.match(r"^([^『「]+?\d+[\d~～節\-\s、，]*)\s*([『「].*[』」])$", l)
             if m_verse:
                 verses.append({
-                    "ref": m_verse.group(1).strip(),
+                    "ref": re.sub(r"\s+", "", m_verse.group(1).strip()),
                     "text": m_verse.group(2).strip()
                 })
             else:

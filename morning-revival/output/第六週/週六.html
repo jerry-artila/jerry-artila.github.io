@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 週六 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1 active">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第六週</span>
+            <span class="badge">週六</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">來四16</span>
+              『所以我們只管坦然無懼的來到施恩的寶座前，爲要受憐憫，得恩典，作應時的幫助。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">來十19</span>
+              『弟兄們，我們旣因耶穌的血，得以坦然進入至聖所。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              今天至聖所是在主耶穌所在的天上。（來九12，24。）當我們還在地上時，如何能進入？〔十19。〕祕訣就是希伯來四章十二節所說我們的靈。這位在天上的基督，現今也在我們的靈裏。（提後四22。）祂是那天梯，（創二八12，約一51，）將我們的靈聯於天，也將天帶到我們的靈裏。因此，我們一轉到靈裏，就進入了至聖所，在那裏與施恩寶座上的神相會。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              〔希伯來四章十六節所說〕施恩的寶座，毫無疑問，是指天上神的寶座。（啓四2。）神的寶座，對全宇宙是掌權的寶座，（但七9，啓五1，）神在其上掌權管理宇宙。這是神行政的寶座。但對我們信徒，卻成了施恩的寶座，由至聖所裏（來九3，5）見證櫃上（出二五17 ～ 21，羅三25）灑了基督寶血（利十六15，來九12）的平息座（施恩座）所表徵。神就是在這裏，與祂的百姓相會相交。（出二五21 ～ 22。）每當我們藉着基督的血，來到施恩的寶座前，我們就與神相會相交。
+            </p>
+              <p class="content-paragraph">
+              希伯來四章施恩的寶座，就是啓示錄四章掌權的寶座；這寶座到啓示錄二十二章一至二節，成了神和羔羊的寶座，從那裏流出一道生命水的河，明亮如水晶。…恩典是甚麼？恩典就是長着生命樹的那道河流。
+            </p>
+              <p class="content-paragraph">
+              施恩的寶座旣在諸天之上，…當我們還活在地上時，怎能來到這寶座前？祕訣就在希伯來四章十二節，那裏說到藉着神活而有功效的話，剖開我們的魂與靈。…那在天上坐在施恩寶座上的基督，（羅八34，）現今也在我們裏面，（10，）就是在我們的靈裏，（提後四22，）這靈就是神居住的所在。（弗二22。）基督旣在我們靈裏，父與那靈也必在我們靈裏。（約十四20，23，羅八16。）因此，三一神就在我們靈裏。伯特利是神的家，神的居所，也是天的門；在那裏基督是梯子，把地聯於天，並把天帶到地。（創二八12 ～ 17，約一51。）雖然施恩的寶座是在諸天之上，我們奇妙的基督卻把第三層天帶到我們靈裏，就是今天神地上居所的所在。…這位從神來到我們這裏的奇妙基督，已經完成並成就了這麼多的事，並且作了我們的創始者、使徒、大祭司，現今已經進入我們靈裏，使這靈成爲天的門。現在我們很容易來到施恩的寶座前，因爲寶座就在門內。施恩的寶座雖然是在諸天之上，但憑着基督並藉着基督，這寶座已經聯於我們的靈。
+            </p>
+              <p class="content-paragraph">
+              來到施恩的寶座前，完全是在靈裏的事。…我們若是屬魂的人，常常遊蕩在魂的曠野裏，就必定離至聖所很遠。我們的靈今天旣是神居住的所在，這靈就是天的門，在這裏基督是梯子，把我們這些在地上的人聯於天，並把天帶給我們。因此，每當我們轉到靈裏，就能進入天的門，藉着基督作天梯，摸着天上施恩的寶座。爲此我們需要神活的話，刺入我們的深處，把遊蕩的心思與靈分開。只要我們在靈裏，我們就有天的門；門內有施恩的寶座。…每當我們從深處呼喊『哦，主耶穌』，我們立刻就在至聖所裏，摸着施恩的寶座。我們何等需要摸着施恩的寶座！
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 週四 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1 active">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第六週</span>
+            <span class="badge">週四</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八18～19</span>
+              『雅各清早起來，把所枕的石頭立作柱子，澆油在上面。他就給那地方起名叫伯特利…。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              在大多數的基督徒中間沒有建造，因爲他們最多只有枕頭，並沒有柱子。在進入召會生活以前，我們也只有爲着我們安息的枕頭，但在進入召會生活後不久，我們把我們對基督的經歷立作柱子，使它成爲爲着神家有價值的材料。…枕頭很適合叫我們得安息，但神需要一個家來安息其中。這家如何能得建造？只有藉着我們的枕頭成爲柱子。我們首先有石頭，然後有建造。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              雅各不但把石頭立作柱子，他也澆油在石頭上面。（創二八18。）許多基督徒談論聖靈的浸。這事不需要談論得這麼多。只要你把枕頭立作柱子，油就會澆在上面。自從我們進入召會生活，把我們的枕頭立作柱子以後，我們對油有何等的經歷！何等聖靈的經歷！…我多次經歷聖靈的浸。當你的枕頭立起來，油就要澆灌下來。…這可以由我們的經歷來證明。當我們說，『主耶穌，我愛你，』我們也許有一點興奮；但是當我們進一步說，『主耶穌，我愛你的召會，』我們會興奮得幾乎不能克制自己。…我們爲甚麼談論召會這麼多？因爲我們越說到召會，我們就越興奮。…召會生活是最好的甜點，這甜點甚至比正餐更豐富。這就是爲甚麼召會的人喜歡說，『阿們，主，我愛你，我也愛召會。我是爲着基督與召會。我將自己獻給基督與召會。』枕頭立作柱子的時候，便完全受了浸。這纔是真正聖靈的浸。在約翰一章也有浸、石頭和雅各的夢。（33，42，51。）
+            </p>
+              <p class="content-paragraph">
+              油澆柱子以後，柱子就成了神的家。我們說，『主耶穌，我愛你，我也愛你的召會，』結果就是家。在我們進入召會生活以前，我們是個人主義者。但自從我們進入召會生活，並且見證我們是多麼愛召會，就發現甚麼時候我們搞個人主義，我們就失去了甜點…。甚麼時候你享受美妙的召會生活，你每天就都有甜點。
+            </p>
+              <p class="content-paragraph">
+              對基督真正的經歷，成了建造的材料，這建造的材料終結於神家的建造。在這裏神有安息和滿足，在這裏我們也有安息和滿足。雅各的夢第一次是應驗在以色列人被救出埃及，帳幕立起來的時候。那是神在人中間的第一個家，是雅各的夢第一次的應驗。帳幕指明神與人尋得了安息，指明神在地上的居所是神與人的滿足和安息。以色列人在美地建造聖殿之後，神在地上有了更堅固的家。然後在新約裏，召會是神的家。（提前三15。）至終，在新天新地，將有新耶路撒冷作神永遠的居所。（啓二一1 ～ 3。）在那裏神與我們要有永遠的安息，享受永遠的滿足。今天，我們都在雅各之夢的應驗中。我們不僅有石頭和柱子；我們也有家。事實上，我們就是家。（來三6。）這家是神性與人性的組成，是三一神與人的組成。在這裏有成爲神與人共同安息的家。現在我們不僅在這夢中，也在這夢的應驗中。感謝主給我們石頭、柱子、家和油。在召會生活中，這四樣東西我們都經歷了。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

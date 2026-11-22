@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第六週 • 週一 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1 active">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第六週</span>
+            <span class="badge">週一</span>
+          </div>
+          <h2 class="main-title">
+            伯特利的夢
+          </h2>
+          <p class="reading-scripture">讀經：創二八 10 ～ 22，約一 51</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創二八11～12</span>
+              『到了一個地方，因爲太陽落了，就在那裏過夜；他〔雅各〕拾起那地方的一塊石頭枕在頭下，在那裏躺臥睡了。他夢見一個梯子立在地上，梯子的頂通着天，有神的使者在梯子上，上去下來。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              由於抓奪而陷入麻煩的青年抓奪者雅各，在孤寂的旅途上作了一個夢。雅各所看見的是一個夢，還未成爲事實，因爲雅各仍是一個抓奪者。在他的深處，他可能還抓着以掃的腳跟。這樣一個抓奪者，怎能成爲神的家？這是不可能的。因此，在那時候，雅各的夢只是一個夢。…我們需要在屬靈生命中有夢。…每一個屬靈的異象都是一個夢。
+            </p>
+            <p class="content-paragraph">
+              夢的原則乃是，不可能的事在夢中發生在你身上。我們的得救是一個夢，那是我們屬靈生命中的第一個夢。…進入召會生活也是一個屬靈的夢。每一個進入召會生活的人都有過一個夢，在夢中不可能的事發生了。我喜歡這些屬天的夢。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              幾乎所有蒙召的人都能作見證，在他們得救以前，他們被迫受苦，忍受寂寞，並且在每樣人造的東西都變爲無有的環境中。按照他們的領會，一切人造的東西都是無用的，他們信靠神的創造，信靠神所造的東西。在這樣的時刻，屬天的夢就來了。
+            </p>
+              <p class="content-paragraph">
+              今天原則是一樣的。你若要另一個屬天的異象，你就必須受一些苦；…大多數屬天的異象是在你受苦或被苦待時臨到的。我所看見的異象，幾乎都是在受苦的時候臨到的。…在我們喜樂的時候，異象不常來；在我們受苦的時候，異象就來了。當我們正在美妙的召會生活中喜樂時，屬天的夢可能不會來。然而當我們受弟兄們、姊妹們、或長老們爲難時，夢就來了。…若沒有苦難，就不會有夢。然而每當我們許多人造的東西被剝奪，並且被帶到一個地方，只有神造的東西，也就是說，當我們與屬人的東西斷絕，而信靠屬神的東西，那時異象就來了。屬天的異象乃是這樣來的。
+            </p>
+              <p class="content-paragraph">
+              雅各在伯特利的夢不是出於他，乃是完全出於神。雅各已經失去一切，完全失望。他無望無家，然而…夢來了。這夢是甚麼？這夢就是異象，就是看見。在我們的經歷中，梯子在那裏，但我們沒有看見。現在我們有了視力，看見了一直在那裏的梯子。這就是雅各的夢的意義。
+            </p>
+              <p class="content-paragraph">
+              每一個屬靈的經歷都是一個夢。…進到召會生活是一個夢，認識召會的實行也是一個夢。許多時候我們說，『天哪，這個經歷真好！這必是個夢。我得了怎樣的夢！』我們的夢越多越好，因爲夢越多，我們接觸並享受那梯子也越多。
+            </p>
+              <p class="content-paragraph">
+              每一個屬靈的夢的中心總是基督這梯子，祂是那將天帶到地，並將地聯於天的一位。每當我們裏面深處覺得被帶到天上，並且聯於天，與天成爲一，天也與我們成爲一，那就是對基督的經歷。…正確生命的經歷乃是夢見基督這天梯，已經立在地上，並且將我們帶到天上。不要想去勝過罪，或克服輭弱。當你接觸這梯子，你就在天上，天就是你的。在天和地，地和天之間會有許多交通。你要得着你所需要的，一切消極的事物都要在你腳下。這就是經歷基督作天梯。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>
