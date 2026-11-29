@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第七週 • 週五 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1 active">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第七週</span>
+            <span class="badge">週五</span>
+          </div>
+          <h2 class="main-title">
+            蒙揀選、受對付、被破碎
+          </h2>
+          <p class="reading-scripture">讀經：創二五22～23，三一38～41，三二22～32，三四30</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">約七38</span>
+              『信入我的人，就如經上所說，從他腹中要流出活水的江河來。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">林後四12</span>
+              『這樣，死是在我們身上發動，生命卻在你們身上發動。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              沒有一個人能乾乾淨淨的流露神的生命，除非他這個人被破碎。所以，我們題到流露神生命的時候，必須注意我們這個人的破碎。保羅在加拉太二章二十節…所說的『同釘十字架；…不再是我』，從經歷來說，就是被破碎。只有破碎過的人，纔能經歷二十節的同釘十字架，和不再是我。這節又說，『乃是基督在我裏面活着，』這就是生命的流露。基督從我身上出去，就是生命從我身上流露出去。
+            </p>
+            <p class="content-paragraph">
+              『死是在我們身上發動…。』（林後四12。）那個死就是殺死，就是我們的被破碎。我們這個人被破碎越多，神的生命從我們身上出去的就越多。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              人破碎了，人纔能供應生命。…生命是在聖靈中，住在我們的靈裏，…所以生命要從靈裏出來，人的魂和身體都得受對付，被破碎。…魂裏的東西就是人的思想、人的情感、人的意志。這三者都是非常難破碎、難對付的。魂總歸是包圍着靈，遮蔽着靈；靈要從人裏面出來，人的魂總得破碎，總得被對付。若不然，人裏面的那個生命，無法從靈裏流露出來。
+            </p>
+              <p class="content-paragraph">
+              甚麼叫作人的魂，或者人的己被破碎呢？破碎不是說，你沒有思想了，沒有意志了，沒有情感了。你的思想、意志、情感還是有的，只不過都被折服、屈服下來，都受了對付。…一個讓靈出來的人，乃是把他的己，把他的思想、意志、情感屈服下來，擺在靈的管治之下，讓靈作主的人。
+            </p>
+              <p class="content-paragraph">
+              你每一次碰到事情的時候，是思想先來呢，還是靈先來？是情感先來呢，還是靈先來？你讓誰先來，就是讓誰作主。…思想出來，就代表你這個人，而不是代表生命。靈先出來，就叫你的思想被破碎，被扣下，被拒絕。…〔你〕把思想擺在靈之下，讓靈掌權，這個靈裏的生命就出去了。
+            </p>
+              <p class="content-paragraph">
+              某位弟兄遇見一件很艱難的事；當你聽到的時候，不要讓你的情感先出來，這出來的定規代表你這個人。雖然你是個粗野無羈的人，你還得把你的己勒牢，讓靈出來碰這件事。…不敢用自己的情感，不敢用自己的意志，不敢用自己的心思，而是把這些擺在靈之下，讓靈出來。
+            </p>
+              <p class="content-paragraph">
+              你碰到一件事，光是用心思想它，那一個是思想。…或者你聽到一件傷心的事，你的情感就像無羈之馬出來亂跑；你如果要流露生命，就該勒住這匹情感的馬，回到你裏面，用你最裏面的靈感覺這件傷心的事。你這樣來感覺，就是你在運用靈。一個意志強的人，甚麼事一定規就定規了，沒有法子改動。這一個只能代表意志強的人，不能代表神。甚麼叫作讓靈先來呢？就是當你碰到一件事的時候，先讓裏面的靈來感覺。如果這樣，生命定規從你身上出去。
+            </p>
+              <p class="content-paragraph">
+              我們要讓主的生命從我們身上出去，就得學習與主有交通，學習魂被折服，學習在每一件事上讓靈作主，讓靈掌權。無論是作長老的弟兄也罷，作執事的弟兄姊妹也罷，是探望的也罷，是傳福音的也罷，都得學習運用靈，學習折服我們的思想，折服我們的情感，折服我們的意志，用我們的靈在一切活動上摸一切事。如此一來，主的生命就能流露出去。不是作得規矩就可以了，乃是運用靈，生命纔能從我們身上出去。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

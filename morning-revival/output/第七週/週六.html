@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第七週 • 週六 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1 active">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第七週</span>
+            <span class="badge">週六</span>
+          </div>
+          <h2 class="main-title">
+            蒙揀選、受對付、被破碎
+          </h2>
+          <p class="reading-scripture">讀經：創二五22～23，三一38～41，三二22～32，三四30</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">可十四3</span>
+              『耶穌…坐席的時候，有一個女人，拿着一玉瓶至貴的眞哪噠香膏來，打破玉瓶，把膏澆在祂的頭上。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">約十二3</span>
+              『那時，馬利亞就拿着一磅至貴的眞哪噠香膏，抹耶穌的腳，又用自己的頭髮去擦祂的腳，屋裏就滿了膏的香氣。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              要叫召會得建造，就不能不題起…破碎的問題。…你破碎了一點，我也破碎了一點，你我纔能建造在一起。你看種樹的人，他們要把兩棵樹接在一起，也得把兩邊的樹枝都割破一點，然後再將它們接在一起，纏裹起來，經過了一段時間，它們纔能長在一起。…再如人要建造一所房屋，所有的木料也多多少少總要經過鋸、砍、刨、削，纔能互相釘接起來。照樣，在召會的建造裏，我們天然的每一點也都得經過破碎，纔能和別人聯在一起。無論是我們的幹才，我們的眼光，還是我們的熱心，凡是天然的都是不合用的，都得經過破碎，然後纔能被建造。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              聖經告訴我們，有真哪噠香膏。〔約十二3。〕…實實在在是屬靈的。但是玉瓶不打破，真哪噠香膏就不能出來。希奇！許多人還在欣賞玉瓶，…許多人還以爲他外面的人比裏面的人更可寶貴。…你寶貴你的聰明，以爲你自己是了不起的人；他寶貴他的情感，以爲他自己是了不起的人；…〔然而〕我們乃是要聞着香膏的人。外面的不破碎，裏面的就出不來；這樣，不只我們自己沒有路走，並且連召會也沒有路走。
+            </p>
+              <p class="content-paragraph">
+              外面的人被破碎，就是使你所有外面的事只到外面爲止，而裏面的人能一直繼續的活在神面前。許多人的難處，就是他外面的人和裏面的人是聯合在一起的。…在沒有被破碎的人身上，外面的人能影響裏面的人。在被破碎的人身上，外面的人不能影響裏面的人。…外面的人和裏面的人分開，那就外面的事只能影響外面的人，外面的事就不影響裏面的人。因爲外面的人和裏面的人已經分開，所有的擾亂都到此爲止，不得進去。你能用你外面的人和人談話，你還能用你裏面的人和神交通。…你能用你外面的人去辦事、去勞碌、去與世界形形色色的東西接觸，但是所有的都到此爲止，你裏面的人不受影響，你仍然活在神面前，你旣然沒有出去過，所以也不必回來。…或者有的作父母的人，他外面的人是在帶着小孩子笑，帶着小孩子玩，帶着小孩子說；等一等一有屬靈的事，立刻可以將他裏面的人送出去，他那個裏面的人從來沒有離開過神。我們外面的人和裏面的人分開，與我們的工作和生命都有極重大的關係。因爲只有這樣，纔能使我們繼續不斷的作工，而不必回到神面前來。
+            </p>
+              <p class="content-paragraph">
+              人的靈能不能使用，是根據於神的兩個工作：一個工作是要破碎我們外面的人，另外一個工作是要把我們的靈和魂分開，或者說要把我們裏面的人和我們外面的人分開。…外面的人的破碎，是藉着聖靈的管治；外面的人和裏面的人的分開，是藉着聖靈的啓示。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

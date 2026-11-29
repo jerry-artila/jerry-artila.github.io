@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第七週 • 週一 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1 active">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第七週</span>
+            <span class="badge">週一</span>
+          </div>
+          <h2 class="main-title">
+            蒙揀選、受對付、被破碎
+          </h2>
+          <p class="reading-scripture">讀經：創二五22～23，三一38～41，三二22～32，三四30</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">弗一4</span>
+              『就如祂在創立世界以前，在基督裏揀選了我們，使我們在愛裏，在祂面前，成爲聖別、沒有瑕疵。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">羅九11</span>
+              『雙子還沒有生下來，善惡也沒有作出來，（只因要堅定神揀選人的旨意，不是本於行爲，乃是本於那呼召人的。）』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              在雅各身上我們看見神的揀選，就是雅各蒙揀選的事。（創二五21～26，彼前二9。）…雖然我們可以站在神的話上說，『我知道我已經蒙神揀選，因爲聖經這樣告訴我。』但我還要問一個問題：我們怎樣從經歷中知道我們已經蒙神揀選？從我們無法逃開神這個事實，我們就知道自己是蒙揀選的。在我已過五十年的基督徒生活裏，我多次想要從主逃開，…我雖然想要跑開，但跑不成。…我們都已進了圈套，無法逃脫。這是有力的證明，我們已經蒙神揀選了。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              我們像雅各一樣，也是在出生之前蒙揀選的。在已過的永遠裏，在神還未開始創造任何東西之前，祂就揀選了我們。…甚至在創立世界以前，神就注意我們，在已過的永遠裏揀選了我們。…雅各這個頑皮的人，抓腳跟的人，抓奪的人，蒙了神的揀選。這決定了他的將來。神的揀選是雅各一生的起源和開始。不要以爲你是偶然得救的。不，我們的得救乃是神揀選的完成。…我們蒙神揀選是照着祂的豫知。（彼前一2，羅八29。）…在我們出生之前，神就豫先知道我們。
+            </p>
+              <p class="content-paragraph">
+              雅各不是本於自己的奮鬭蒙神揀選的。（創二五22～23，26。）同樣，我們蒙揀選也不是照着我們的掙扎。雅各有些愚笨。…他若知道已經蒙了揀選，就無須掙扎了，他可以告訴以掃說，『以掃，你可以先出去。不管誰先出去，我已經蒙揀選了。不管你怎樣快，我怎樣慢，長子的名分是我的，因爲我已經蒙了揀選。』但由於雅各沒有這種啓示，所以他掙扎。
+            </p>
+              <p class="content-paragraph">
+              神的揀選也在於神的憐憫。（羅九14～16。）神對摩西說，『我要向誰施憐憫，就向誰施憐憫；要對誰動憐恤，就對誰動憐恤。』（15。）我們都是神憐憫的對象。我們何等感謝祂，祂已憐憫了我們！『這不在於那定意的，也不在於那奔跑的，只在於那施憐憫的神。』（16。）…神的揀選也在於祂的恩典。（十一5。）…恩典是神的一些東西作到我們裏面。…當神作到我們裏面時，那就是恩典。我們不僅是神憐憫的對象，我們更是祂恩典的對象。我們是在神的憐憫之下，而祂的恩典乃是在我們的裏面。…我能作見證，我是在神的憐憫之下，而在我裏面有神的恩典。這都是由於神的揀選。…我們都能作見證，雖然我們極其可憐悲慘，神卻來施憐憫，我們就悔改了。就在那時，有個神聖的東西—神的恩典—作到我們裏面。現在我們不僅在神的憐憫之下，我們也得着了祂的恩典，就是那是靈的基督這活的人位在我們裏面。
+            </p>
+              <p class="content-paragraph">
+              神在已過的永遠裏揀選了我們，接着就是祂的豫定。（八29，弗一5。）豫定這辭的意義不容易解釋。按照希臘文，意思是豫先標出。神已把我們豫先標出。在我們出生之前，神已豫見並豫知我們。我們不僅在已過的永遠裏蒙神揀選；我們也被豫先標出，如今祂的標記在我們身上，甚至天使也知道我們已被豫先標出。因此，豫定的意思是神已經豫先標出我們，爲着一種定命—作祂的兒子。祂已經揀選並豫定我們，得兒子的名分。（4～5。）
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>
