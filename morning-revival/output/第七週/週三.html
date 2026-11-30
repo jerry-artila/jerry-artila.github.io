@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第七週 • 週三 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1 active">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第七週</span>
+            <span class="badge">週三</span>
+          </div>
+          <h2 class="main-title">
+            蒙揀選、受對付、被破碎
+          </h2>
+          <p class="reading-scripture">讀經：創二五22～23，三一38～41，三二22～32，三四30</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">來十二11</span>
+              『一切的管教，當時固然不覺得喜樂，反覺得愁苦；後來卻給那藉此受過操練的人，結出平安的義果。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">羅八28</span>
+              『還有，我們曉得萬有都互相効力，叫愛神的人得益處，就是按祂旨意被召的人。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              我們所說聖靈的管治，並不是指着聖靈在我們裏面管治我們說的，那是聖靈在我們裏面作膏油所作的。聖靈的管治，乃是指着聖靈在我們外面的環境中，安排一切人、事、物，藉以管治我們說的。
+            </p>
+            <p class="content-paragraph">
+              聖靈的管治，到最終總是叫我們這個人被拆毀、被破碎、被磨掉。神就是藉着聖靈的管治，把我們的舊造完全拆毀，好叫祂新造的成分，能在我們裏面建造起來。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              當我們讀創世記二十五、二十七及二十八章，我們就看見神主宰的手在雅各身上，爲要變化他。然而，那時雅各並不知道他是在神的變化之下。他只知道他哥哥的粗魯和懷恨，他母親的聰明，他父親的簡單。實際上他是天天在神的對付之下，沒有一天浪費。他所碰到的每個人，他所遭遇的每件事，都是對付。雅各的確代表我們屬靈生命變化的一面。
+            </p>
+              <p class="content-paragraph">
+              讀了雅各的故事，我完全信服神對付的手。…每件事都在神主宰的手下，作爲使我得益處的對付。我需要這一切對付。…主知道我們需要怎樣的妻子、丈夫、兒女、女婿、媳婦以及孫子。沒有一件事是偶然的，每件事都已豫先安排好，並且照神的計畫和程序進行。…一切都準時發生。至終，我們要說，『父阿，爲着你主宰的手，我感謝你。爲着你的對付，你的豫先安排，你所作的每件事，我感謝你。現在我知道，一切都在你的主宰之下。我不過是在你手下蒙揀選的雅各。』
+            </p>
+              <p class="content-paragraph">
+              從頭一天直到末一天，神的手一直在雅各身上。我們該何等感謝讚美主！…神藉着各樣的人和環境來對付我們。…沒有例外，在我們生活中的每一個人，都是神用來變化我們的。
+            </p>
+              <p class="content-paragraph">
+              如果我們領悟我們是神所呼召的人，現今在經歷祂變化的過程，我們就必須領悟每件事都是神的手，…我們不該信靠任何人，但我們該感謝主，在我們環境中的每個人都在神主宰的手下，叫我們得益處。…我們不該信靠任何人，也不該責怪任何人。無論我們的舅父誠實不誠實，我們仍必須說，『讚美主。神是主宰的。…爲着我的變化，甚至我那不可信靠的舅父，也在神的手中。』我們都需要看見這點，並知道在我們的環境中沒有一樣是可信靠的。不要信靠任何事、任何人或任何物。在我們環境中的每件事和每個人，都是神的主宰所用來變化我們的工具。爲着你的變化，你若需要一個誠實人，神會給你一個誠實人。但我們多半需要一個拉班，以及像拉班兒子們那樣的表兄弟。不要抱怨，倒要爲每個人感謝神，說，『主，我爲着所有的表兄弟感謝你。我也爲着我的舅父，甚至爲着我的輭弱感謝你。』讚美主，卽使是我們的輭弱，也是神用來變化我們的憑藉。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

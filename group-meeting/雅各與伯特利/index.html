@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="sepia">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>雅各與伯特利</title>
+  <meta name="description" content="雅各與伯特利 - 職事文摘。手機閱讀體驗最佳化，支援 22px / 26px / 30px 字級切換、漢堡選單目錄導航。">
+  <style>
+    :root {
+      --bg-color: #f7f4ee;
+      --card-bg: #ffffff;
+      --text-color: #2c2825;
+      --text-muted: #736b63;
+      --accent-color: #215a36;
+      --accent-light: rgba(33, 90, 54, 0.08);
+      --border-color: #e4ddd2;
+      --header-bg: rgba(247, 244, 238, 0.94);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+      
+      --font-size-base: 22px;
+      --line-height-base: 1.68;
+      --container-max-width: 760px;
+      --header-height: 58px;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #fbfbfb;
+      --card-bg: #ffffff;
+      --text-color: #1f2328;
+      --text-muted: #656d76;
+      --accent-color: #27673e;
+      --accent-light: rgba(39, 103, 62, 0.08);
+      --border-color: #e2e4e8;
+      --header-bg: rgba(251, 251, 251, 0.94);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #16171a;
+      --card-bg: #202226;
+      --text-color: #e3e6eb;
+      --text-muted: #959da8;
+      --accent-color: #68b984;
+      --accent-light: rgba(104, 185, 132, 0.16);
+      --border-color: #31353d;
+      --header-bg: rgba(22, 23, 26, 0.94);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--accent-color);
+      z-index: 1001;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Sticky Header */
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      padding-top: env(safe-area-inset-top, 0px);
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: max(16px, env(safe-area-inset-left, 16px));
+      padding-right: max(16px, env(safe-area-inset-right, 16px));
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 42vw;
+      text-align: center;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-color);
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      height: 38px;
+      min-width: 38px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hamburger-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .font-toggle-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    /* Main Container */
+    .article-container {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Mode Switch Tabs (全文 / 摘要) */
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      background: var(--card-bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-color);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab:not(.active):hover {
+      background: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    /* Article Header */
+    .article-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .article-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      background-color: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .article-title {
+      font-size: calc(var(--font-size-base) * 1.6);
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--text-color);
+      margin-bottom: 12px;
+    }
+
+    .article-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Headings */
+    h2.section-title {
+      font-size: calc(var(--font-size-base) * 1.28);
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-top: 2.6rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1.5px solid var(--border-color);
+      scroll-margin-top: calc(var(--header-height) + 16px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2.section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.1em;
+      background: var(--accent-color);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Text Paragraphs & Lists */
+    p {
+      margin-bottom: 1.25rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      text-wrap: pretty;
+      letter-spacing: 0.02em;
+    }
+
+    ul.summary-list, ol.summary-list {
+      margin: 0.8rem 0 1.5rem 0;
+      padding-left: 1.4em;
+    }
+
+    ul.summary-list li, ol.summary-list li {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-height: var(--line-height-base);
+    }
+
+    ul.summary-list li strong, ol.summary-list li strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* Lead Quote Box */
+    .lead-box {
+      margin: 1.6rem 0;
+      padding: 16px 20px;
+      background-color: var(--card-bg);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 10px 10px 0;
+      box-shadow: var(--shadow-sm);
+      font-size: calc(var(--font-size-base) * 1.02);
+      color: var(--text-color);
+      line-height: 1.65;
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .lead-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reference-box {
+      margin-top: 3rem;
+      padding: 18px;
+      background: var(--card-bg);
+      border: 1px dashed var(--accent-color);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* Drawer / Off-canvas Menu */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 82%;
+      max-width: 380px;
+      height: 100vh;
+      background: var(--bg-color);
+      z-index: 2001;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      padding-top: max(20px, env(safe-area-inset-top, 20px));
+      padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .drawer-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .drawer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .drawer-controls-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-toc-list {
+      list-style: none;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 6px;
+    }
+
+    .drawer-toc-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .drawer-toc-list::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .toc-item {
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 10px 12px;
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover, .toc-link:active {
+      background: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    /* Floating Back to Top Button */
+    .fab-top {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom, 24px));
+      right: max(20px, env(safe-area-inset-right, 20px));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 900;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease;
+    }
+
+    .fab-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fab-top:active {
+      transform: scale(0.92);
+    }
+
+    .fab-top svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Bottom Nav Bar between chapters / home */
+    .footer-nav {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-card-btn {
+      flex: 1;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .nav-card-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menuBtn" class="icon-btn hamburger-btn" aria-label="打開目錄" title="章節目錄">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+      <a href="../index.html" class="icon-btn" title="回總目錄" style="text-decoration:none;">首頁</a>
+    </div>
+
+    <div class="header-title" title="雅各與伯特利">雅各與伯特利</div>
+
+    <div class="header-right">
+      <!-- 循環字級按鈕 (22px -> 26px -> 30px) -->
+      <button id="fontSizeBtn" class="icon-btn font-toggle-btn" aria-label="切換字體大小" title="點擊切換 22px / 26px / 30px">
+        22px
+      </button>
+
+      <!-- 主題切換按鈕 -->
+      <button id="themeBtn" class="icon-btn" aria-label="切換主題模式" title="切換閱讀色彩模式">
+        <span id="themeIcon">🌓</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side Navigation Drawer (Hamburger Menu) -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <nav id="drawer" class="drawer" aria-label="文章目錄">
+    <div class="drawer-header">
+      <div class="drawer-title">📖 章節目錄</div>
+      <button id="closeDrawerBtn" class="close-btn" aria-label="關閉目錄">&times;</button>
+    </div>
+    <div class="drawer-controls">
+      <span class="drawer-controls-label">字級切換：</span>
+      <button id="drawerFontCycleBtn" class="icon-btn font-toggle-btn" style="height:32px; padding:0 12px;">
+        目前：22px (點擊切換)
+      </button>
+    </div>
+    <ul class="drawer-toc-list">
+      <li class="toc-item"><a href="#sec-intro" class="toc-link">引言：雅各的夢與新約蒙恩者的經歷</a></li>
+      <li class="toc-item"><a href="#sec-grasping" class="toc-link">一、抓奪祝福，被迫離家</a></li>
+      <li class="toc-item"><a href="#sec-appearing" class="toc-link">二、神向雅各的顯現</a></li>
+      <li class="toc-item"><a href="#sec-bethel-house" class="toc-link">三、伯特利說出神家的故事</a></li>
+      <li class="toc-item"><a href="#sec-promise-vow" class="toc-link">四、神的應許與雅各的許願</a></li>
+      <li class="toc-item"><a href="#sec-dealing" class="toc-link">五、雅各的抓奪與神的對付</a></li>
+      <li class="toc-item"><a href="#sec-arise-bethel" class="toc-link">六、『起來，上伯特利去』</a></li>
+      <li class="toc-item"><a href="#sec-dwelling-place" class="toc-link">七、顧到神的居所</a></li>
+      <li class="toc-item"><a href="#sec-reference" class="toc-link">參讀書目</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Article -->
+  <main class="article-container">
+    <article>
+      <!-- 全文 / 摘要 切換按鈕 -->
+      <div class="mode-tabs" aria-label="閱讀版本切換">
+        <a href="index.html" class="mode-tab active">📖 閱讀全文</a>
+        <a href="摘要.html" class="mode-tab">📋 綱要摘要</a>
+      </div>
+
+      <header class="article-header">
+        <span class="article-tag">生命篇 · 職事文摘 第十一卷·第三期</span>
+        <h1 class="article-title">雅各與伯特利</h1>
+        <div class="article-meta">
+          <span>出處：《職事文摘》生命</span>
+          <span>適合手機閱讀體驗</span>
+        </div>
+      </header>
+
+      <!-- Section: 引言 -->
+      <section id="sec-intro">
+        <div class="lead-box">
+          <p>雅各的夢乃是神目標的夢，也就是伯特利的夢，神家的夢。我們要從舊約雅各的故事，來看新約蒙恩者的經歷。神在新約中所啟示的每一項真理，在舊約都有一幅圖畫。雖然新約說到許多蒙恩者的情形，但我們若沒有雅各的經歷，不明白雅各一生的故事，就很難對自己一生的經歷有一個完全的看見。雅各就像我們的照片和返照。神在他身上所有的帶領和工作，完全描繪出我們蒙恩的故事。</p>
+        </div>
+      </section>
+
+      <!-- Section: 一、抓奪祝福，被迫離家 -->
+      <section id="sec-grasping">
+        <h2 class="section-title">抓奪祝福，被迫離家</h2>
+        <p>神主宰的安排了雅各一生的環境和境遇。當雅各和以掃還在母腹中，雅各就爭奪要先出生。（創二五22～26。）雅各很狡猾，似乎說，『我們都在母腹中，誰先出去，誰就是頭生的，有長子名分。我絕不失去長子名分。』所以雅各開始爭鬪。在神的主宰下，雅各有聰明的頭腦，卻沒有強壯的身體。以掃剛好相反，雖然不很聰明，但身體強壯，就打敗了弟弟，不讓他先出生。因此，雅各在出生之前，就被以掃打敗，生為次子。</p>
+        <p>從此以後，雅各在家中所思所想，就是如何從哥哥以掃手中得到長子名分。直到有一天，他的哥哥以掃從田野打獵回來累昏了。雅各特意在他回來時，煮了紅湯。於是以掃就對雅各說，『求你給我一些紅湯喝。』（30。）雅各說，『你先把長子的名分賣給我罷。』（31。）以掃疲乏得很，就隨便答應說，『我現在快死了，這長子的名分對我有甚麼用？』（32。）以掃就對雅各起誓，把長子的名分賣給了他。</p>
+        <p>聖經記載：『以掃善於打獵，常在田野；雅各為人安靜，常在帳棚裏。以撒愛以掃，因為常喫他的野味；利百加卻愛雅各。』（創二五27～28。）由此可見，以掃是野蠻的，天天拿着器械去打獵；以掃得父親的喜愛，因為常喫他打的野味。而雅各是文雅的，常在帳棚裏，很得母親的喜愛。雅各表面文雅，但心裏狡猾陰險。</p>
+        <p>當他們的父親年老時，雅各在母親的幫助下，穿上以掃的衣服，拿了羊羔作成的美味，利用父親年老眼花的弱點，騙取了父親給長子的祝福。（二七1～29。）以掃是個野蠻的人，看見雅各狡猾的騙得父親的祝福，就怨恨雅各，想殺了他。他心裏說，『為我父親居喪的日子近了，到那時候，我要殺我的弟弟雅各。』（41。）雅各實在聰明，也實在詭詐。但是他的聰明和詭詐，至終卻迫使他必須離家，逃避哥哥以掃的憤恨和殺意。</p>
+      </section>
+
+      <!-- Section: 二、神向雅各的顯現 -->
+      <section id="sec-appearing">
+        <h2 class="section-title">神向雅各的顯現</h2>
+        <p>雅各被迫離開家人，從別是巴往哈蘭走去。（二八10。）上古時代長途旅行既不方便又有危險，從別是巴到利百加哥哥拉班所住之地，是一段漫長的旅途。雅各成了一個孤單無助的流浪者。他到了一個地方，由於太陽落了，便拾起一塊石頭枕在頭下，在那裏躺臥而睡。雅各流落到露宿曠野，相信他裏面的淒涼實不堪言。他被迫離開愛他的父母，孤獨的飄流到遠方。</p>
+        <p>正當雅各這樣淒涼、受苦且孤單的時候，神在夢中向他顯現。這個顯現是一個重大的關鍵。雅各睡醒後說，『耶和華真在這地方，我竟不知道。…這地方何等可畏！這不是別的，乃是神的家，也是天的門。』（16～17。）雅各知道這是一個特別的夢。他醒過來後，就給那地方起名叫伯特利。（19。）</p>
+      </section>
+
+      <!-- Section: 三、伯特利說出神家的故事 -->
+      <section id="sec-bethel-house">
+        <h2 class="section-title">伯特利說出神家的故事</h2>
+        <p>雅各與伯特利的特別關係是開始於此，而伯特利在聖經中也有其特別的地位。按原文，『伯特』意指『家』，『利』的意思乃是神，所以伯特利乃是指神的家、神的殿、或神的居所。因此，雅各在伯特利的故事，乃是說出神家的故事。</p>
+        <p>一般人的觀念都以為神的居所是在天上，但從雅各在伯特利的故事中，顯明神想要在地上有祂的居所。神乃是至高無上的神，人卻是在地上卑微的人，因此許多人盼望有一天能到天上去。但聖經啟示了一件奇妙的事，就是神喜歡到地上來，祂要在地上得着一個居所。神希望得着的安息之所不是在天上，而是在地上。人可能都想要到天上去，但神卻想要下到地上來。我們常有錯誤的觀念，看見這世代的敗壞，就認為地是受咒詛的，是可棄絕的。但我們若真認識聖經，就知道神喜悅住在地上，神的心意是要在地上得着一個居所作祂的家，就是『伯特利』。</p>
+        <p>若問一個基督徒為甚麼信主，可能有人會回答說，『我在世的日子不久了，死後就要歸到土裏，信主是盼望以後可以上天堂。』但神來拯救人，要人信主，並不是要叫人上天堂，乃是為叫人在地上能作神的殿，成為神的居所，就是成為伯特利，神的家。按聖經整體的啟示，伯特利不僅是一個地方，更是神的子民本身。雅各夢見立地頂天的梯子，又給那地起名伯特利，含示神要臨到雅各這個人，好使雅各成為神的伯特利，就是神的居所。今天信徒被建造成為召會，就是神的殿，（弗二21～22，）就是伯特利。神帶領我們信主的第一個原因，乃是為着讓神能藉着我們來到地上。神在天上有祂的居所，但祂要在地上得着伯特利。我們這些得救的人都是雅各，都要成為神的居所。</p>
+      </section>
+
+      <!-- Section: 四、神的應許與雅各的許願 -->
+      <section id="sec-promise-vow">
+        <h2 class="section-title">神的應許與雅各的許願</h2>
+        <p>在夢中，神第一次對雅各說話。神站在梯子以上，向他說，『我是耶和華你祖亞伯拉罕的神，也是以撒的神；我要將你現在所躺臥之地，賜給你和你的後裔。你的後裔必像地上的塵沙那樣多，必向東西南北開展；地上萬族必因你和你的後裔得福。…我與你同在；你無論往那裏去，我必保守你，使你歸回這地。我總不離棄你，直到我成就了向你所應許的。』（創二八13～15。）這是雅各首次聽見神的名字，神向他應許了三件事：第一，把迦南地賜給他。第二，賜給他後裔。第三，保守他平安並與他同在。</p>
+        <p>之後，雅各就向神許願；但他許願時，把神所應許他的頭兩件事都忘了，或者根本不在乎。他許的願只有兩項，並且很像孩子說的幼稚話。第一項是說，『神若與我同在，在我去的路上保守我，又給我食物喫，衣服穿，使我平平安安的回到我父親的家，我就必以耶和華為我的神。』（20～21。）雅各是個厲害的人，他的頭腦滿了生意經；他的許願帶着條件，想要和神作交易。他話中的意思是說，如果神不供應他一切所需，不給他喫飽穿暖，不保他平安，他就不會以神作他的神了。他要等到神把這些他所求的東西都給他，祝福他之後，纔認神為他的神。</p>
+        <p>看見雅各的禱告，我們也許覺得很好笑。但是我們該問自己，今天早晨在為甚麼禱告？你的禱告難道不是『雅各式』的禱告？可能你的禱告都是為了保平安，為了喫得飽、穿得暖，完全不在乎神的計畫、神的旨意，如同神應許賜給雅各迦南地，賜給他後裔，他都聽不進去。這也是基督徒的光景。我們每個人都盼望得到福利平安，諸如出車禍不受傷，沉了船不淹死，作生意就發財，工作能加薪等等。有人作蒙恩見證說，他原來一家六口擠在一個小房子裏。現在擁有一座洋樓，還有兩間商店，不但喫得飽，而且喫不完；不但穿得暖，而且穿得漂亮。這種見證完全顯出他像雅各一樣。</p>
+        <p>雅各許願的第二項是：『我所立為柱子的石頭，也必作神的家；凡你所賜給我的，我必將十分之一獻給你。』（22。）這好像是說，神要住雅各立起來的這個房子，需要豫付押金—保他平安，也要豫付租金—管他喫穿。神付了押金、租金，末了他纔可以給神；只是他給的還要打折扣，凡神所賜給他的，他只將十分之一獻給神。如果神不履行這些條件，雅各就不以耶和華為他的神，也不會獻任何祭物給神。雅各居然將買賣作到神的頭上來了，難怪雅各的後裔猶太人也很會作生意，精打細算，都是精明的生意人。</p>
+        <p>雅各完全是我們的豫表，我們是今日的雅各，很會和神作生意，討價還價並談條件，卻無視於神的心意。</p>
+      </section>
+
+      <!-- Section: 五、雅各的抓奪與神的對付 -->
+      <section id="sec-dealing">
+        <h2 class="section-title">雅各的抓奪與神的對付</h2>
+        <p>然而，神是寬大的，祂不必跟人討價還價。儘管雅各所有的都是神給的，但是當他到了舅父拉班家裏，他並沒有真的相信神並倚靠神賜他溫飽。他一到舅父家，看見牛羊牲畜和拉班的女兒拉結，便動了抓奪的念頭，轉眼忘了神的應許。在神主宰的安排下，雅各被擺在拉班壓榨的手下二十年之久。（三一41。）儘管如此，雅各仍然能詐騙拉班，使自己致富。（三十25～43。）二十年間，我們沒有看見雅各敬拜神或倚靠神，恐怕他連神都忘記了。然而，神卻沒有忘記他。</p>
+        <p>此後，神興起環境。雅各見拉班對他的臉色也不如從前了，（三一1～2，）便自知無法再留在拉班家。這時神來向雅各說話，要他回本地、親族那裏，雅各纔開始想到神。雅各帶着妻兒、羊羣逃離拉班家後，聽到他的哥哥以掃帶着四百人來迎接他的消息，就懼怕並為這事禱告主。（三二9～12。）照創世記的記載，這是雅各在伯特利之後第一次的禱告。之前雅各不禱告，因他總有自己的辦法。但到了這時，一個那麼有手腕的人，到處都是仇敵，所以他甚是懼怕。到了雅博渡口，進退兩難。（三二22。）若退回去，名聲已經臭了，拉班不會再容納他；若向前，仇家正迎面而來。夜間，雅各獨自一人，他不知道若是以掃來攻擊，他該怎麼辦。雅各的擔子沉重，情況危急，非常絕望。當他正考慮如何應付難題時，有一個人來和他摔跤，盡力要將他摔倒。因為雅各不肯讓步，兩個人就整夜摔跤，直到黎明。他一邊摔跤，一邊還在耍手腕，不容那人離去，強迫那人給他祝福。（24～26。）奇妙的是，他與那人摔跤以後，以掃來了，神卻轉變以掃的心，使以掃不念舊仇並迎接雅各。（三三4。）</p>
+      </section>
+
+      <!-- Section: 六、『起來，上伯特利去』 -->
+      <section id="sec-arise-bethel">
+        <h2 class="section-title">『起來，上伯特利去』</h2>
+        <p>但是，雅各一脫離危險，就忘記他對神所許的願。以掃離開後，雅各往疏割去，留在那裏為自己蓋造房屋，又為牲畜搭棚，在那裏安居樂業。（17。）所以神又興起環境。在示劍，由於他兒子們所惹的麻煩，他無法再留在示劍。（三四1～31。）此時神對他說，『起來，上伯特利去，住在那裏；要在那裏築一座壇給神，就是你逃避你哥哥以掃的時候向你顯現的那位。』（三五1。）神在伯特利向雅各顯現過，之後雅各沒有餓死並平安的脫險，且有四個妻子、十幾個孩子、許多的牛羊。神甚麼都給雅各了，而雅各所許的願在那裏？神的住處在那裏？神的家在那裏？</p>
+        <p>雅各這時纔明白，伯特利是個特別的地方，並且他對神纔有了不同於已往的看見。在這之前，他的家中還有偶像，但為着上伯特利，雅各要一切與他同在的人，都作一次徹底的清理。（2。）從此時起，雅各纔開始敬拜神，而且把生活行為改換一新。（3～4。）我們許多人也是如此，得救之後雖向神許過願，但在生活中還有許多偶像，仍穿着老舊的衣服。神要雅各回到伯特利，就是回到他首次奉獻給神的地位去。神該作的，祂都作了，但雅各該作的，卻還沒有作。</p>
+        <p>雅各潔淨自己，回到伯特利，在那裏築了一座壇，並且稱那地方為伊勒伯特利。（7。）他築了祭壇，纔有了真實的奉獻，真實的敬拜。於是神向他顯現，賜福給他，並對他說，『你的名原是雅各，從今以後不要再叫雅各，要叫以色列。』（10。）從前是雅各，今後乃是以色列。神又應許他說，『我是全足的神；你要繁衍增多，將來有一國，有多民從你而生，又有君王從你腰中而出。我所賜給亞伯拉罕和以撒的地，我要賜給你；我也要把這地賜給你的後裔。』（11～12。）至此雅各纔接受了神的應許。</p>
+      </section>
+
+      <!-- Section: 七、顧到神的居所 -->
+      <section id="sec-dwelling-place">
+        <h2 class="section-title">顧到神的居所</h2>
+        <p>我們的道路不在自己手中，所以我們不必擔心自己的前途、生活和平安。主說，『這一切都是外邦人所急切尋求的，你們的天父原知道你們需要這一切。但你們要先尋求祂的國和祂的義，這一切就都要加給你們了。』（太六32～33。）神創造、拯救、重生我們，並帶領我們，不是只為了照顧我們的溫飽，乃是為了讓我們經歷國度，使神的旨意能通行，好得着人在地上成為神的居所。</p>
+        <p>所以，我們不必擔心自己的生活，乃該相信我們是在神的手中，生活不成問題。我們不要只注意外面的喫穿，卻要顧到神在地上的居所和行動，就是要得着伯特利和神的居所。詩篇說，『耶和華的聖民哪，你們當敬畏祂，因敬畏祂的一無所缺。…尋求耶和華的，甚麼好處都不缺。』（三四9～10。）所以，我們不必擔心衣食問題，我們的生活祂完全負責。不管苦難有多大，祂的手是我們的保障。神救贖我們，乃是要我們作祂的居所，作祂的伯特利，成為祂的家，祂的國，使天上的神能到地上來。我們需要完全奉獻，讓祂在我們裏面作工。願主憐憫我們，使我們都起來回到伯特利，顧到神的居所。</p>
+      </section>
+
+      <!-- Reference -->
+      <section id="sec-reference">
+        <div class="reference-box">
+          📖 參讀：李常受文集一九五七年第三册，生命的交通與神在人身上的工作，第三章；創世記生命讀經，第六十七篇。
+        </div>
+      </section>
+
+      <!-- Footer Navigation -->
+      <div class="footer-nav">
+        <a href="../認識恩典/index.html" class="nav-card-btn">
+          <span class="nav-card-sub">上一篇</span>
+          <span class="nav-card-title">← 認識恩典</span>
+        </a>
+        <a href="../接受聖靈的管治/index.html" class="nav-card-btn" style="text-align: right;">
+          <span class="nav-card-sub">下一篇</span>
+          <span class="nav-card-title">接受聖靈的管治 →</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="fabTop" class="fab-top" aria-label="回到頁首" title="回到頂部">
+    <svg viewBox="0 0 24 24">
+      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+    </svg>
+  </button>
+
+  <script>
+    // --- 1. 字級大小循環切換 (22px -> 26px -> 30px) ---
+    const FONT_SIZES = [22, 26, 30];
+    const STORAGE_KEY_FONT = 'meeting_reader_font_size';
+    const STORAGE_KEY_THEME = 'meeting_reader_theme';
+
+    let currentFontSize = parseInt(localStorage.getItem(STORAGE_KEY_FONT), 10) || 22;
+    if (!FONT_SIZES.includes(currentFontSize)) {
+      currentFontSize = 22;
+    }
+
+    const fontSizeBtn = document.getElementById('fontSizeBtn');
+    const drawerFontCycleBtn = document.getElementById('drawerFontCycleBtn');
+
+    function updateFontSize(size) {
+      currentFontSize = size;
+      document.documentElement.style.setProperty('--font-size-base', `${size}px`);
+      if (fontSizeBtn) fontSizeBtn.textContent = `${size}px`;
+      if (drawerFontCycleBtn) drawerFontCycleBtn.textContent = `目前：${size}px (點擊切換)`;
+      localStorage.setItem(STORAGE_KEY_FONT, size);
+    }
+
+    function cycleFontSize() {
+      const idx = FONT_SIZES.indexOf(currentFontSize);
+      const nextIdx = (idx + 1) % FONT_SIZES.length;
+      updateFontSize(FONT_SIZES[nextIdx]);
+    }
+
+    fontSizeBtn.addEventListener('click', cycleFontSize);
+    drawerFontCycleBtn.addEventListener('click', cycleFontSize);
+    updateFontSize(currentFontSize);
+
+    // --- 2. 主題模式切換 (Sepia -> Light -> Dark) ---
+    const THEMES = ['sepia', 'light', 'dark'];
+    const THEME_ICONS = { sepia: '🌓', light: '☀️', dark: '🌙' };
+    let currentTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'sepia';
+    if (!THEMES.includes(currentTheme)) currentTheme = 'sepia';
+
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeIcon) themeIcon.textContent = THEME_ICONS[theme] || '🌓';
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const idx = THEMES.indexOf(currentTheme);
+      const nextTheme = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(nextTheme);
+    });
+    applyTheme(currentTheme);
+
+    // --- 3. 漢堡選單 (抽屜選單) 開關與段落快速跳轉 ---
+    const menuBtn = document.getElementById('menuBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawer = document.getElementById('drawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const tocLinks = document.querySelectorAll('.drawer-toc-list a');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // 點擊章節連結後關閉抽屜
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // --- 4. 滾動進度條與回到頂部按鈕 ---
+    const progressBar = document.getElementById('reading-progress');
+    const fabTop = document.getElementById('fabTop');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      if (progressBar) progressBar.style.width = `${progress}%`;
+
+      if (scrollTop > 300) {
+        fabTop.classList.add('show');
+      } else {
+        fabTop.classList.remove('show');
+      }
+    }, { passive: true });
+
+    fabTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
