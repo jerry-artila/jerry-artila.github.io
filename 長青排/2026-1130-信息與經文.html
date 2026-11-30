@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="warm" data-size="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf6ee" id="themeColorMeta">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('evergreen_20261130_theme');
+        if (theme && ['warm', 'green', 'light', 'dark'].indexOf(theme) !== -1) {
+          root.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = theme === 'dark' ? 'dark' : 'light';
+        }
+        var size = localStorage.getItem('evergreen_20261130_fontSize');
+        if (size && ['small', 'default', 'large'].indexOf(size) !== -1) {
+          root.setAttribute('data-size', size);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>晨興聖言・第七週・蒙揀選、受對付、被破碎（2026-11-30）</title>
+  <meta name="description" content="長青排 2026-11-30 晨興聖言第七週「蒙揀選、受對付、被破碎」信息與週一至週六經文，專為年長者手機大字閱讀設計，預設 30px（1.875rem）高對比清晰排版。">
+  <style>
+    /* ================================
+       主題色彩與字體變數（預設 1.875rem = 30px）
+       ================================ */
+    :root {
+      color-scheme: light dark;
+      --font-size: 1.875rem; /* 30px at 16px root */
+      --line-height: 1.78;
+      --bg: #faf6ee;
+      --card-bg: #ffffff;
+      --text: #1c1815;
+      --text-muted: #5a4f45;
+      --accent: #8c2d19;
+      --accent-soft: #f6e7e2;
+      --border: #d9cbb7;
+      --header-bg: rgba(250, 246, 238, 0.96);
+      --verse-bg: #f6efe4;
+      --verse-border: #c49f82;
+      --day-accent: #1f5c3a;
+      --day-badge-text: #ffffff;
+      --day-soft: #e6f2eb;
+      --day-border: #76a68a;
+      --shadow: 0 4px 16px rgba(50, 35, 20, 0.06);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    [data-theme="warm"] {
+      color-scheme: light;
+    }
+
+    [data-theme="green"] {
+      color-scheme: light;
+      --bg: #edf4eb;
+      --card-bg: #ffffff;
+      --text: #162417;
+      --text-muted: #425a44;
+      --accent: #1f5e31;
+      --accent-soft: #dff0e2;
+      --border: #b8d0b5;
+      --header-bg: rgba(237, 244, 235, 0.96);
+      --verse-bg: #e5f0e3;
+      --verse-border: #78a87e;
+      --day-accent: #1f5e31;
+      --day-badge-text: #ffffff;
+      --day-soft: #dff0e2;
+      --day-border: #78a87e;
+      --shadow: 0 4px 16px rgba(20, 45, 25, 0.06);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f5f8;
+      --card-bg: #ffffff;
+      --text: #111418;
+      --text-muted: #4b5563;
+      --accent: #9a2b14;
+      --accent-soft: #fdebe6;
+      --border: #bfc9d4;
+      --header-bg: rgba(243, 245, 248, 0.96);
+      --verse-bg: #f0f4f8;
+      --verse-border: #8da5be;
+      --day-accent: #1a4f7a;
+      --day-badge-text: #ffffff;
+      --day-soft: #e6f0f8;
+      --day-border: #7ba3c4;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141518;
+      --card-bg: #1f2228;
+      --text: #f3f4f6;
+      --text-muted: #b8c0cc;
+      --accent: #ff9c82;
+      --accent-soft: rgba(255, 156, 130, 0.16);
+      --border: #49505e;
+      --header-bg: rgba(20, 21, 24, 0.96);
+      --verse-bg: #272b33;
+      --verse-border: #7a8494;
+      --day-accent: #7dd8a4;
+      --day-badge-text: #0d2417;
+      --day-soft: rgba(125, 216, 164, 0.14);
+      --day-border: #5a9e77;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 字體級距：使用 rem 尊重瀏覽器縮放偏好（預設 1.875rem = 30px） */
+    [data-size="small"] {
+      --font-size: 1.625rem; /* 26px */
+      --line-height: 1.75;
+    }
+    [data-size="default"] {
+      --font-size: 1.875rem; /* 30px */
+      --line-height: 1.78;
+    }
+    [data-size="large"] {
+      --font-size: 2.125rem; /* 34px */
+      --line-height: 1.82;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 5.25rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      letter-spacing: 0.02em;
+      text-align: start;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* 無障礙 visually-hidden 與跳至主要內容連結 */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 3px solid var(--accent);
+      border-radius: 0.75rem;
+      padding: 0.65rem 1rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+
+    :where(a:any-link, button, [tabindex="-1"]):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ================================
+       閱讀進度條（原生 Scroll-driven Animation + Compositor scaleX）
+       ================================ */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      z-index: 60;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes grow-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+
+        #progress-bar {
+          animation: grow-progress auto linear;
+          animation-timeline: scroll(root block);
+        }
+      }
+    }
+
+    /* ================================
+       頂端固定導覽列
+       ================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 1.125rem;
+      line-height: 1.2;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 0.75rem;
+      min-block-size: 46px;
+      min-inline-size: 46px;
+      padding: 0.4rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 1.125rem;
+      line-height: 1.2;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu-btn:active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .font-size-group {
+      display: inline-flex;
+      background: var(--verse-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .font-size-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 0.55rem;
+      min-inline-size: 42px;
+      min-block-size: 42px;
+      padding: 0.25rem 0.4rem;
+      font-size: 1.0625rem;
+      line-height: 1.2;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-size-btn.active {
+      background: var(--card-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .theme-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 0.75rem;
+      min-inline-size: 46px;
+      min-block-size: 46px;
+      padding: 0.4rem 0.65rem;
+      font-size: 1.0625rem;
+      line-height: 1.2;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .theme-btn:active {
+      background: var(--accent-soft);
+    }
+
+    /* ================================
+       主要閱讀容器
+       ================================ */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1rem 0.75rem 1.5rem;
+    }
+
+    /* 標題封面卡 */
+    .hero-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-top: 6px solid var(--accent);
+      border-radius: 1.125rem;
+      padding: 1.35rem 1.125rem;
+      margin-bottom: 1.125rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--verse-border);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 0.6rem;
+      font-size: 1.15em;
+      line-height: 1.38;
+      color: var(--text);
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 1em;
+      line-height: 1.55;
+      color: var(--accent);
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    /* 快速跳轉區塊（長輩免找選單，一按即達） */
+    .quick-nav {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 1.125rem;
+      padding: 1.125rem 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-nav-label {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0 0 0.65rem;
+      line-height: 1.3;
+    }
+
+    .quick-nav-group + .quick-nav-group {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .pill-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+
+    .pill-grid--days {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .jump-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 52px;
+      padding: 0.5rem 0.625rem;
+      border-radius: 0.75rem;
+      background: var(--verse-bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .jump-pill:active,
+    .jump-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .jump-pill--day {
+      background: var(--day-soft);
+      border-color: var(--day-border);
+      color: var(--day-accent);
+    }
+    .jump-pill--day:active,
+    .jump-pill--day:hover {
+      background: var(--day-accent);
+      color: var(--day-badge-text);
+    }
+
+    /* 區段分隔標題（正式 <h2> 維持無障礙標題階層） */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin: 1.75rem 0.25rem 1rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+    .section-divider::before {
+      content: "";
+      width: 6px;
+      min-block-size: 1.4em;
+      border-radius: 4px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .section-divider--daily {
+      color: var(--day-accent);
+    }
+    .section-divider--daily::before {
+      background: var(--day-accent);
+    }
+
+    /* 經文卡片 */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 1.125rem;
+      padding: 1.25rem 1.125rem 1.375rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      padding-bottom: 0.875rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1em;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .day-card .card-header {
+      border-bottom-color: var(--day-border);
+    }
+
+    .day-badge {
+      margin: 0;
+      display: inline-block;
+      background: var(--day-accent);
+      color: var(--day-badge-text);
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      padding: 0.45rem 1rem;
+      border-radius: 0.75rem;
+    }
+
+    /* 信息經文段落（每節獨立段落，長輩讀起來不迷行） */
+    .verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .verse-item {
+      margin: 0;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border);
+      text-wrap: pretty;
+    }
+    .verse-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .verse-num {
+      display: inline-block;
+      min-inline-size: 1.65em;
+      text-align: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--verse-border);
+      border-radius: 0.5rem;
+      font-size: 0.78em;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 0.05em 0.3em;
+      margin-inline-end: 0.3em;
+      vertical-align: 0.06em;
+    }
+
+    /* 每日經文卡片內的單段經文區塊 */
+    .scripture-block {
+      background: var(--verse-bg);
+      border-inline-start: 6px solid var(--day-accent);
+      border-radius: 0 0.875rem 0.875rem 0;
+      padding: 1rem 1rem 1.125rem;
+    }
+
+    .scripture-block + .scripture-block {
+      margin-top: 1.125rem;
+    }
+
+    .scripture-ref {
+      margin: 0 0 0.55rem;
+      font-size: 0.9em;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--day-accent);
+    }
+
+    .scripture-text {
+      margin: 0;
+      color: var(--text);
+      text-wrap: pretty;
+    }
+
+    /* ================================
+       原生模態對話框防止底層頁面捲動
+       ================================ */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    /* ================================
+       側邊目錄抽屜（原生 <dialog> + Scroll-Snap 手勢滑動）
+       ================================ */
+    .Drawer {
+      --drawer-width: min(20rem, 84dvw, 100dvw - 24px);
+      --drawer-backdrop: 0;
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      overflow: visible;
+    }
+
+    .Drawer::backdrop {
+      background: #000000;
+      opacity: calc(var(--drawer-backdrop) * 0.55);
+    }
+
+    .Drawer-scroller {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--drawer-width) 100%;
+      overflow-x: scroll;
+      overscroll-behavior: none;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .Drawer-scroller {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .Drawer-scroller::after {
+      content: "";
+      scroll-snap-align: end;
+      scroll-initial-target: nearest;
+    }
+
+    .Drawer-sheet {
+      display: flex;
+      flex-direction: column;
+      height: 100svh;
+      background: var(--card-bg);
+      color: var(--text);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-snap-align: start;
+      padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1.75rem + env(safe-area-inset-bottom));
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.24);
+      font-size: 1.375rem;
+      line-height: 1.35;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .Drawer {
+        timeline-scope: --drawer-fade;
+        animation: fade-drawer-backdrop linear both;
+        animation-timeline: --drawer-fade;
+      }
+
+      .Drawer-scroller {
+        scroll-timeline: --drawer-fade x;
+      }
+
+      @property --drawer-backdrop {
+        syntax: '<number>';
+        inherits: true;
+        initial-value: 0;
+      }
+
+      @keyframes fade-drawer-backdrop {
+        0% { --drawer-backdrop: 1; }
+        100% { --drawer-backdrop: 0; }
+      }
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .drawer-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .drawer-close {
+      border: 1.5px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0.75rem;
+      min-inline-size: 48px;
+      min-block-size: 48px;
+      font-size: 1.375rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .drawer-group-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0.875rem 0.375rem 0.5rem;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-block-size: 52px;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      background: var(--verse-bg);
+      border: 1px solid var(--border);
+    }
+    .nav-list a:active,
+    .nav-list a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-sub {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ================================
+       配色切換彈窗 (<dialog closedby="any">)
+       ================================ */
+    dialog.theme-dialog {
+      border: 1.5px solid var(--border);
+      border-radius: 1.25rem;
+      background: var(--card-bg);
+      color: var(--text);
+      padding: 1.25rem 1.125rem;
+      width: min(92vw, 24rem);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+      font-size: 1.25rem;
+      line-height: 1.4;
+    }
+    dialog.theme-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.52);
+    }
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .dialog-title {
+      margin: 0;
+      font-size: 1.4375rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .dialog-close {
+      border: 1.5px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 0.625rem;
+      min-inline-size: 46px;
+      min-block-size: 46px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .theme-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .theme-option {
+      border: 2px solid var(--border);
+      border-radius: 0.875rem;
+      padding: 0.875rem 0.625rem;
+      min-block-size: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .theme-option.active {
+      border-width: 3px;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .theme-option.active::before {
+      content: "✓";
+      font-weight: 900;
+    }
+    .theme-opt-warm { background: #faf6ee; color: #1c1815; }
+    .theme-opt-green { background: #edf4eb; color: #162417; }
+    .theme-opt-light { background: #ffffff; color: #111418; }
+    .theme-opt-dark { background: #1f2228; color: #f3f4f6; }
+
+    /* ================================
+       浮動回頂端按鈕
+       ================================ */
+    .back-to-top {
+      position: fixed;
+      right: 1rem;
+      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      z-index: 40;
+      border: 2px solid var(--accent);
+      background: var(--card-bg);
+      color: var(--accent);
+      border-radius: 999px;
+      min-block-size: 54px;
+      padding: 0.5rem 1.125rem;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    footer {
+      max-width: 760px;
+      margin: 0.75rem auto 0;
+      padding: 1.125rem 1rem 0;
+      text-align: center;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      border-top: 1.5px solid var(--border);
+    }
+
+    /* Windows 高對比模式（Forced Colors Mode）支援 */
+    @media (forced-colors: active) {
+      .font-size-btn.active,
+      .theme-option.active {
+        border: 3px solid Highlight;
+        outline: 2px solid Highlight;
+      }
+      .scripture-block {
+        border: 1px solid CanvasText;
+        border-inline-start: 6px solid Highlight;
+      }
+      #progress-bar {
+        background: Highlight;
+      }
+    }
+
+    @media print {
+      header, .quick-nav, .Drawer, .back-to-top, #progress-bar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 18pt;
+      }
+      .card, .hero-card {
+        box-shadow: none;
+        border: 1px solid #999999;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#page-title">跳至主要經文內容</a>
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <!-- 頂端工具列 -->
+  <header id="site-header">
+    <div class="nav-left">
+      <button class="menu-btn" id="drawerOpenBtn" type="button" aria-expanded="false" aria-controls="drawer">
+        <span aria-hidden="true">☰</span>
+        <span>目錄</span>
+      </button>
+    </div>
+
+    <div class="nav-controls">
+      <div class="font-size-group" role="group" aria-label="字體大小調整">
+        <button class="font-size-btn" type="button" data-size-btn="small" aria-pressed="false" aria-label="小字體（26px）">小</button>
+        <button class="font-size-btn active" type="button" data-size-btn="default" aria-pressed="true" aria-label="30 預設大字體（30px）">30</button>
+        <button class="font-size-btn" type="button" data-size-btn="large" aria-pressed="false" aria-label="大字體（34px）">大</button>
+      </div>
+      <button class="theme-btn" id="themeOpenBtn" type="button" aria-label="配色設定">
+        <span aria-hidden="true">🎨</span>
+        <span>配色</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 側邊目錄抽屜（原生 <dialog> + Scroll-Snap 手勢） -->
+  <dialog class="Drawer" id="drawer" aria-labelledby="drawerTitle">
+    <div class="Drawer-scroller" id="drawerScroller">
+      <nav class="Drawer-sheet" id="drawerSheet" aria-label="側邊經文目錄">
+        <div class="drawer-header">
+          <h1 class="drawer-title" id="drawerTitle">經文目錄</h1>
+          <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="關閉目錄" autofocus>✕</button>
+        </div>
+
+        <div class="drawer-group-title">信息經文</div>
+        <ul class="nav-list">
+          <li><a href="#gen-25"><span>創二五 22～23</span><span class="nav-sub">前往</span></a></li>
+          <li><a href="#gen-31"><span>創三一 38～41</span><span class="nav-sub">前往</span></a></li>
+          <li><a href="#gen-32"><span>創三二 22～32</span><span class="nav-sub">前往</span></a></li>
+          <li><a href="#gen-34"><span>創三四 30</span><span class="nav-sub">前往</span></a></li>
+        </ul>
+
+        <div class="drawer-group-title">每日經文</div>
+        <ul class="nav-list">
+          <li><a href="#day-1"><span>週一 經文</span><span class="nav-sub">弗一 4 / 羅九 11</span></a></li>
+          <li><a href="#day-2"><span>週二 經文</span><span class="nav-sub">提後一 9</span></a></li>
+          <li><a href="#day-3"><span>週三 經文</span><span class="nav-sub">來十二 11 / 羅八 28</span></a></li>
+          <li><a href="#day-4"><span>週四 經文</span><span class="nav-sub">林後四 16</span></a></li>
+          <li><a href="#day-5"><span>週五 經文</span><span class="nav-sub">約七 38 / 林後四 12</span></a></li>
+          <li><a href="#day-6"><span>週六 經文</span><span class="nav-sub">可十四 3 / 約十二 3</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- 護眼配色切換對話框 -->
+  <dialog class="theme-dialog" id="themeModal" closedby="any" aria-labelledby="themeDialogTitle">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="themeDialogTitle">選擇閱讀配色</h1>
+      <button class="dialog-close" id="themeModalCloseBtn" type="button" aria-label="關閉視窗" autofocus>✕</button>
+    </div>
+    <div class="theme-options" role="group" aria-label="護眼配色選項">
+      <button class="theme-option theme-opt-warm active" type="button" data-theme-btn="warm" aria-pressed="true">
+        <span>米黃護眼</span>
+      </button>
+      <button class="theme-option theme-opt-green" type="button" data-theme-btn="green" aria-pressed="false">
+        <span>豆沙柔綠</span>
+      </button>
+      <button class="theme-option theme-opt-light" type="button" data-theme-btn="light" aria-pressed="false">
+        <span>純白清晰</span>
+      </button>
+      <button class="theme-option theme-opt-dark" type="button" data-theme-btn="dark" aria-pressed="false">
+        <span>夜間深色</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 主要內容區 -->
+  <main id="main-content">
+    <section class="hero-card">
+      <div class="hero-meta">長青排・2026-11-30</div>
+      <h1 id="page-title" tabindex="-1">晨興聖言・第七週</h1>
+      <p class="hero-subtitle">蒙揀選、受對付、被破碎</p>
+    </section>
+
+    <!-- 快速跳轉列 -->
+    <nav class="quick-nav" aria-label="頁首快速跳轉">
+      <div class="quick-nav-group">
+        <p class="quick-nav-label">快速跳轉・信息經文</p>
+        <ul class="pill-grid">
+          <li><a class="jump-pill" href="#gen-25">創二五 22～23</a></li>
+          <li><a class="jump-pill" href="#gen-31">創三一 38～41</a></li>
+          <li><a class="jump-pill" href="#gen-32">創三二 22～32</a></li>
+          <li><a class="jump-pill" href="#gen-34">創三四 30</a></li>
+        </ul>
+      </div>
+
+      <div class="quick-nav-group">
+        <p class="quick-nav-label">快速跳轉・每日經文</p>
+        <ul class="pill-grid pill-grid--days">
+          <li><a class="jump-pill jump-pill--day" href="#day-1">週一</a></li>
+          <li><a class="jump-pill jump-pill--day" href="#day-2">週二</a></li>
+          <li><a class="jump-pill jump-pill--day" href="#day-3">週三</a></li>
+          <li><a class="jump-pill jump-pill--day" href="#day-4">週四</a></li>
+          <li><a class="jump-pill jump-pill--day" href="#day-5">週五</a></li>
+          <li><a class="jump-pill jump-pill--day" href="#day-6">週六</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 信息經文區 -->
+    <h2 class="section-divider">信息經文</h2>
+
+    <article class="card" id="gen-25">
+      <div class="card-header">
+        <h3 class="card-title">創二五 22～23</h3>
+      </div>
+      <div class="verse-list">
+        <p class="verse-item"><span class="verse-num">22</span>孩子們在她裏面彼此相爭，她就說，若是這樣，我為甚麼活著呢？她就去求問耶和華。</p>
+        <p class="verse-item"><span class="verse-num">23</span>耶和華對她說，兩國在你腹中，兩族要從你身內分出。這族必強於那族，將來大的要服事小的。</p>
+      </div>
+    </article>
+
+    <article class="card" id="gen-31">
+      <div class="card-header">
+        <h3 class="card-title">創三一 38～41</h3>
+      </div>
+      <div class="verse-list">
+        <p class="verse-item"><span class="verse-num">38</span>我同你在一起這二十年，你的母綿羊、母山羊沒有掉過胎；你羣中的公羊，我沒有喫過；</p>
+        <p class="verse-item"><span class="verse-num">39</span>被野獸撕裂的，我沒有帶來給你，是我自己賠上。無論是白日，是黑夜，被偷去的，你都向我索要。</p>
+        <p class="verse-item"><span class="verse-num">40</span>我白日受乾熱銷磨，黑夜受寒霜侵蝕，不得合眼睡著，我常是這樣。</p>
+        <p class="verse-item"><span class="verse-num">41</span>我這二十年在你家裏，為你的兩個女兒服事你十四年，為你的羊羣服事你六年，你十次改了我的工價。</p>
+      </div>
+    </article>
+
+    <article class="card" id="gen-32">
+      <div class="card-header">
+        <h3 class="card-title">創三二 22～32</h3>
+      </div>
+      <div class="verse-list">
+        <p class="verse-item"><span class="verse-num">22</span>他夜間起來，帶著兩個妻子，兩個使女，並十一個孩子，過雅博渡口。</p>
+        <p class="verse-item"><span class="verse-num">23</span>他帶著他們，打發他們過河，又打發所有的都過去。</p>
+        <p class="verse-item"><span class="verse-num">24</span>只剩下雅各一人，有一個人和他摔跤，直到黎明。</p>
+        <p class="verse-item"><span class="verse-num">25</span>那人見自己勝不過他，就將他的大腿窩摸了一把；雅各正與那人摔跤的時候，他的大腿窩就脫了節。</p>
+        <p class="verse-item"><span class="verse-num">26</span>那人說，天快亮了，讓我去罷。雅各卻說，你若不給我祝福，我就不讓你去。</p>
+        <p class="verse-item"><span class="verse-num">27</span>那人對他說，你名叫甚麼？他說，我名叫雅各。</p>
+        <p class="verse-item"><span class="verse-num">28</span>那人說，你的名不要再叫雅各，要叫以色列；因為你與神與人較力，都得了勝。</p>
+        <p class="verse-item"><span class="verse-num">29</span>雅各問祂說，請將你的名告訴我。但那人說，你何必問我的名？於是祂在那裏給雅各祝福。</p>
+        <p class="verse-item"><span class="verse-num">30</span>雅各便給那地方起名叫毘努伊勒，因為他說，我面對面看見了神，我的性命仍得保全。</p>
+        <p class="verse-item"><span class="verse-num">31</span>日頭升起，照在雅各身上，那時他渡過毘努伊勒，他的大腿就瘸了。</p>
+        <p class="verse-item"><span class="verse-num">32</span>故此，以色列人不喫大腿窩的筋，直到今日，因為那人摸了雅各大腿窩的筋。</p>
+      </div>
+    </article>
+
+    <article class="card" id="gen-34">
+      <div class="card-header">
+        <h3 class="card-title">創三四 30</h3>
+      </div>
+      <div class="verse-list">
+        <p class="verse-item"><span class="verse-num">30</span>雅各對西緬和利未說，你們連累我，使我在這地的居民中，就是在迦南人和比利洗人中，有了臭名。我的人丁既然稀少，他們必聚集來攻擊我，我和全家的人都必滅絕。</p>
+      </div>
+    </article>
+
+    <!-- 每日經文區 -->
+    <h2 class="section-divider section-divider--daily">每日經文</h2>
+
+    <article class="card day-card" id="day-1">
+      <div class="card-header">
+        <h3 class="day-badge">週一 經文</h3>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">弗一 4</h4>
+        <p class="scripture-text">『就如祂在創立世界以前，在基督裏揀選了我們，使我們在愛裏，在祂面前，成爲聖別、沒有瑕疵。』</p>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">羅九 11</h4>
+        <p class="scripture-text">『雙子還沒有生下來，善惡也沒有作出來，（只因要堅定神揀選人的旨意，不是本於行爲，乃是本於那呼召人的。）』</p>
+      </div>
+    </article>
+
+    <article class="card day-card" id="day-2">
+      <div class="card-header">
+        <h3 class="day-badge">週二 經文</h3>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">提後一 9</h4>
+        <p class="scripture-text">『神救了我們，以聖召召了我們，不是按我們的行爲，乃是按祂自己的定旨和恩典；這恩典是歷世之前，在基督耶穌裏賜給我們的。』</p>
+      </div>
+    </article>
+
+    <article class="card day-card" id="day-3">
+      <div class="card-header">
+        <h3 class="day-badge">週三 經文</h3>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">來十二 11</h4>
+        <p class="scripture-text">『一切的管教，當時固然不覺得喜樂，反覺得愁苦；後來卻給那藉此受過操練的人，結出平安的義果。』</p>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">羅八 28</h4>
+        <p class="scripture-text">『還有，我們曉得萬有都互相効力，叫愛神的人得益處，就是按祂旨意被召的人。』</p>
+      </div>
+    </article>
+
+    <article class="card day-card" id="day-4">
+      <div class="card-header">
+        <h3 class="day-badge">週四 經文</h3>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">林後四 16</h4>
+        <p class="scripture-text">『…我們外面的人雖然在毀壞，我們裏面的人卻日日在更新。』</p>
+      </div>
+    </article>
+
+    <article class="card day-card" id="day-5">
+      <div class="card-header">
+        <h3 class="day-badge">週五 經文</h3>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">約七 38</h4>
+        <p class="scripture-text">『信入我的人，就如經上所說，從他腹中要流出活水的江河來。』</p>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">林後四 12</h4>
+        <p class="scripture-text">『這樣，死是在我們身上發動，生命卻在你們身上發動。』</p>
+      </div>
+    </article>
+
+    <article class="card day-card" id="day-6">
+      <div class="card-header">
+        <h3 class="day-badge">週六 經文</h3>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">可十四 3</h4>
+        <p class="scripture-text">『耶穌…坐席的時候，有一個女人，拿着一玉瓶至貴的眞哪噠香膏來，打破玉瓶，把膏澆在祂的頭上。』</p>
+      </div>
+      <div class="scripture-block">
+        <h4 class="scripture-ref">約十二 3</h4>
+        <p class="scripture-text">『那時，馬利亞就拿着一磅至貴的眞哪噠香膏，抹耶穌的腳，又用自己的頭髮去擦祂的腳，屋裏就滿了膏的香氣。』</p>
+      </div>
+    </article>
+  </main>
+
+  <!-- 浮動回頂端按鈕 -->
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="回頂端">
+    <span aria-hidden="true">↑</span>
+    <span>回頂端</span>
+  </button>
+
+  <footer id="site-footer">
+    <p>晨興聖言・第七週・蒙揀選、受對付、被破碎</p>
+    <p>長青排信息與經文（2026-11-30）</p>
+  </footer>
+
+  <script>
+    const htmlElem = document.documentElement;
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    const themeColorMeta = document.getElementById('themeColorMeta');
+    const THEME_COLORS = {
+      warm: '#faf6ee',
+      green: '#edf4eb',
+      light: '#f3f5f8',
+      dark: '#141518'
+    };
+
+    // 1. 字體大小控制（預設 default = 1.875rem / 30px）
+    const fontBtns = document.querySelectorAll('[data-size-btn]');
+    function setFontSize(size, persist = true) {
+      const valid = ['small', 'default', 'large'].includes(size) ? size : 'default';
+      htmlElem.setAttribute('data-size', valid);
+      if (persist) {
+        try { localStorage.setItem('evergreen_20261130_fontSize', valid); } catch (e) {}
+      }
+      fontBtns.forEach(btn => {
+        const active = btn.getAttribute('data-size-btn') === valid;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    fontBtns.forEach(btn => {
+      btn.addEventListener('click', () => setFontSize(btn.getAttribute('data-size-btn')));
+    });
+
+    setFontSize(htmlElem.getAttribute('data-size') || 'default', false);
+
+    // 2. 護眼配色切換（原生 <dialog closedby="any"> + Safari pointerdown/pointerup 降級）
+    const themeModal = document.getElementById('themeModal');
+    const themeOpenBtn = document.getElementById('themeOpenBtn');
+    const themeModalCloseBtn = document.getElementById('themeModalCloseBtn');
+    const themeOptionBtns = document.querySelectorAll('[data-theme-btn]');
+
+    function setTheme(theme, persist = true) {
+      const valid = Object.prototype.hasOwnProperty.call(THEME_COLORS, theme) ? theme : 'warm';
+      htmlElem.setAttribute('data-theme', valid);
+      if (colorSchemeMeta) colorSchemeMeta.content = valid === 'dark' ? 'dark' : 'light';
+      if (themeColorMeta) themeColorMeta.setAttribute('content', THEME_COLORS[valid]);
+      if (persist) {
+        try { localStorage.setItem('evergreen_20261130_theme', valid); } catch (e) {}
+      }
+      themeOptionBtns.forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === valid;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    themeOpenBtn.addEventListener('click', () => themeModal.showModal());
+    themeModalCloseBtn.addEventListener('click', () => themeModal.close());
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutsideDialog = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      themeModal.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutsideDialog(e, themeModal);
+      });
+      themeModal.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutsideDialog(e, themeModal)) themeModal.close();
+      });
+    }
+
+    themeOptionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.getAttribute('data-theme-btn'));
+        themeModal.close();
+      });
+    });
+
+    setTheme(htmlElem.getAttribute('data-theme') || 'warm', false);
+
+    // 跨分頁同步主題與字體設定
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'evergreen_20261130_theme' && e.newValue) setTheme(e.newValue, false);
+      if (e.key === 'evergreen_20261130_fontSize' && e.newValue) setFontSize(e.newValue, false);
+    });
+
+    // 3. 側邊目錄抽屜（原生 <dialog> + Scroll-Snap + IntersectionObserver + 降級支援）
+    const drawer = document.getElementById('drawer');
+    const drawerOpenBtn = document.getElementById('drawerOpenBtn');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const drawerScroller = document.getElementById('drawerScroller');
+    const drawerSheet = document.getElementById('drawerSheet');
+
+    let drawerHasEntered = false;
+
+    async function openDrawer() {
+      drawerHasEntered = false;
+      drawer.showModal();
+      if (!CSS.supports('scroll-initial-target', 'nearest')) {
+        drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'instant' });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
+      drawerScroller.scrollTo({ left: 0, behavior: 'auto' });
+    }
+
+    function closeDrawer() {
+      drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'auto' });
+    }
+
+    function onDrawerOpened() {
+      drawerOpenBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function onDrawerClosed() {
+      drawerHasEntered = false;
+      if (drawer.open) drawer.close();
+      drawerOpenBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
+    const drawerObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry || !drawer.open) return;
+        if (entry.intersectionRatio >= visibleThreshold) drawerHasEntered = true;
+        if (entry.intersectionRatio < visibleThreshold && drawerHasEntered) onDrawerClosed();
+        if (entry.intersectionRatio === 1) onDrawerOpened();
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] }
+    );
+    drawerObserver.observe(drawerSheet);
+
+    // Backdrop 淡入淡出降級（不支援 scroll-driven animation 的瀏覽器）
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      drawerScroller.addEventListener('scroll', () => {
+        const sheetWidth = drawerSheet.offsetWidth || 1;
+        const ratio = Math.max(0, Math.min(1, 1 - drawerScroller.scrollLeft / sheetWidth));
+        drawer.style.setProperty('--drawer-backdrop', String(ratio));
+      }, { passive: true });
+    }
+
+    drawerOpenBtn.addEventListener('click', openDrawer);
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('click', (event) => {
+      if (!drawerSheet.contains(event.target)) closeDrawer();
+    });
+
+    drawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+
+    drawer.addEventListener('close', () => {
+      drawerOpenBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // 點擊目錄經文連結：立即關閉抽屜並平滑捲動至該段經文
+    drawerSheet.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (event) => {
+        const targetId = link.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        event.preventDefault();
+        drawer.close();
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        history.replaceState(null, '', '#' + targetId);
+      });
+    });
+
+    // 4. 閱讀進度條降級（支援 scroll-driven animation 時全由 CSS 驅動）與回頂端按鈕
+    const progressBar = document.getElementById('progress-bar');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      if (!supportsScrollTimeline && !prefersReducedMotion) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.max(0, Math.min(1, scrollTop / scrollable)) : 0;
+        progressBar.style.transform = `scaleX(${progress})`;
+      }
+      backToTopBtn.classList.toggle('visible', scrollTop > 280);
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    });
+  </script>
+</body>
+</html>
