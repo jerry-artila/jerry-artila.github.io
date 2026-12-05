@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="sepia">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>成熟的表顯</title>
+  <meta name="description" content="成熟的表顯 - 職事文摘。手機閱讀體驗最佳化，支援 22px / 26px / 30px 字級切換、漢堡選單目錄導航。">
+  <style>
+    :root {
+      --bg-color: #f7f4ee;
+      --card-bg: #ffffff;
+      --text-color: #2c2825;
+      --text-muted: #736b63;
+      --accent-color: #1a5276;
+      --accent-light: rgba(26, 82, 118, 0.08);
+      --border-color: #e4ddd2;
+      --header-bg: rgba(247, 244, 238, 0.94);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+      
+      --font-size-base: 22px;
+      --line-height-base: 1.68;
+      --container-max-width: 760px;
+      --header-height: 58px;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #fbfbfb;
+      --card-bg: #ffffff;
+      --text-color: #1f2328;
+      --text-muted: #656d76;
+      --accent-color: #1f618d;
+      --accent-light: rgba(31, 97, 141, 0.08);
+      --border-color: #e2e4e8;
+      --header-bg: rgba(251, 251, 251, 0.94);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #16171a;
+      --card-bg: #202226;
+      --text-color: #e3e6eb;
+      --text-muted: #959da8;
+      --accent-color: #5dade2;
+      --accent-light: rgba(93, 173, 226, 0.16);
+      --border-color: #31353d;
+      --header-bg: rgba(22, 23, 26, 0.94);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-base);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--accent-color);
+      z-index: 1001;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Sticky Header */
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      padding-top: env(safe-area-inset-top, 0px);
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: max(16px, env(safe-area-inset-left, 16px));
+      padding-right: max(16px, env(safe-area-inset-right, 16px));
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 42vw;
+      text-align: center;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-color);
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      height: 38px;
+      min-width: 38px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hamburger-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .font-toggle-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    /* Main Container */
+    .article-container {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Mode Switch Tabs (全文 / 摘要) */
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      background: var(--card-bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-color);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab:not(.active):hover {
+      background: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    /* Article Header */
+    .article-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .article-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      background-color: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .article-title {
+      font-size: calc(var(--font-size-base) * 1.6);
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--text-color);
+      margin-bottom: 12px;
+    }
+
+    .article-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Headings */
+    h2.section-title {
+      font-size: calc(var(--font-size-base) * 1.28);
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-top: 2.6rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1.5px solid var(--border-color);
+      scroll-margin-top: calc(var(--header-height) + 16px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2.section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.1em;
+      background: var(--accent-color);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    h3.sub-section-title {
+      font-size: calc(var(--font-size-base) * 1.12);
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-color);
+      margin-top: 1.8rem;
+      margin-bottom: 0.9rem;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent-color);
+      border-radius: 4px;
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+
+    /* Text Paragraphs & Lists */
+    p {
+      margin-bottom: 1.25rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      text-wrap: pretty;
+      letter-spacing: 0.02em;
+    }
+
+    p strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    ul.summary-list, ol.summary-list {
+      margin: 0.8rem 0 1.5rem 0;
+      padding-left: 1.4em;
+    }
+
+    ul.summary-list li, ol.summary-list li {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-height: var(--line-height-base);
+    }
+
+    ul.summary-list li strong, ol.summary-list li strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* Lead Quote Box */
+    .lead-box {
+      margin: 1.6rem 0;
+      padding: 16px 20px;
+      background-color: var(--card-bg);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 10px 10px 0;
+      box-shadow: var(--shadow-sm);
+      font-size: calc(var(--font-size-base) * 1.02);
+      color: var(--text-color);
+      line-height: 1.65;
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .lead-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reference-box {
+      margin-top: 3rem;
+      padding: 18px;
+      background: var(--card-bg);
+      border: 1px dashed var(--accent-color);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* Drawer / Off-canvas Menu */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 82%;
+      max-width: 380px;
+      height: 100vh;
+      background: var(--bg-color);
+      z-index: 2001;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      padding-top: max(20px, env(safe-area-inset-top, 20px));
+      padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .drawer-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .drawer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .drawer-controls-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-toc-list {
+      list-style: none;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 6px;
+    }
+
+    .drawer-toc-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .drawer-toc-list::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .toc-item {
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 10px 12px;
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link.toc-sub {
+      padding-left: 26px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .toc-link:hover, .toc-link:active {
+      background: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    /* Floating Back to Top Button */
+    .fab-top {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom, 24px));
+      right: max(20px, env(safe-area-inset-right, 20px));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 900;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease;
+    }
+
+    .fab-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fab-top:active {
+      transform: scale(0.92);
+    }
+
+    .fab-top svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Bottom Nav Bar between chapters / home */
+    .footer-nav {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-card-btn {
+      flex: 1;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .nav-card-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menuBtn" class="icon-btn hamburger-btn" aria-label="打開目錄" title="章節目錄">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+      <a href="../index.html" class="icon-btn" title="回總目錄" style="text-decoration:none;">首頁</a>
+    </div>
+
+    <div class="header-title" title="成熟的表顯">成熟的表顯</div>
+
+    <div class="header-right">
+      <!-- 循環字級按鈕 (22px -> 26px -> 30px) -->
+      <button id="fontSizeBtn" class="icon-btn font-toggle-btn" aria-label="切換字體大小" title="點擊切換 22px / 26px / 30px">
+        22px
+      </button>
+
+      <!-- 主題切換按鈕 -->
+      <button id="themeBtn" class="icon-btn" aria-label="切換主題模式" title="切換閱讀色彩模式">
+        <span id="themeIcon">🌓</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side Navigation Drawer (Hamburger Menu) -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <nav id="drawer" class="drawer" aria-label="文章目錄">
+    <div class="drawer-header">
+      <div class="drawer-title">📖 章節目錄</div>
+      <button id="closeDrawerBtn" class="close-btn" aria-label="關閉目錄">&times;</button>
+    </div>
+    <div class="drawer-controls">
+      <span class="drawer-controls-label">字級切換：</span>
+      <button id="drawerFontCycleBtn" class="icon-btn font-toggle-btn" style="height:32px; padding:0 12px;">
+        目前：22px (點擊切換)
+      </button>
+    </div>
+    <ul class="drawer-toc-list">
+      <li class="toc-item"><a href="#sec-intro" class="toc-link">引言：從抓奪的雅各到成熟的以色列</a></li>
+      <li class="toc-item"><a href="#sec-beginning" class="toc-link">一、成熟的開始</a></li>
+      <li class="toc-item"><a href="#sec-proof" class="toc-link">二、成熟的證明</a></li>
+      <li class="toc-item"><a href="#sec-manifestation" class="toc-link">三、成熟的表顯</a></li>
+      <li class="toc-item"><a href="#sec-negative" class="toc-link toc-sub">· 與消極有關的事上成熟的表顯</a></li>
+      <li class="toc-item"><a href="#sec-positive" class="toc-link toc-sub">· 與積極有關的事上成熟的表顯</a></li>
+      <li class="toc-item"><a href="#sec-reigning" class="toc-link">四、成熟的掌權—約瑟</a></li>
+      <li class="toc-item"><a href="#sec-result" class="toc-link">五、成熟的結果—神在以色列身上達到祂造人的目的</a></li>
+      <li class="toc-item"><a href="#sec-reference" class="toc-link">參讀書目</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Article -->
+  <main class="article-container">
+    <article>
+      <!-- 全文 / 摘要 切換按鈕 -->
+      <div class="mode-tabs" aria-label="閱讀版本切換">
+        <a href="index.html" class="mode-tab active">📖 閱讀全文</a>
+        <a href="摘要.html" class="mode-tab">📋 綱要摘要</a>
+      </div>
+
+      <header class="article-header">
+        <span class="article-tag">真理篇 · 職事文摘 第十一卷·第三期</span>
+        <h1 class="article-title">成熟的表顯</h1>
+        <div class="article-meta">
+          <span>出處：《職事文摘》真理</span>
+          <span>適合手機閱讀體驗</span>
+        </div>
+      </header>
+
+      <!-- Section: 引言 -->
+      <section id="sec-intro">
+        <div class="lead-box">
+          <p>創世記三十七至四十五章是雅各成熟過程的記載，在二十七章我們看見一個抓奪的人，在三十七章我們看見一個變化的人，在四十五章末了我們看見一個成熟的人。神對付雅各最終的目的，乃是要了結他天然的生命，而把神自己作到他裏面，使他成為神的以色列。至終，在他身上，完完全全就是神，有神的彰顯，也有神的權柄。創世記末了所記載的，就是這樣生命成熟的以色列。</p>
+        </div>
+      </section>
+
+      <!-- Section: 一、成熟的開始 -->
+      <section id="sec-beginning">
+        <h2 class="section-title">成熟的開始</h2>
+        <p>雅各經過種種破碎的過程之後，生命就開始成熟。神在末後階段的對付乃是雅各成熟的開始。在這對付裏：第一，他最愛的兒子約瑟遭害；（創三七2下～34；）第二，遭遇饑荒；（四一54～57；）第三，他迫不得已打發兒子們到遠方買糧；（四二1～5；）第四，買糧的結果是第二個兒子西緬被扣；（24；）第五，饑荒加重；（四三1；）第六，他迫不得已再打發兒子們買糧，並許可他鍾愛的幼子便雅憫與他們同行。（2～14。）</p>
+        <p>神對付雅各的結果產生了以色列。（三二28，三五10。）以色列不是雅各原初的名字。雅各這名字有兩個意思：一個意思是抓奪者，抓腳跟者；另一個意思是詭詐。抓奪一面是用力量，一面是用手腕。抓奪和詭詐都是為着自己，這表明雅各是何等天然的人。神花了一百多年對付雅各，並且使用了他父親的家、母舅的家、和他自己的家，來對付他。一直等到他下埃及見到約瑟時，他所受的對付纔完畢；那時他不再是雅各，而成了以色列。</p>
+        <p>雅各是在雅博渡口被神改名為以色列，因為神在那裏對付了他天然的力量。神摸了他的大腿窩，他就成了瘸腿的人。從那時起，神的生命、神的能力在他身上逐漸顯出來。但他仍有餘剩的一點力量和手腕。一直等到他聽見約瑟失蹤的壞消息，而毫無辦法時，他的手腕和力量纔完全停了下來。以色列成熟的光景便逐漸在他身上顯明出來。</p>
+      </section>
+
+      <!-- Section: 二、成熟的證明 -->
+      <section id="sec-proof">
+        <h2 class="section-title">成熟的證明</h2>
+        <p>當雅各的兒子們告訴他約瑟還活着時，他沒有怨恨人，也沒有責怪人，只說，『罷了！罷了！』（四五28上。）不僅如此，他下埃及見約瑟時，在別是巴先獻祭給神，在敬拜裏求問神該作甚麼；他不敢再自作主張了。他下埃及和亞伯拉罕下埃及不同。亞伯拉罕下埃及是沒有神的稱許作的，（十二9～20，）而雅各下埃及是按照神的打發和命令去的。（四六1～4。）亞伯拉罕下埃及是羞恥的，雅各到埃及是光榮的，因為他已經成熟了。</p>
+      </section>
+
+      <!-- Section: 三、成熟的表顯 -->
+      <section id="sec-manifestation">
+        <h2 class="section-title">成熟的表顯</h2>
+        <p>雅各生命最成熟的表顯乃是他在埃及時。他在迦南地時，成熟的光景還不是很明顯，但他到了埃及後，就顯出他是完全成熟了。他成熟的表顯與消極和積極兩面的事有關。</p>
+
+        <h3 id="sec-negative" class="sub-section-title">與消極有關的事上成熟的表顯</h3>
+        <p>雅各見到約瑟並沒有因興奮而失去約束，以致有特別的舉動。他雖然非常高興，卻沒有放鬆自己。（28～30。）一個沒有破碎、尚未成熟的人，一遇到高興的事，就會得意忘形；但雅各沒有這種光景。其次，他到了埃及，沒有向約瑟或法老求甚麼。（30，四七7～10。）他不像從前一到哈蘭，就一味的貪求；那時他是沒有地位求的，卻偷着求。如今他到了埃及，因兒子是宰相，原是極有地位求，他卻甚麼都不求。此外，他在埃及也不像從前在哈蘭時，一味的為自己打算。他現在是個安靜的人，不見他有甚麼活動。除了祝福和說豫言以外，他是寡言少語的人。</p>
+
+        <h3 id="sec-positive" class="sub-section-title">與積極有關的事上成熟的表顯</h3>
+        <p><strong>隨時為人祝福</strong>　雅各生命成熟積極的表顯，首先是他能隨時為人祝福。他一見法老，就給法老祝福，要離開時，又給法老祝福。（四七7～10。）他從前一直向人要好處，求恩惠，甚至為着求好處，卑躬屈膝的稱他哥哥為主人，稱自己是僕人。（三二4～5，18，三三8，13～15。）但在埃及時，他在生命上成熟到一個地步，能為那時地上最高的君王祝福，而一無所求。聖經裏祝福人的原則乃是尊優的祝福卑小的。（來七7。）雅各給當代最高的君王祝福，指明他比君王還要尊優。雅各是逃難到埃及，但他一點沒有顯得寒酸、卑小；他一見法老，就伸手為他祝福。他沒有因法老是埃及的君王，而覺得自己比法老低；他乃是神的君王。</p>
+        <p>雅各不僅為法老祝福，也為所有遇見的人祝福。他為約瑟兩個兒子的祝福，更是奇妙。（創四八8～20。）約瑟要他父親照着兩個兒子天然出生的次序來祝福，但雅各卻把手剪搭過來，把次序顛倒，立次子作長子。雅各不像他父親以撒那樣糊塗。以撒為雅各祝福是糊塗的，（二七1，23，27，）但雅各為他兩個孫子祝福是確定且清楚的；這指明他的祝福是根據神的帶領。雅各不僅是成熟的，且是滿了光的。他也為他的十二個兒子祝福。（四九1～28。）他的祝福就是神的豫言，說出神對以色列十二支派的心意；這指明他這時是完全活在神面前，並與神是一。</p>
+        <p><strong>為神說豫言</strong>　雅各生命成熟第二個積極的表顯，是他為神說豫言。（1～28。）雅各不是一個有說豫言恩賜的申言者；因此，他不是憑着恩賜來說豫言。反之，他乃是被恩典組成並活在神面前，到一個地步，他所說的話就是神的話。這樣的構成和說話顯明他是生命完全成熟的人。他所說關於他兒子們的豫言，包括從那時起直到千年國的事，幾乎需要全本聖經來解釋。在他的豫言裏，他說到基督是從猶大支派出來的細羅，就是帶來平安者：『直到細羅來到，萬民都必歸順。』（10。）他豫言猶大將勝過仇敵，是強壯的獅子，受弟兄們的讚美；（8～9；）這些話都在基督身上得着應驗。在雅各的豫言裏，他也啟示他如何只仰望神的救恩，（18，）並承認神是他的牧者，（24，）指明他沒有一點是出於自己的，也不倚靠自己。</p>
+        <p><strong>扶着杖頭敬拜神</strong>　雅各生命成熟的第三個積極表顯，是他在祝福約瑟二子之後，扶着杖頭敬拜神。（四七31—七十士希臘文譯本將『在牀頭』譯為『扶着杖頭』。）他有一根走路用的杖，他就扶着那根杖敬拜神；這指明他承認他的一生在地上是客旅，是受神帶領的。他的杖是他一生走路用的，說出他的歷史。他在一生終了扶着這根杖敬拜神；這啟示他向神的敬拜是基於受神帶領的經歷。這樣的敬拜是一個生命成熟之人的結局。</p>
+        <p><strong>為人溫柔</strong>　雅各生命成熟的第四個積極表顯，是他為人溫柔。雅各為着自己死後的埋葬，溫柔的求他兒子約瑟用恩慈和誠信待他。（四七29～31，四九29～31。）這樣的溫柔也是一個人生命十足成熟的表顯。</p>
+        <p><strong>相信神的應許</strong>　雅各生命成熟的第五個積極表顯，是他相信神的應許。（29～32。）他臨終時雖是在埃及，但他對埃及沒有任何指望，他全心盼望神所應許之美地。因此，他要他的眾子將他葬在美地。那要求指明他是存着信心死的。他相信他的子孫必照着神的應許承受美地。（二八13，三五12，來十一13。）</p>
+      </section>
+
+      <!-- Section: 四、成熟的掌權—約瑟 -->
+      <section id="sec-reigning">
+        <h2 class="section-title">成熟的掌權—約瑟</h2>
+        <p>就着豫表說，約瑟是聯於雅各的，是雅各這個成熟生命的掌權部分。（創四一39～44。）約瑟的經歷豫表基督的經歷。惟有一種生命能叫蒙召者為神掌權，就是基督那體貼神心意，實行神旨意，經過死而復活的獨一生命。在原則上，有這些特點的生命也見於約瑟身上。約瑟的歷史就是體貼父親的心意，遵行父親的意思，經過苦難並在埃及掌權的生命。這個掌權的人身上有許多特點：</p>
+        <p>（一）他是父親所愛的。（三七3～4，參太三17，十七5。）</p>
+        <p>（二）他遵照父親的意思服事他的弟兄們。（創三七12～17，參約六38。）</p>
+        <p>（三）他為所服事的弟兄們嫉妒苦害。（創三七4～5，18～36，參太二六4，14～16，約十五25，徒十38～39。）</p>
+        <p>（四）他甘心為奴僕。（創三九1～6上，參太二十27～28，腓二7。）</p>
+        <p>（五）他因拒絕罪惡而受苦害。（創三九7～四一13，參約十八12～13，29～40，十九1～42。）</p>
+        <p>（六）他被神興起、高舉、並得着榮耀。（創四一14～44，參太二八18，徒二33，36，來二9，詩六八18。）</p>
+        <p>（七）他能供給人生命。（創四一47～57，四七12～24，參約六22～63。）約瑟所以能在寶座上掌權，乃因他能把糧食供應人；因此，要能掌權，就必須能供應生命。今天在召會中原則也是如此，只有能供應生命的人，纔能掌管並運用權柄。</p>
+        <p>（八）他愛弟兄且不計算弟兄的過錯。（創四二25，四三16～34，四五5～8，五十15～21，參羅十一26，亞十二10，啟一7。）</p>
+        <p>（九）他接受神在環境上的安排，而成全神的旨意。（創四五5，7，五十20，參來十5～9。）</p>
+        <p>（十）他以父親為念，並叫父親心滿意足。（創四七31。）</p>
+        <p>（十一）他體貼父親的心意而遵行父親的意思。（五十5～13。）</p>
+        <p>（十二）他得着雙分的祝福。約瑟本是一個支派，卻變作兩個支派；藉着他的兩個兒子以法蓮和瑪拿西，他得了雙分地土。（四八5，書十六～十七。）</p>
+        <p>（十三）他與他的弟兄們有分別。創世記四十九章二十六節說，他是『與他弟兄迥別之人』。迥別之人，希伯來文是 nazir，拿則耳；同字在士師記十三章五節、七節，和十六章十七節裏，譯為拿細耳人。拿細耳人就是自願奉獻的人。</p>
+        <p>（十四）他相信神的應許而顧到神的目的。他相信神必要成全祂的應許，把以色列人從埃及帶回到迦南地，所以臨終的時候，囑咐以色列的子孫要把他的骸骨帶到迦南地去。（創五十24～25。）</p>
+      </section>
+
+      <!-- Section: 五、成熟的結果—神在以色列身上達到祂造人的目的 -->
+      <section id="sec-result">
+        <h2 class="section-title">成熟的結果—神在以色列身上達到祂造人的目的</h2>
+        <p>雅各生命成熟的結果就是為神產生以色列，神的君王。以色列有兩個重要的特點：第一，在地上彰顯神；第二，在地上為神掌權。一面雅各在埃及見證並彰顯神，一面雅各的兒子約瑟掌權管治。</p>
+        <p>創世記一章給我們看見神創造人的目的：『神說，我們要按着我們的形像，照着我們的樣式造人，使他們管理…。』（26。）神的目的是要人有祂的形像彰顯祂，並有祂的管治權代表祂；彰顯神並為神掌權，就是神造人之目的的兩方面。雅各生命成熟，成為以色列時，他在埃及就顯出這兩面。那時，天然的雅各被神作到一個地步，成為以色列，滿了神的成分。以色列的『列』字是『伊勒』，意思是『神』。因此，賜給雅各的以色列這名指明神在人裏面。至終，神已完全調在他裏面，他有神的生命、性情、形像，也有神的權柄。</p>
+        <p>並且，在創世記四十九章一至二十八節祝福的話，指明雅各說話就是神說話，他已與神調和成為一個神人。他是神的以色列，就是神的君王。他這神人不是平常人，乃是有權柄的君王。表面看是約瑟在埃及掌權，但實際掌權的乃是稱為以色列的雅各。（四一40～57，四七11～27，五十14～26。）埃及是法老的國家，但權柄實際是在以色列手裏。這時的以色列裏面滿了神，在他身上有神的形像和權柄。這是神在蒙召者身上的目的，也就是神那永遠的目的，在豫表上達到了。</p>
+      </section>
+
+      <!-- Reference -->
+      <section id="sec-reference">
+        <div class="reference-box">
+          📖 參讀：李常受文集一九五九年第四册，創世記概論，第三章；李常受文集一九五四年第一册，舊約查讀記錄，第十五章。
+        </div>
+      </section>
+
+      <!-- Footer Navigation -->
+      <div class="footer-nav">
+        <a href="../接受聖靈的管治/index.html" class="nav-card-btn">
+          <span class="nav-card-sub">上一篇</span>
+          <span class="nav-card-title">← 接受聖靈的管治</span>
+        </a>
+        <a href="../index.html" class="nav-card-btn" style="text-align: right;">
+          <span class="nav-card-sub">返回目錄</span>
+          <span class="nav-card-title">聚會文章列表 →</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="fabTop" class="fab-top" aria-label="回到頁首" title="回到頂部">
+    <svg viewBox="0 0 24 24">
+      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+    </svg>
+  </button>
+
+  <script>
+    // --- 1. 字級大小循環切換 (22px -> 26px -> 30px) ---
+    const FONT_SIZES = [22, 26, 30];
+    const STORAGE_KEY_FONT = 'meeting_reader_font_size';
+    const STORAGE_KEY_THEME = 'meeting_reader_theme';
+
+    let currentFontSize = parseInt(localStorage.getItem(STORAGE_KEY_FONT), 10) || 22;
+    if (!FONT_SIZES.includes(currentFontSize)) {
+      currentFontSize = 22;
+    }
+
+    const fontSizeBtn = document.getElementById('fontSizeBtn');
+    const drawerFontCycleBtn = document.getElementById('drawerFontCycleBtn');
+
+    function updateFontSize(size) {
+      currentFontSize = size;
+      document.documentElement.style.setProperty('--font-size-base', `${size}px`);
+      if (fontSizeBtn) fontSizeBtn.textContent = `${size}px`;
+      if (drawerFontCycleBtn) drawerFontCycleBtn.textContent = `目前：${size}px (點擊切換)`;
+      localStorage.setItem(STORAGE_KEY_FONT, size);
+    }
+
+    function cycleFontSize() {
+      const idx = FONT_SIZES.indexOf(currentFontSize);
+      const nextIdx = (idx + 1) % FONT_SIZES.length;
+      updateFontSize(FONT_SIZES[nextIdx]);
+    }
+
+    fontSizeBtn.addEventListener('click', cycleFontSize);
+    drawerFontCycleBtn.addEventListener('click', cycleFontSize);
+    updateFontSize(currentFontSize);
+
+    // --- 2. 主題模式切換 (Sepia -> Light -> Dark) ---
+    const THEMES = ['sepia', 'light', 'dark'];
+    const THEME_ICONS = { sepia: '🌓', light: '☀️', dark: '🌙' };
+    let currentTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'sepia';
+    if (!THEMES.includes(currentTheme)) currentTheme = 'sepia';
+
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeIcon) themeIcon.textContent = THEME_ICONS[theme] || '🌓';
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const idx = THEMES.indexOf(currentTheme);
+      const nextTheme = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(nextTheme);
+    });
+    applyTheme(currentTheme);
+
+    // --- 3. 漢堡選單 (抽屜選單) 開關與段落快速跳轉 ---
+    const menuBtn = document.getElementById('menuBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawer = document.getElementById('drawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const tocLinks = document.querySelectorAll('.drawer-toc-list a');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    // 點擊章節連結後關閉抽屜
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // --- 4. 滾動進度條與回到頂部按鈕 ---
+    const progressBar = document.getElementById('reading-progress');
+    const fabTop = document.getElementById('fabTop');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      if (progressBar) progressBar.style.width = `${progress}%`;
+
+      if (scrollTop > 300) {
+        fabTop.classList.add('show');
+      } else {
+        fabTop.classList.remove('show');
+      }
+    }, { passive: true });
+
+    fabTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
