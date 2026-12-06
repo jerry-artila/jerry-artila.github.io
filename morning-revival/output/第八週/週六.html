@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第八週 • 週六 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1 active">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第八週</span>
+            <span class="badge">週六</span>
+          </div>
+          <h2 class="main-title">
+            成熟的過程
+          </h2>
+          <p class="reading-scripture">讀經：創四七 7、10，來六 1，西一 28 ～ 29，弗四 14</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">西一27～28</span>
+              『神願意叫他們知道，這奧祕的榮耀在外邦人中是何等的豐富，就是基督在你們裏面成了榮耀的盼望；我們宣揚祂，是用全般的智慧警戒各人，教導各人，好將各人在基督裏成熟的獻上。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              保羅的職事是把基督分賜到人裏面，使他們在基督裏長大成熟，得以完全並完整。然而今天許多基督教工人卻沒有將各人在基督裏成熟的獻上這個觀念，他們工作的目標不是這個。但我們必須與保羅有同樣的目標。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              我們向不信的人傳福音，將基督供應給他們，幫助他們接受主時，我們的目標不該僅僅是叫他們蒙拯救脫離火湖，脫離神的定罪。我們的目標…乃是把基督供應到他們裏面，使他們至終能在基督裏成熟的被獻上。…我們和聖徒們交通時，也該有同樣的目標。當我們接觸聖徒時，我們的目標應當是將基督供應到他們裏面，好使他們在基督裏成熟。
+            </p>
+              <p class="content-paragraph">
+              我們越以基督爲我們的生命和人位，就越能彀把基督供應給人。我們旣經歷了基督，也憑祂而活，我們就影響別人也如此。我們需要享受基督作我們的美地，在祂身上勞苦，在祂裏面生活，在祂裏面行動，並且在祂裏面行事爲人。我們若是這樣的人，就可以將我們所經歷、所憑以生活的基督灌輸到別人裏面。
+            </p>
+              <p class="content-paragraph">
+              我們要將各人在基督裏成熟的獻上，就必須將基督那追測不盡的豐富供應給人，爲着建造召會，完成神永遠的定旨。（弗三 8 ～ 11。）你可能是公認的好弟兄、好姊妹，卻仍然缺少基督的豐富。我出外盡職接觸聖徒時，遇到許多公認的好弟兄、好姊妹，但他們在日常生活裏缺少基督的豐富。願主在我們裏面喚起我們，使我們渴慕得着在基督裏的豐富。
+            </p>
+              <p class="content-paragraph">
+              我們乃是藉着用基督與召會的完滿啓示，完成神的話，（西一 25 ～ 27，）而將各人在基督裏成熟的獻上。我們若要將人在基督裏成熟的獻上，就必須幫助他們得着神完成的話，就是關於基督是神的奧祕，以及召會是基督的奧祕。然而，我們若看看自己的光景，就知道我們當中沒有多少人能這樣完成神的話。爲這緣故，我有負擔使大家受激勵，起來追求主。我們必須飢渴的要祂、追求祂，直到我們都被祂的豐富充滿。
+            </p>
+              <p class="content-paragraph">
+              你要持守着基督作真實，在一切事上長到基督那賜生命的靈裏面。這個就叫我們作新人。若是我們在一切事上都長到基督裏面，在基督裏面就沒有這樣的人，也沒有那樣的人，甚麼樣的人都沒有，惟有基督是一切，又在一切之內，這就是新人。在愛裏持守着基督這個真實，在一切事上長到基督裏面，就不再是我們各種不同的人了。在一切事上長到基督裏面，我們大家在基督裏就是一個了。這一個就是新人。
+            </p>
+              <p class="content-paragraph">
+              在各處的召會中並沒有一定的規矩來規範我們，叫我們大家一致行動；但因着各地的弟兄姊妹都是在愛裏持守着基督作真實，在一切事上長到基督裏面，結果自然就以基督爲人位。你甚麼都長到祂裏面了，祂就是你的人位。如果在六大洲的弟兄姊妹都是以基督作人位，自然的全地上的眾弟兄姊妹，在祂的恢復中就是一個新人。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>

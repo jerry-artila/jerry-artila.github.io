@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第八週 • 週四 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1 active">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第八週</span>
+            <span class="badge">週四</span>
+          </div>
+          <h2 class="main-title">
+            成熟的過程
+          </h2>
+          <p class="reading-scripture">讀經：創四七 7、10，來六 1，西一 28 ～ 29，弗四 14</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">彼後一5</span>
+              『正因這緣故，你們要分外殷勤，在你們的信上，充足的供應美德，在美德上供應知識。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">彼後一7</span>
+              『在敬虔上供應弟兄相愛，在弟兄相愛上供應愛。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              彼後一章五至十一節…這一段，是說到藉生命長大發展，得豐富進入永遠的國。…在五節彼得勸我們在我們的信上，充足的供應美德。…在信上供應美德，就是運用信發展美德。
+            </p>
+            <p class="content-paragraph">
+              這裏的『供應』一辭，實際上的意思就是發展。彼得的意思是叫我們要發展我們所已經有的。我們有信，現今在我們的信上，我們需要發展美德。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              彼得在彼後一章五節所題的信，是神所分給我們同樣寶貴的信，（1，）作新約生命之福共同的分，以開始我們基督徒的生活。我們需要運用這信，使神聖生命的美德在以下的步驟裏得着發展，達到成熟。彼後一章的信可比喻爲種子。在其他場合我曾指出，彼前一章的種子是有基督在其中作生命的話。現今在彼後一章，這種子成爲我們的信；毫無疑問，這就是同樣寶貴的信。這寶貴的信與作種子的基督乃是一。…種子種在土裏以後，就需要發展。信的種子的發展，原則是一樣的。在我們的信上，我們需要發展美德。…若把信看作種子，美德就可視爲出於這種子的根。
+            </p>
+              <p class="content-paragraph">
+              在一章五節彼得也叫我們要『在美德上供應知識』。美德，卽有活力的行動，需要對神和我們主耶穌之認識的充足供應，（2 ～ 3，8，）好叫我們享受以下的發展。這認識乃是有關一切關於神聖生命和敬虔的事，以及那有分於神性情之事的。（3 ～ 4。）在我們的美德上，我們所需要發展的知識，包括對神和我們救主的認識，對神經綸的認識，對信所是的認識，以及對神聖的能力、榮耀、美德、性情和生命的認識。…至終，在七節我們看見弟兄相愛和愛，作爲花和果子。
+            </p>
+              <p class="content-paragraph">
+              七節的愛，原文在新約中用以指神聖的愛，就是神在祂性情上的所是。（約壹四 8，16。）…這樣的愛需要在弟兄相愛上得着發展，以管治弟兄相愛，並在其中流通，好完全彰顯是這愛的神。信可視爲生命的種子，這更高尚的愛乃是這種子得着完全發展的果子，（彼後一 8，）其間的六步發展就是這種子長大以致成熟的步驟。
+            </p>
+              <p class="content-paragraph">
+              有時候，我們也許用一點弟兄的愛，狹窄、有限的愛弟兄。在我們的愛裏也許有偏愛，我們也許愛某些弟兄過於別人。我們也許宣稱我們愛眾聖徒，但我們對他們的愛並不一樣。因爲彼得很老練，並知道聖徒中間的情況，所以他不停在弟兄相愛，而往前說到愛，說到神聖的愛，就是父神用以愛全人類，愛信徒和罪人，那深刻、高尚的愛。…正如神降雨給義人，也給不義的人，〔參太五 44 ～ 47，〕照樣，我們應當不僅愛我們的弟兄，也愛我們的仇敵。人要愛自己的弟兄，不需要花許多力量或精力。但要愛我們的仇敵，的確需要特別的力量和精力。我們都需要有這高尚的愛。
+            </p>
+              <p class="content-paragraph">
+              彼後一章五至七節有從信到愛的發展。這發展包括美德、知識、節制、忍耐和敬虔。至終，有完全的發展和成熟，從信的種子，經過美德和知識的根，節制的榦，以及忍耐和敬虔的枝子，到弟兄相愛以及愛的花和果子。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>
