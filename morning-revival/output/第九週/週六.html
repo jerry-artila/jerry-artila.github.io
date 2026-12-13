@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第九週 • 週六 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1 active">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第九週</span>
+            <span class="badge">週六</span>
+          </div>
+          <h2 class="main-title">
+            祝福
+          </h2>
+          <p class="reading-scripture">讀經：創四七 7、10，四八 9、14 ～ 16、20，來五 6，七 7，十一 21，民六 22 ～ 27，林後十三 14</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創四九1</span>
+              『雅各叫了他的兒子們來，說，你們都來聚集，我好把你們日後必遇的事告訴你們。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">創四九28</span>
+              『這一切就是以色列的十二支派；這也是他們的父親祝福他們時，對他們所說的話。他爲他們所祝的福，都是按着各人的福分。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              雅各抓奪的手最終成了祝福的手。…在創世記二十五章我們看見，雅各甚至在母腹中就開始抓奪。…但在四十七和四十八章我們看見，這兩隻抓奪的手成了祝福的手，將人帶到神面前，並將神供應到人裏面，使他們享受祂。…在這裏我們看見生命的長大並成熟。一個抓奪者，抓腳跟者，成了當時地上最偉大的人。他能祝福法老，因爲他比法老大。他藉着生命的路成了這樣的人。我們需要生命的長大和生命的成熟，這樣我們就能被基督充滿，成爲能祝福別人的人。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              要用祝福說豫言，我們必須履行四個條件。第一個條件是認識神，認識神的心願，和神的定旨。在創世記四十九章，神、神的心願和神的定旨，都藉着雅各的話啓示出來。…這話是何等高深奧妙！這章是一粒非常豐富的種子，要在聖經其餘的部分經過奇妙的發展。要說這樣的話，我們必須認識神，必須認識神的心，也必須認識神的定旨。
+            </p>
+              <p class="content-paragraph">
+              第二個條件是認識人，認識每個人的真實情況。你也許以爲，父親應當很容易認識自己的兒子，所以雅各很容易認識他的十二個兒子。…許多時候，我們對兒女的認識相當盲目，好像以撒對雅各的認識一樣。表面看來，我們作父母的認識兒女；實際上，我們旣不知道他們的所是，也不知道他們的所在。但雅各對他的兒子們有透徹的認識。每一種情況、處境和隱藏的難處，在他眼中都很清楚。照樣，我們若要在召會中說這樣的話，必須認識召會、長老、和所有的弟兄姊妹。這不是容易的。…我們不該按着我們頭腦的領會認識人；我們必須按着靈認識人。創世記四十九章指明，雅各對他的兒子們有正確的認識。他知道他們的行爲，他們的情況，和他們的處境。雅各是認識人的專家。他有屬靈的 X 光。當他用祝福說豫言時，這屬天的 X 光使他每個兒子的情況在他眼中明如水晶。他對兒子們的認識，彰顯在他論到每個兒子所說簡明的話上。
+            </p>
+              <p class="content-paragraph">
+              雖然我們可能認識神，認識神的心和神的定旨，也可能認識別人的情況，但我們若是貧窮的，我們仍然不能祝福他們。一位親愛的聖徒可能很純潔，絕對爲着神，並且配得豐富的祝福。然而，我若是貧窮的，能給他甚麼祝福呢？按屬靈說，我也許只有一角錢，我需要爲自己留下兩分錢。因此，我只能給人八分錢的祝福。然而，雅各滿了豐富。因他不缺少豐富，所以他能祝福別人。事實上，那些領受他祝福之人的度量，遠不及他的豐富。
+            </p>
+              <p class="content-paragraph">
+              〔此外，〕我們還需要剛強活躍的靈。雅各在這章裏的話，是他在臨終的時候說的。許多基督徒臨終時，不僅身體輭弱，全人也都輭弱。因此，他們沒有剛強的靈可以運用，藉着祝福別人說豫言。雖然雅各肉身將死，在屬靈上卻滿有活力。他的身體卽將死去，但他在靈裏剛強活躍。所以，要用祝福說豫言，我們必須認識神，認識人和人的情況，有神的豐富，並有剛強的靈。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../app.js?v=daf9656e"></script>
+</body>
+</html>
