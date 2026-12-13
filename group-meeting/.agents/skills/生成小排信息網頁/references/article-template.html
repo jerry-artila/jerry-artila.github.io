@@ -11,8 +11,8 @@
       --card-bg: #ffffff;
       --text-color: #2c2825;
       --text-muted: #736b63;
-      --accent-color: {{ACCENT_SEPIA}};
-      --accent-light: {{ACCENT_LIGHT_SEPIA}};
+      --accent-color: #215a36;
+      --accent-light: rgba(33, 90, 54, 0.08);
       --border-color: #e4ddd2;
       --header-bg: rgba(247, 244, 238, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -30,8 +30,8 @@
       --card-bg: #ffffff;
       --text-color: #1f2328;
       --text-muted: #656d76;
-      --accent-color: {{ACCENT_LIGHT}};
-      --accent-light: {{ACCENT_LIGHT_LIGHT}};
+      --accent-color: #27673e;
+      --accent-light: rgba(39, 103, 62, 0.08);
       --border-color: #e2e4e8;
       --header-bg: rgba(251, 251, 251, 0.94);
     }
@@ -41,8 +41,8 @@
       --card-bg: #202226;
       --text-color: #e3e6eb;
       --text-muted: #959da8;
-      --accent-color: {{ACCENT_DARK}};
-      --accent-light: {{ACCENT_LIGHT_DARK}};
+      --accent-color: #68b984;
+      --accent-light: rgba(104, 185, 132, 0.16);
       --border-color: #31353d;
       --header-bg: rgba(22, 23, 26, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -260,6 +260,21 @@
       height: 1.1em;
       background: var(--accent-color);
       border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    h3.sub-section-title {
+      font-size: calc(var(--font-size-base) * 1.12);
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-color);
+      margin-top: 1.8rem;
+      margin-bottom: 0.9rem;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent-color);
+      border-radius: 4px;
+      scroll-margin-top: calc(var(--header-height) + 16px);
     }
 
     /* Text Paragraphs & Lists */
@@ -269,6 +284,11 @@
       text-justify: inter-ideograph;
       text-wrap: pretty;
       letter-spacing: 0.02em;
+    }
+
+    p strong {
+      color: var(--accent-color);
+      font-weight: 700;
     }
 
     ul.summary-list, ol.summary-list {
@@ -286,6 +306,38 @@
     ul.summary-list li strong, ol.summary-list li strong {
       color: var(--accent-color);
       font-weight: 700;
+    }
+
+    /* Pull Quote & Callout Box */
+    .pull-quote {
+      margin: 1.8rem 0;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: calc(var(--font-size-base) * 1.08);
+      font-weight: 700;
+      color: var(--accent-color);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      background: var(--accent-light);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+
+    .callout-box {
+      margin: 2.2rem 0;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-box h2.section-title {
+      margin-top: 0;
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
     }
 
     /* Lead Quote Box */
@@ -432,6 +484,12 @@
       line-height: 1.45;
       border-radius: 8px;
       transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link.toc-sub {
+      padding-left: 26px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     .toc-link:hover, .toc-link:active {

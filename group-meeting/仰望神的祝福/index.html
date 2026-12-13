@@ -11,8 +11,8 @@
       --card-bg: #ffffff;
       --text-color: #2c2825;
       --text-muted: #736b63;
-      --accent-color: #8c281f;
-      --accent-light: rgba(140, 40, 31, 0.08);
+      --accent-color: #215a36;
+      --accent-light: rgba(33, 90, 54, 0.08);
       --border-color: #e4ddd2;
       --header-bg: rgba(247, 244, 238, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -30,8 +30,8 @@
       --card-bg: #ffffff;
       --text-color: #1f2328;
       --text-muted: #656d76;
-      --accent-color: #9c2720;
-      --accent-light: rgba(156, 39, 32, 0.08);
+      --accent-color: #27673e;
+      --accent-light: rgba(39, 103, 62, 0.08);
       --border-color: #e2e4e8;
       --header-bg: rgba(251, 251, 251, 0.94);
     }
@@ -41,8 +41,8 @@
       --card-bg: #202226;
       --text-color: #e3e6eb;
       --text-muted: #959da8;
-      --accent-color: #e5534b;
-      --accent-light: rgba(229, 83, 75, 0.16);
+      --accent-color: #68b984;
+      --accent-light: rgba(104, 185, 132, 0.16);
       --border-color: #31353d;
       --header-bg: rgba(22, 23, 26, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -263,6 +263,20 @@
       flex-shrink: 0;
     }
 
+    h3.sub-section-title {
+      font-size: calc(var(--font-size-base) * 1.12);
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-color);
+      margin-top: 1.8rem;
+      margin-bottom: 0.9rem;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent-color);
+      border-radius: 4px;
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+
     /* Text Paragraphs & Lists */
     p {
       margin-bottom: 1.25rem;
@@ -275,6 +289,55 @@
     p strong {
       color: var(--accent-color);
       font-weight: 700;
+    }
+
+    ul.summary-list, ol.summary-list {
+      margin: 0.8rem 0 1.5rem 0;
+      padding-left: 1.4em;
+    }
+
+    ul.summary-list li, ol.summary-list li {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-height: var(--line-height-base);
+    }
+
+    ul.summary-list li strong, ol.summary-list li strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* Pull Quote & Callout Box */
+    .pull-quote {
+      margin: 1.8rem 0;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: calc(var(--font-size-base) * 1.08);
+      font-weight: 700;
+      color: var(--accent-color);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      background: var(--accent-light);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+
+    .callout-box {
+      margin: 2.2rem 0;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-box h2.section-title {
+      margin-top: 0;
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
     }
 
     /* Lead Quote Box */
@@ -423,6 +486,12 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
+    .toc-link.toc-sub {
+      padding-left: 26px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
     .toc-link:hover, .toc-link:active {
       background: var(--accent-light);
       color: var(--accent-color);
@@ -552,6 +621,9 @@
       <li class="toc-item"><a href="#sec-intro" class="toc-link">引言：所有的問題都是在乎神的祝福</a></li>
       <li class="toc-item"><a href="#sec-all-depends-blessing" class="toc-link">一、都是在乎神的祝福</a></li>
       <li class="toc-item"><a href="#sec-no-hindrance" class="toc-link">二、學習不攔阻神的祝福</a></li>
+      <li class="toc-item"><a href="#sec-find-reason" class="toc-link toc-sub">· 要找出不蒙祝福的原因</a></li>
+      <li class="toc-item"><a href="#sec-deal-weakness" class="toc-link toc-sub">· 對付我們的輭弱</a></li>
+      <li class="toc-item"><a href="#sec-not-right-wrong" class="toc-link toc-sub">· 不在於對錯</a></li>
       <li class="toc-item"><a href="#sec-ungrounded-work" class="toc-link">三、祝福就是神沒有根據的工作</a></li>
       <li class="toc-item"><a href="#sec-future-of-work" class="toc-link">四、工作的前途在於神的祝福</a></li>
       <li class="toc-item"><a href="#sec-reference" class="toc-link">參讀書目</a></li>
@@ -599,10 +671,15 @@
         <h2 class="section-title">學習不攔阻神的祝福</h2>
         <p>今天基本的問題，就是要學習不攔阻神的祝福。有的傾向，叫神沒有法子祝福，我們必須除去。有的脾氣，叫神沒有法子祝福，我們也必須除去。我們要學習信神的祝福，要學習投靠神的祝福，而同時就也要學習除去神祝福的攔阻。</p>
         <p>我們必須看見，主是不留下一樣美物不給我們的。工作作不起來，弟兄姊妹的情形不好，得救的人數不加增的時候，我們不要推到環境上去，也不要推到別人身上，怪這個弟兄不好，怪那個弟兄不行。恐怕是因為在我們身上有攔阻祝福的東西。主如果在我們身上走得通，就像神從前對以色列人說，『你們…以此試試我，是否為你們敞開天上的窗戶，傾福與你們，甚至無處可容。』（瑪三10。）神的祝福應當是『無處可容』纔可以。神今天還是說這話。祝福的生活，必須是基督徒經常的生活。蒙祝福的工作，必須是我們經常的工作。若有不蒙祝福的情形發生，你要說，『主，可能是我這裏有難處。』</p>
-        <p><strong>要找出不蒙祝福的原因</strong>　能蒙祝福，或者不能蒙祝福，是有一定的樣子，一定的條件的。不是碰巧的，不是偶遇的。神有祂的道路，神憑着祂自己的規律來作事。任何人不蒙神祝福，都是有原因的。不蒙祝福的人，千萬不要把責任推到時局去，推到環境去。不蒙祝福，總歸有原因的。</p>
+        <h3 id="sec-find-reason" class="sub-section-title">要找出不蒙祝福的原因</h3>
+        <p>能蒙祝福，或者不能蒙祝福，是有一定的樣子，一定的條件的。不是碰巧的，不是偶遇的。神有祂的道路，神憑着祂自己的規律來作事。任何人不蒙神祝福，都是有原因的。不蒙祝福的人，千萬不要把責任推到時局去，推到環境去。不蒙祝福，總歸有原因的。</p>
         <p>如果我們在主面前，能被帶到一個地步，從心裏學習仰望神的祝福，同時從心裏求神指給我們看，不能蒙祝福的原因在那裏，神的工作就有很大的前途。不然的話，工作就沒有多大的效力，就沒有多大的結果。巴不得我們活在地上，是仰望神的祝福過日子的人。沒有一件事能像神的祝福那麼要緊。因為工作的果效是在祝福裏頭。</p>
-        <p><strong>對付我們的輭弱</strong>　我們各人都有各人的輭弱。有的輭弱，好像神讓你過去。有的輭弱，好像神非常認真，不讓你過去；你一有這輭弱，就得不着祝福。有的輭弱，好像神不在乎，好像再錯一點，神都不計較。但是，有的輭弱，神非常認真。所以，我們要小心，有的輭弱，可能失去神的祝福。我們也許不能除去所有的輭弱，但是我們要求神憐憫我們，叫我們能作一個蒙祝福的人。我們可以對主說，『主，我這器皿雖然不強，但這器皿不能太低，低到不能蒙祝福；不能太小，小到不能蒙祝福。』我們雖然低，我們雖然小，但是還是能蒙祝福的人。神的祝福，神的賜恩，就是神的工作。所以我們盼望神憐憫我們。</p>
-        <p><strong>不在於對錯</strong>　從前有一個同工，對另一個同工有了爭執，話完全是對的，事情也很對。這位弟兄雖然沒有錯，但是作工的人，作事是否只根據於錯不錯？或是根據於神祝福不祝福？許多的事情，你可以作得對；但是，你作得對，神不祝福怎麼辦？我們每一個舉動，不是問對與不對，乃是問有沒有神的祝福。我們在這裏不是爭是非的問題，乃是問神祝不祝福。因為要求工作上的祝福，限制了我們許多話語，限制了我們平常的生活。就是你對，但是神的祝福給不給你呢？你很容易把你自己的那個祝福斷掉，同時也把那個弟兄的祝福斷掉了。對不對，不是我們作事的標準。我們要仰望神的祝福。你作得都對，神能不能祝福你們兩個的工作呢？我們的生活要受神祝福的支配。</p>
+
+        <h3 id="sec-deal-weakness" class="sub-section-title">對付我們的輭弱</h3>
+        <p>我們各人都有各人的輭弱。有的輭弱，好像神讓你過去。有的輭弱，好像神非常認真，不讓你過去；你一有這輭弱，就得不着祝福。有的輭弱，好像神不在乎，好像再錯一點，神都不計較。但是，有的輭弱，神非常認真。所以，我們要小心，有的輭弱，可能失去神的祝福。我們也許不能除去所有的輭弱，但是我們要求神憐憫我們，叫我們能作一個蒙祝福的人。我們可以對主說，『主，我這器皿雖然不強，但這器皿不能太低，低到不能蒙祝福；不能太小，小到不能蒙祝福。』我們雖然低，我們雖然小，但是還是能蒙祝福的人。神的祝福，神的賜恩，就是神的工作。所以我們盼望神憐憫我們。</p>
+
+        <h3 id="sec-not-right-wrong" class="sub-section-title">不在於對錯</h3>
+        <p>從前有一個同工，對另一個同工有了爭執，話完全是對的，事情也很對。這位弟兄雖然沒有錯，但是作工的人，作事是否只根據於錯不錯？或是根據於神祝福不祝福？許多的事情，你可以作得對；但是，你作得對，神不祝福怎麼辦？我們每一個舉動，不是問對與不對，乃是問有沒有神的祝福。我們在這裏不是爭是非的問題，乃是問神祝不祝福。因為要求工作上的祝福，限制了我們許多話語，限制了我們平常的生活。就是你對，但是神的祝福給不給你呢？你很容易把你自己的那個祝福斷掉，同時也把那個弟兄的祝福斷掉了。對不對，不是我們作事的標準。我們要仰望神的祝福。你作得都對，神能不能祝福你們兩個的工作呢？我們的生活要受神祝福的支配。</p>
         <p>在神的工作上，不只錯的，神不祝福；有時就是對的，神也不祝福。一同心，一站在一起，祝福就來。弟兄和弟兄的爭執，是非常嚴重的事。就事論事，是完全對的，但是祝福停了！我們要看見這件事的嚴重。我們不要隨便說話，不要以為對就好。主如果憐憫我們，弟兄對弟兄的話語，弟兄對弟兄的批評，要特別的小心。對了，神不祝福，有甚麼用？工作絕不建造在我們的能力上，也不建造在我們的恩賜上，也不建造在我們的忠心上，也不建造在我們的勤勞上。我們整個工作，就是建造在神的祝福上。</p>
       </section>
 
