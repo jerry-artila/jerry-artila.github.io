@@ -260,6 +260,7 @@
       height: 1.1em;
       background: var(--accent-color);
       border-radius: 2px;
+      flex-shrink: 0;
     }
 
     h3.sub-section-title {
@@ -305,6 +306,38 @@
     ul.summary-list li strong, ol.summary-list li strong {
       color: var(--accent-color);
       font-weight: 700;
+    }
+
+    /* Pull Quote & Callout Box */
+    .pull-quote {
+      margin: 1.8rem 0;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: calc(var(--font-size-base) * 1.08);
+      font-weight: 700;
+      color: var(--accent-color);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      background: var(--accent-light);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+
+    .callout-box {
+      margin: 2.2rem 0;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-box h2.section-title {
+      margin-top: 0;
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
     }
 
     /* Lead Quote Box */
@@ -453,8 +486,8 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .toc-link.sub-item {
-      padding: 7px 12px 7px 28px;
+    .toc-link.toc-sub {
+      padding-left: 26px;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
@@ -590,9 +623,9 @@
       <li class="toc-item">
         <a href="#sec-purpose" class="toc-link">二、聖靈管治的用意</a>
         <ul style="list-style:none;">
-          <li class="toc-item"><a href="#sec-discipline" class="toc-link sub-item">1. 管教</a></li>
-          <li class="toc-item"><a href="#sec-education" class="toc-link sub-item">2. 教育</a></li>
-          <li class="toc-item"><a href="#sec-tearing-down" class="toc-link sub-item">3. 拆毀</a></li>
+          <li class="toc-item"><a href="#sec-discipline" class="toc-link toc-sub">1. 管教</a></li>
+          <li class="toc-item"><a href="#sec-education" class="toc-link toc-sub">2. 教育</a></li>
+          <li class="toc-item"><a href="#sec-tearing-down" class="toc-link toc-sub">3. 拆毀</a></li>
         </ul>
       </li>
       <li class="toc-item"><a href="#sec-position" class="toc-link">三、聖靈管治的地位</a></li>
