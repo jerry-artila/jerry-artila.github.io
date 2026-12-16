@@ -1,5 +1,6 @@
 node_modules
 .vscode
+.DS_Store
 group-meeting/page 50.png
 group-meeting/page 51.png
 group-meeting/page 52.png
