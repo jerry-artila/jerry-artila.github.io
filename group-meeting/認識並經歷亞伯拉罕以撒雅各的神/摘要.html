@@ -222,7 +222,7 @@
     }
 
     .article-title {
-      font-size: calc(var(--font-size-base) * 1.55);
+      font-size: calc(var(--font-size-base) * 1.6);
       line-height: 1.35;
       font-weight: 800;
       color: var(--text-color);
@@ -239,11 +239,11 @@
 
     /* Headings */
     h2.section-title {
-      font-size: calc(var(--font-size-base) * 1.25);
+      font-size: calc(var(--font-size-base) * 1.28);
       line-height: 1.4;
       font-weight: 700;
       color: var(--accent-color);
-      margin-top: 2.4rem;
+      margin-top: 2.6rem;
       margin-bottom: 1.1rem;
       padding-bottom: 0.4rem;
       border-bottom: 1.5px solid var(--border-color);
@@ -263,6 +263,20 @@
       flex-shrink: 0;
     }
 
+    h3.sub-section-title {
+      font-size: calc(var(--font-size-base) * 1.12);
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-color);
+      margin-top: 1.8rem;
+      margin-bottom: 0.9rem;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent-color);
+      border-radius: 4px;
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+
     /* Text Paragraphs & Lists */
     p {
       margin-bottom: 1.25rem;
@@ -270,6 +284,11 @@
       text-justify: inter-ideograph;
       text-wrap: pretty;
       letter-spacing: 0.02em;
+    }
+
+    p strong {
+      color: var(--accent-color);
+      font-weight: 700;
     }
 
     ul.summary-list, ol.summary-list {
@@ -287,6 +306,38 @@
     ul.summary-list li strong, ol.summary-list li strong {
       color: var(--accent-color);
       font-weight: 700;
+    }
+
+    /* Pull Quote & Callout Box */
+    .pull-quote {
+      margin: 1.8rem 0;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: calc(var(--font-size-base) * 1.08);
+      font-weight: 700;
+      color: var(--accent-color);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      background: var(--accent-light);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+
+    .callout-box {
+      margin: 2.2rem 0;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-box h2.section-title {
+      margin-top: 0;
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
     }
 
     /* Lead Quote Box */
@@ -433,6 +484,12 @@
       line-height: 1.45;
       border-radius: 8px;
       transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link.toc-sub {
+      padding-left: 26px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     .toc-link:hover, .toc-link:active {

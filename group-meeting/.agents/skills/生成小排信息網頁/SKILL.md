@@ -45,23 +45,23 @@ description: >-
 
 ### 步驟 3：建立全文網頁 (`<子目錄名稱>/index.html`) 與綱要摘要網頁 (`<子目錄名稱>/摘要.html`)
 1. 讀取 HTML 範本：[article-template.html](./references/article-template.html)（內建支援 **`22px / 26px / 30px`** 三級字體大小循環切換、Sepia / Light / Dark 主題模式切換、側邊欄漢堡選單目錄導航、以及頂部 **「📖 閱讀全文 / 📋 綱要摘要」** 雙按鈕切換列 `.mode-tabs`）。
-2. 根據文章所屬**專欄類別**套用對應的主題色（Accent Colors）：
-
-| 專欄類別 | `--accent-color` (Sepia) | `--accent-light` (Sepia) | `--accent-color` (Light) | `--accent-light` (Light) | `--accent-color` (Dark) | `--accent-light` (Dark) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **生命篇** | `#215a36` | `rgba(33, 90, 54, 0.08)` | `#27673e` | `rgba(39, 103, 62, 0.08)` | `#68b984` | `rgba(104, 185, 132, 0.16)` |
-| **真理篇** | `#1a5276` | `rgba(26, 82, 118, 0.08)` | `#1f618d` | `rgba(31, 97, 141, 0.08)` | `#5dade2` | `rgba(93, 173, 226, 0.16)` |
-| **事奉篇** | `#8c281f` | `rgba(140, 40, 31, 0.08)` | `#9c2720` | `rgba(156, 39, 32, 0.08)` | `#e5534b` | `rgba(229, 83, 75, 0.16)` |
+2. **統一主題色與共用 CSS 鐵律**：
+   - 所有文章（不論專欄為生命、真理、事奉或福音）**一律統一採用護眼綠色系主題**（已直接內建於 `references/article-template.html` 中，不再依專欄類別分色）：
+     - Sepia：`--accent-color: #215a36`、`--accent-light: rgba(33, 90, 54, 0.08)`
+     - Light：`--accent-color: #27673e`、`--accent-light: rgba(39, 103, 62, 0.08)`
+     - Dark：`--accent-color: #68b984`、`--accent-light: rgba(104, 185, 132, 0.16)`
+   - **完整沿用 `<style>` 區塊**：生成 `index.html` 與 `摘要.html` 時，**必須 100% 逐字複製並保留 `references/article-template.html` 的整個 `<style>...</style>` 區塊**，切勿因某篇文章未用到列表、次標題或專欄框而自行刪減或修改共用 CSS，確保所有文章網頁版型與樣式完全一致。
 
 3. **建立全文網頁 (`index.html`)**：
    - 頂部 `.mode-tabs` 設定 `index.html` 為 `.active`。
    - 第一個區塊為 `#sec-intro`，將引言段落包在 `<div class="lead-box">` 內，並在側邊欄目錄列為 `引言：<簡短引言主題>`。
-   - 每個小標題使用 `<section id="sec-xxx"><h2 class="section-title">...</h2><p>...</p></section>`，並在側邊欄目錄依序標示 `一、...`、`二、...`。
+   - 每個主標題使用 `<section id="sec-xxx"><h2 class="section-title">...</h2><p>...</p></section>`，並在側邊欄目錄依序標示 `一、...`、`二、...`。
+   - **次標題與分段小標規範**：凡原文有次標題或明顯的重點分段小標（如粗體小標），一律統一使用 `<h3 id="sec-sub-xxx" class="sub-section-title">...</h3>` 獨立呈現，並在側邊欄目錄加入縮排子項 `<li class="toc-item"><a href="#sec-sub-xxx" class="toc-link toc-sub">· ...</a></li>`，避免部分文章用 `<h3>`、部分文章用行內 `<p><strong>` 造成版型不一致。
    - 最後為 `#sec-reference`（`<div class="reference-box">📖 參讀：...</div>`），並在側邊欄目錄列為 `參讀書目`。
    - 設定頁尾導航 (`.footer-nav`)：左側按鈕連結至上一篇文章（`../<上一篇子目錄>/index.html`），右側按鈕連結回總目錄（`../index.html`）。
 
 4. **建立綱要摘要網頁 (`摘要.html`)**：
-   - 採用與 `index.html` 完全一致的響應式版型、主題色與 `22px / 26px / 30px` 字級切換，適合長輩手機閱讀。
+   - **必須完整保留與 `article-template.html` / `index.html` 100% 一致的 `<style>` 區塊**、統一綠色主題與 `22px / 26px / 30px` 字級切換，適合長輩手機閱讀。
    - 頂部 `.mode-tabs` 設定 `摘要.html` 為 `.active`。
    - **摘要內容結構與長度規範**（比照《以撒豫表父神的愛子基督/摘要.html》）：
      - 分為 **壹、貳、參、肆、伍、陸（或柒）** 共 6～7 個大點，涵蓋引言與各段落核心負擔。
@@ -102,6 +102,7 @@ description: >-
 
 ### 步驟 5：驗證檢查
 - 確認 `group-meeting/.gitignore` 已忽略圖片檔（`*.jpg`, `*.jpeg`, `*.png`, `*.PNG`），不會將圖片加入 Git 追蹤。
+- **CSS 一致性檢查**：確認新生成的 `index.html` 與 `摘要.html` 的 `<style>...</style>` 區塊與 `references/article-template.html` **完全一致（0 差異）**。
 - 確認 `index.html` 與 `摘要.html` 的所有內部錨點 (`#sec-...`) 與側邊欄目錄連結 (`href="#sec-..."`) 完全對應。
 - 確認總目錄雙按鈕連結、內頁頂部「閱讀全文 / 綱要摘要」切換按鈕、以及前後篇導航相對路徑正確無誤。
 

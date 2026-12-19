@@ -11,8 +11,8 @@
       --card-bg: #ffffff;
       --text-color: #2c2825;
       --text-muted: #736b63;
-      --accent-color: #1a5276;
-      --accent-light: rgba(26, 82, 118, 0.08);
+      --accent-color: #215a36;
+      --accent-light: rgba(33, 90, 54, 0.08);
       --border-color: #e4ddd2;
       --header-bg: rgba(247, 244, 238, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -30,8 +30,8 @@
       --card-bg: #ffffff;
       --text-color: #1f2328;
       --text-muted: #656d76;
-      --accent-color: #1f618d;
-      --accent-light: rgba(31, 97, 141, 0.08);
+      --accent-color: #27673e;
+      --accent-light: rgba(39, 103, 62, 0.08);
       --border-color: #e2e4e8;
       --header-bg: rgba(251, 251, 251, 0.94);
     }
@@ -41,8 +41,8 @@
       --card-bg: #202226;
       --text-color: #e3e6eb;
       --text-muted: #959da8;
-      --accent-color: #5dade2;
-      --accent-light: rgba(93, 173, 226, 0.16);
+      --accent-color: #68b984;
+      --accent-light: rgba(104, 185, 132, 0.16);
       --border-color: #31353d;
       --header-bg: rgba(22, 23, 26, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -102,8 +102,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
+      padding-left: max(16px, env(safe-area-inset-left, 16px));
+      padding-right: max(16px, env(safe-area-inset-right, 16px));
     }
 
     .header-left, .header-right {
@@ -113,9 +113,9 @@
     }
 
     .header-title {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--accent-color);
+      color: var(--text-color);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -123,59 +123,88 @@
       text-align: center;
     }
 
-    /* Header Action Buttons */
     .icon-btn {
-      min-width: 44px;
-      height: 38px;
-      padding: 0 10px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      color: var(--text-color);
       border-radius: 8px;
-      display: inline-flex;
+      color: var(--text-color);
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      height: 38px;
+      min-width: 38px;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent-color);
-      color: var(--accent-color);
     }
 
     .icon-btn:active {
       transform: scale(0.95);
     }
 
-    .font-toggle-btn {
-      min-width: 72px;
-      background: var(--accent-light);
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-    }
-
     .hamburger-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       fill: currentColor;
     }
 
-    /* Main Content Container */
-    main.article-container {
-      max-width: var(--container-max-width);
-      margin: 0 auto;
-      padding: 24px 18px 60px 18px;
+    .font-toggle-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent-color);
     }
 
+    /* Main Container */
+    .article-container {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Mode Switch Tabs (全文 / 摘要) */
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      background: var(--card-bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-color);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab:not(.active):hover {
+      background: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    /* Article Header */
     .article-header {
-      margin-bottom: 2.2rem;
+      margin-bottom: 2rem;
       padding-bottom: 1.2rem;
       border-bottom: 2px solid var(--border-color);
     }
@@ -183,20 +212,20 @@
     .article-tag {
       display: inline-block;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent-color);
-      background: var(--accent-light);
+      background-color: var(--accent-light);
       padding: 4px 12px;
       border-radius: 14px;
       margin-bottom: 12px;
+      letter-spacing: 0.04em;
     }
 
-    h1.article-title {
-      font-size: calc(var(--font-size-base) * 1.5);
+    .article-title {
+      font-size: calc(var(--font-size-base) * 1.6);
       line-height: 1.35;
       font-weight: 800;
-      color: var(--accent-color);
-      letter-spacing: -0.01em;
+      color: var(--text-color);
       margin-bottom: 12px;
     }
 
@@ -231,6 +260,7 @@
       height: 1.1em;
       background: var(--accent-color);
       border-radius: 2px;
+      flex-shrink: 0;
     }
 
     h3.sub-section-title {
@@ -247,7 +277,7 @@
       scroll-margin-top: calc(var(--header-height) + 16px);
     }
 
-    /* Text Paragraphs */
+    /* Text Paragraphs & Lists */
     p {
       margin-bottom: 1.25rem;
       text-align: justify;
@@ -256,22 +286,78 @@
       letter-spacing: 0.02em;
     }
 
-    /* Key Vision Callout Card */
-    .callout-card {
-      margin: 2rem 0;
-      padding: 18px 22px;
-      background: var(--card-bg);
-      border: 2px solid var(--accent-color);
-      border-radius: 12px;
+    p strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    ul.summary-list, ol.summary-list {
+      margin: 0.8rem 0 1.5rem 0;
+      padding-left: 1.4em;
+    }
+
+    ul.summary-list li, ol.summary-list li {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-height: var(--line-height-base);
+    }
+
+    ul.summary-list li strong, ol.summary-list li strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* Pull Quote & Callout Box */
+    .pull-quote {
+      margin: 1.8rem 0;
+      padding: 16px 20px;
       text-align: center;
+      font-size: calc(var(--font-size-base) * 1.08);
+      font-weight: 700;
+      color: var(--accent-color);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      background: var(--accent-light);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+
+    .callout-box {
+      margin: 2.2rem 0;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-color);
+      border-radius: 12px;
       box-shadow: var(--shadow-sm);
     }
 
-    .callout-card-title {
-      font-size: calc(var(--font-size-base) * 1.15);
-      font-weight: 800;
-      color: var(--accent-color);
-      line-height: 1.5;
+    .callout-box h2.section-title {
+      margin-top: 0;
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Lead Quote Box */
+    .lead-box {
+      margin: 1.6rem 0;
+      padding: 16px 20px;
+      background-color: var(--card-bg);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 10px 10px 0;
+      box-shadow: var(--shadow-sm);
+      font-size: calc(var(--font-size-base) * 1.02);
+      color: var(--text-color);
+      line-height: 1.65;
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .lead-box p:last-child {
+      margin-bottom: 0;
     }
 
     .reference-box {
@@ -311,18 +397,19 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 86%;
-      max-width: 360px;
-      height: 100%;
-      background: var(--card-bg);
-      box-shadow: var(--shadow-lg);
+      width: 82%;
+      max-width: 380px;
+      height: 100vh;
+      background: var(--bg-color);
       z-index: 2001;
       transform: translateX(-100%);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding: 20px;
+      padding-top: max(20px, env(safe-area-inset-top, 20px));
+      padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
     }
 
     .drawer.open {
@@ -330,11 +417,12 @@
     }
 
     .drawer-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
     }
 
     .drawer-title {
@@ -344,73 +432,69 @@
     }
 
     .close-btn {
-      width: 36px;
-      height: 36px;
-      border: none;
       background: transparent;
-      color: var(--text-muted);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .close-btn:hover {
-      background: var(--border-color);
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
       color: var(--text-color);
+      cursor: pointer;
+      padding: 4px 8px;
     }
 
     .drawer-controls {
-      padding: 12px 20px;
-      background: var(--bg-color);
-      border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
     }
 
     .drawer-controls-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .drawer-toc-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 12px;
-      list-style: none;
-    }
-
-    .toc-item {
-      margin-bottom: 6px;
-    }
-
-    .toc-link {
-      display: block;
-      padding: 10px 14px;
-      border-radius: 8px;
-      color: var(--text-color);
-      text-decoration: none;
-      font-size: 0.96rem;
-      font-weight: 500;
-      line-height: 1.4;
-      transition: all 0.18s ease;
-    }
-
-    .toc-link.sub-item {
-      padding-left: 28px;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .toc-link:hover, .toc-link.active {
+    .drawer-toc-list {
+      list-style: none;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 6px;
+    }
+
+    .drawer-toc-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .drawer-toc-list::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .toc-item {
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 10px 12px;
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link.toc-sub {
+      padding-left: 26px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .toc-link:hover, .toc-link:active {
       background: var(--accent-light);
       color: var(--accent-color);
-      font-weight: 700;
     }
 
     /* Floating Back to Top Button */
@@ -540,9 +624,9 @@
       <li class="toc-item">
         <a href="#sec-new-testament" class="toc-link">三、新約啟示三一神在其三一裏分賜到人裏</a>
         <ul style="list-style:none;">
-          <li class="toc-item"><a href="#sec-gospels" class="toc-link sub-item">1. 在福音書裏</a></li>
-          <li class="toc-item"><a href="#sec-epistles" class="toc-link sub-item">2. 在書信裏</a></li>
-          <li class="toc-item"><a href="#sec-revelation" class="toc-link sub-item">3. 在啟示錄裏</a></li>
+          <li class="toc-item"><a href="#sec-gospels" class="toc-link toc-sub">1. 在福音書裏</a></li>
+          <li class="toc-item"><a href="#sec-epistles" class="toc-link toc-sub">2. 在書信裏</a></li>
+          <li class="toc-item"><a href="#sec-revelation" class="toc-link toc-sub">3. 在啟示錄裏</a></li>
         </ul>
       </li>
       <li class="toc-item"><a href="#sec-biography" class="toc-link">四、聖經乃是三一神與新婦的傳記</a></li>
@@ -609,9 +693,7 @@
         <p>二十二章，聖經末了一章，開始於：『天使又指給我看在城內街道當中一道生命水的河，明亮如水晶，從神和羔羊的寶座流出來。』（1。）這裏我們看見，神和羔羊坐在同一個寶座上，從寶座流出表徵那靈之生命水的河。（約七38～39。）這幅圖畫描繪父神、那是子的羔羊、和那靈作為河湧流，也就是分賜。啟示錄二十二章二節繼續說，『在河這邊與那邊有生命樹，生產十二樣果子，每月都結出果子，樹上的葉子乃為醫治萬民。』在表徵那靈之河的水流中，長着生命樹，就是子基督。（約十四6，十五1。）</p>
         <p>這幅三一神同其分賜的圖畫，該使我們對這事實印象深刻：哲學、宗教、倫理教訓、好行為、人性美德和屬靈追求，都不是聖經的中心。聖經的中心點乃是三一神—父、子、靈—在祂神聖的三一裏，正將祂自己分賜到三部分的人裏面。這個中心點必須成為我們的異象。</p>
 
-        <div class="callout-card">
-          <div class="callout-card-title">聖經的中心點乃是三一神，<br>這個中心點必須成為我們的異象。</div>
-        </div>
+        <div class=\"pull-quote\">聖經的中心點乃是三一神，<br>這個中心點必須成為我們的異象。</div>
 
         <div class="reference-box">
           📖 參讀：李常受文集一九七九年第二冊，聖經的心臟與聖經的中心啟示，第五章；聖言中所啟示的神聖三一，第三章。

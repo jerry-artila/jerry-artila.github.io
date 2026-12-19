@@ -11,8 +11,8 @@
       --card-bg: #ffffff;
       --text-color: #2c2825;
       --text-muted: #736b63;
-      --accent-color: #1a5276;
-      --accent-light: rgba(26, 82, 118, 0.08);
+      --accent-color: #215a36;
+      --accent-light: rgba(33, 90, 54, 0.08);
       --border-color: #e4ddd2;
       --header-bg: rgba(247, 244, 238, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -30,8 +30,8 @@
       --card-bg: #ffffff;
       --text-color: #1f2328;
       --text-muted: #656d76;
-      --accent-color: #1f618d;
-      --accent-light: rgba(31, 97, 141, 0.08);
+      --accent-color: #27673e;
+      --accent-light: rgba(39, 103, 62, 0.08);
       --border-color: #e2e4e8;
       --header-bg: rgba(251, 251, 251, 0.94);
     }
@@ -41,8 +41,8 @@
       --card-bg: #202226;
       --text-color: #e3e6eb;
       --text-muted: #959da8;
-      --accent-color: #5dade2;
-      --accent-light: rgba(93, 173, 226, 0.16);
+      --accent-color: #68b984;
+      --accent-light: rgba(104, 185, 132, 0.16);
       --border-color: #31353d;
       --header-bg: rgba(22, 23, 26, 0.94);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -287,6 +287,23 @@
     }
 
     p strong {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    ul.summary-list, ol.summary-list {
+      margin: 0.8rem 0 1.5rem 0;
+      padding-left: 1.4em;
+    }
+
+    ul.summary-list li, ol.summary-list li {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-height: var(--line-height-base);
+    }
+
+    ul.summary-list li strong, ol.summary-list li strong {
       color: var(--accent-color);
       font-weight: 700;
     }
@@ -729,9 +746,9 @@
           <span class="nav-card-sub">上一篇</span>
           <span class="nav-card-title">← 成熟的表顯</span>
         </a>
-        <a href="../index.html" class="nav-card-btn" style="text-align: right;">
-          <span class="nav-card-sub">返回目錄</span>
-          <span class="nav-card-title">聚會文章列表 →</span>
+        <a href="../祝福人的路-生命長大並成熟/index.html" class="nav-card-btn" style="text-align: right;">
+          <span class="nav-card-sub">下一篇</span>
+          <span class="nav-card-title">祝福人的路—生命長大並成熟 →</span>
         </a>
       </div>
     </article>
