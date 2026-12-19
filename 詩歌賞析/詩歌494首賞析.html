@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&amp;display=swap" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bgGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234f46e5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2252%25%22%20stop-color%3D%22%23312e81%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231e1b4b%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22pageGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffffff%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23eef2ff%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22foldGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c7d2fe%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23a5b4fc%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22ribbonGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fbbf24%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d97706%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22mGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233730a3%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231e1b4b%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22pageShadow%22%20x%3D%22-12%25%22%20y%3D%22-8%25%22%20width%3D%22124%25%22%20height%3D%22124%25%22%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2214%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%230f0c29%22%20flood-opacity%3D%220.42%22%20%2F%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%22108%22%20fill%3D%22url(%23bgGrad)%22%20%2F%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%22104%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%224%22%20%2F%3E%0A%20%20%3Cg%20filter%3D%22url(%23pageShadow)%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20134%2086%20H%20314%20L%20402%20174%20V%20398%20A%2028%2028%200%200%201%20374%20426%20H%20134%20A%2028%2028%200%200%201%20106%20398%20V%20114%20A%2028%2028%200%200%201%20134%2086%20Z%22%20fill%3D%22url(%23pageGrad)%22%20%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20134%2086%20H%20146%20V%20426%20H%20134%20A%2028%2028%200%200%201%20106%20398%20V%20114%20A%2028%2028%200%200%201%20134%2086%20Z%22%20fill%3D%22%23c7d2fe%22%20fill-opacity%3D%220.55%22%20%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20314%2086%20V%20150%20A%2024%2024%200%200%200%20338%20174%20H%20402%20Z%22%20fill%3D%22url(%23foldGrad)%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpath%20d%3D%22M%20166%2086%20H%20206%20V%20146%20L%20186%20132%20L%20166%20146%20Z%22%20fill%3D%22url(%23ribbonGrad)%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%20164%20334%20V%20188%20H%20202%20L%20254%20266%20L%20306%20188%20H%20344%20V%20334%20H%20306%20V%20248%20L%20266%20306%20H%20242%20L%20202%20248%20V%20334%20Z%22%20fill%3D%22url(%23mGrad)%22%20%2F%3E%0A%20%20%3Crect%20x%3D%22164%22%20y%3D%22362%22%20width%3D%22180%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23a5b4fc%22%20%2F%3E%0A%20%20%3Crect%20x%3D%22164%22%20y%3D%22388%22%20width%3D%22124%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23c7d2fe%22%20%2F%3E%0A%3C%2Fsvg%3E" />
+  <title>詩歌494首賞析</title>
+  <style>
+:root {
+  color-scheme: light;
+  --md-bg: #ffffff;
+  --md-surface: #f8fafc;
+  --md-border: #e2e8f0;
+  --md-text: #1f2937;
+  --md-muted: #64748b;
+  --md-link: #2563eb;
+  --md-progress-color: #d97706;
+  --md-h1-color: #0f172a;
+  --md-h2-color: #1d4ed8;
+  --md-h3-color: #0f766e;
+  --md-code-bg: #f1f5f9;
+  --md-blockquote-bg: #f8fafc;
+  --md-table-stripe: #f8fafc;
+  --md-line-height: 1.5;
+  --md-max-width: 860px;
+  --md-font-family: "Iansui", "Kaiti TC", "DFKai-SB", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --md-font-weight: 400;
+  --md-font-size: 30px;
+  --code-block-bg: #f6f8fa;
+  --code-header-bg: #eaeef2;
+  --code-block-border: #d0d7de;
+  --code-color-scheme: light;
+}
+/* ==========================================================================
+   md-viewer Shared Document, Sticky Toolbar, TOC Drawer & RWD Styles
+   Used identically in Live Viewer AND Exported Standalone HTML
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --toolbar-height: 56px;
+  --ui-font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --mono-font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
+  accent-color: var(--md-link, #2563eb);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--md-bg, #ffffff);
+  color: var(--md-text, #1f2937);
+  font-family: var(--ui-font-family);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* ---------- Sticky Toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--toolbar-height);
+  padding: 0 16px;
+  background-color: color-mix(in srgb, var(--md-bg, #ffffff) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--md-border, #e2e8f0);
+  font-size: 14px;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.toolbar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-text, #1f2937);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--md-border, #e2e8f0);
+  border-radius: 8px;
+  background-color: var(--md-surface, #f8fafc);
+  color: var(--md-text, #1f2937);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  border-color: var(--md-link, #2563eb);
+  color: var(--md-link, #2563eb);
+}
+
+.toolbar-btn:focus-visible {
+  outline: 2px solid var(--md-link, #2563eb);
+  outline-offset: 2px;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbar-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.toc-btn-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Reading Progress Bar (pinned to bottom edge of sticky toolbar) */
+.reading-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reading-progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--md-progress-color, #d97706);
+  transform-origin: left center;
+  transform: scaleX(var(--reading-progress, 0));
+  will-change: transform;
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-border, #e2e8f0);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--md-bg, #ffffff) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--md-text, #1f2937);
+  font-family: var(--ui-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--md-link, #2563eb);
+  color: var(--md-link, #2563eb);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--md-link, #2563eb);
+  outline-offset: 2px;
+}
+
+.back-to-top svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.font-control-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--md-border, #e2e8f0);
+  border-radius: 8px;
+  background-color: var(--md-surface, #f8fafc);
+  overflow: hidden;
+}
+
+.font-control-group .toolbar-btn {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 8px;
+  font-weight: 600;
+}
+
+.font-size-badge {
+  min-width: 42px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-muted, #64748b);
+  border-inline: 1px solid var(--md-border, #e2e8f0);
+  padding: 0 6px;
+  line-height: 34px;
+  user-select: none;
+}
+
+/* ---------- TOC Navigation Drawer (Modern <dialog> + Scroll Snap) ---------- */
+.toc-drawer {
+  --drawer-width: min(clamp(360px, calc(var(--md-font-size, 30px) * 11.5), 460px), 84dvw, 100dvw - 24px);
+  --toc-font-size: clamp(16px, calc(var(--md-font-size, 30px) * 0.78), 38px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  overscroll-behavior: contain;
+}
+
+.toc-drawer::backdrop {
+  background: #000000;
+  opacity: calc(var(--drawer-backdrop) * 0.48);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.toc-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.toc-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toc-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.toc-drawer-scroller::after {
+  content: '';
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.toc-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  background-color: var(--md-bg, #ffffff);
+  color: var(--md-text, #1f2937);
+  border-right: 1px solid var(--md-border, #e2e8f0);
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.16);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+@supports (animation-timeline: scroll()) {
+  .toc-drawer {
+    timeline-scope: --toc-drawer-fade;
+    animation: fade-toc-backdrop linear both;
+    animation-timeline: --toc-drawer-fade;
+  }
+
+  .toc-drawer-scroller {
+    scroll-timeline: --toc-drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-toc-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+.toc-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top, 12px)) 14px 12px 18px;
+  border-bottom: 1px solid var(--md-border, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.toc-drawer-title {
+  margin: 0;
+  font-size: calc(var(--toc-font-size) * 0.92);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.toc-close-btn {
+  height: auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  font-size: clamp(14px, calc(var(--toc-font-size) * 0.65), 20px);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.toc-close-btn svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.45em 0.5em max(1.5em, env(safe-area-inset-bottom, 24px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+  font-size: var(--toc-font-size);
+}
+
+.toc-empty {
+  padding: 1.2em 0.8em;
+  color: var(--md-muted, #64748b);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+.toc-item {
+  margin: 0.12em 0;
+}
+
+.toc-link {
+  display: block;
+  padding: 0.42em 0.55em;
+  border-radius: 8px;
+  color: var(--md-text, #1f2937);
+  text-decoration: none;
+  font-size: 1em;
+  line-height: 1.45;
+  border-left: 3px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  word-break: break-word;
+}
+
+.toc-link:hover {
+  background-color: var(--md-surface, #f8fafc);
+  color: var(--md-link, #2563eb);
+}
+
+.toc-link.is-active {
+  background-color: color-mix(in srgb, var(--md-link, #2563eb) 10%, transparent);
+  color: var(--md-link, #2563eb);
+  border-left-color: var(--md-link, #2563eb);
+  font-weight: 600;
+}
+
+.toc-level-1 .toc-link {
+  font-weight: 600;
+  padding-left: 0.5em;
+}
+
+.toc-level-2 .toc-link {
+  padding-left: 1.15em;
+  font-size: 0.93em;
+}
+
+.toc-level-3 .toc-link {
+  padding-left: 1.85em;
+  font-size: 0.86em;
+  color: var(--md-muted, #64748b);
+}
+
+.toc-level-3 .toc-link.is-active,
+.toc-level-3 .toc-link:hover {
+  color: var(--md-link, #2563eb);
+}
+
+/* ---------- Main Article Layout ---------- */
+.reader-main {
+  width: 100%;
+  max-width: var(--md-max-width, 860px);
+  margin: 0 auto;
+  padding: 28px 28px 72px;
+}
+
+/* ---------- Markdown Document Typography (Proportional em Scaling) ---------- */
+.md-content {
+  font-family: var(--md-font-family, var(--ui-font-family));
+  font-size: var(--md-font-size, 30px);
+  font-weight: var(--md-font-weight, 400);
+  line-height: var(--md-line-height, 1.5);
+  letter-spacing: 0.02em;
+  color: var(--md-text, #1f2937);
+  overflow-wrap: break-word;
+}
+
+.md-content > *:first-child {
+  margin-top: 0;
+}
+
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4,
+.md-content h5,
+.md-content h6 {
+  scroll-margin-top: calc(var(--toolbar-height) + 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.3em;
+  margin-bottom: 0.5em;
+}
+
+.md-content h1 {
+  font-size: 1.6em;
+  color: var(--md-h1-color, #0f172a);
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--md-border, #e2e8f0);
+}
+
+.md-content h2 {
+  font-size: 1.35em;
+  color: var(--md-h2-color, #1d4ed8);
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--md-border, #e2e8f0);
+}
+
+.md-content h3 {
+  font-size: 1.18em;
+  color: var(--md-h3-color, #0f766e);
+}
+
+.md-content h4 {
+  font-size: 1.08em;
+}
+
+.md-content h5 {
+  font-size: 1em;
+}
+
+.md-content h6 {
+  font-size: 0.95em;
+  color: var(--md-muted, #64748b);
+}
+
+.md-content p {
+  margin: 0 0 0.75em;
+}
+
+.md-content a {
+  color: var(--md-link, #2563eb);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.md-content a:hover {
+  opacity: 0.82;
+}
+
+.md-content hr {
+  border: 0;
+  border-top: 1px solid var(--md-border, #e2e8f0);
+  margin: 1.8em 0;
+}
+
+.md-content ul,
+.md-content ol {
+  margin: 0 0 1em;
+  padding-left: 1.65em;
+}
+
+.md-content li {
+  margin: 0.3em 0;
+}
+
+.md-content li > ul,
+.md-content li > ol {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+.md-content li.task-list-item {
+  list-style: none;
+  margin-left: -1.4em;
+}
+
+.md-content .task-list-checkbox {
+  width: 1em;
+  height: 1em;
+  margin: 0 0.5em 0 0;
+  vertical-align: -0.15em;
+}
+
+.md-content blockquote {
+  margin: 1.1em 0;
+  padding: 0.75em 1.1em;
+  border-left: 4px solid var(--md-link, #2563eb);
+  background-color: var(--md-blockquote-bg, #f8fafc);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95em;
+}
+
+.md-content blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* Inline Code */
+.md-content :not(pre) > code {
+  font-family: var(--mono-font-family);
+  font-size: 0.875em;
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background-color: var(--md-code-bg, #f1f5f9);
+  border: 1px solid var(--md-border, #e2e8f0);
+  overflow-wrap: anywhere;
+}
+
+/* Fenced Code Block */
+.md-content .code-block {
+  margin: 1.2em 0;
+  border: 1px solid var(--code-block-border, var(--md-border, #e2e8f0));
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--code-block-bg, #f6f8fa);
+  color-scheme: var(--code-color-scheme, light);
+}
+
+.md-content .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4em 0.85em;
+  background-color: var(--code-header-bg, #eaeef2);
+  border-bottom: 1px solid var(--code-block-border, var(--md-border, #e2e8f0));
+  font-family: var(--ui-font-family);
+  font-size: 0.78em;
+}
+
+.md-content .code-lang {
+  font-family: var(--mono-font-family);
+  font-weight: 600;
+  text-transform: lowercase;
+  opacity: 0.8;
+}
+
+.md-content .code-copy-btn {
+  padding: 0.25em 0.7em;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.md-content .code-copy-btn:hover {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.md-content .code-block pre {
+  margin: 0;
+  padding: 0.95em 1.1em;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: transparent;
+  line-height: 1.55;
+}
+
+.md-content .code-block pre code.hljs {
+  font-family: var(--mono-font-family);
+  font-size: 0.875em;
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 0;
+  background: transparent;
+  white-space: pre;
+}
+
+/* Responsive Tables */
+.md-content .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.2em 0;
+  border: 1px solid var(--md-border, #e2e8f0);
+  border-radius: 8px;
+}
+
+.md-content .table-wrapper:focus-visible {
+  outline: 2px solid var(--md-link, #2563eb);
+  outline-offset: 2px;
+}
+
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.md-content th,
+.md-content td {
+  padding: 0.6em 0.85em;
+  border-bottom: 1px solid var(--md-border, #e2e8f0);
+  border-right: 1px solid var(--md-border, #e2e8f0);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-content th:last-child,
+.md-content td:last-child {
+  border-right: 0;
+}
+
+.md-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.md-content thead th {
+  background-color: var(--md-surface, #f8fafc);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-content tbody tr:nth-child(even) {
+  background-color: var(--md-table-stripe, #f8fafc);
+}
+
+/* KaTeX Math Scaling & Overflow Safety */
+.md-content .katex {
+  font-size: 1.05em;
+  letter-spacing: 0;
+}
+
+.md-content .math-block {
+  margin: 1.2em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.3em 0;
+}
+
+.md-content .katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
+.md-content .katex-error {
+  color: #dc2626;
+  background-color: color-mix(in srgb, #dc2626 10%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-family: var(--mono-font-family);
+  font-size: 0.9em;
+}
+
+/* ---------- Mobile RWD (< 640px) ---------- */
+@media (max-width: 639px) {
+  :root {
+    --toolbar-height: 52px;
+  }
+
+  .toolbar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .toolbar-left {
+    gap: 6px;
+  }
+
+  .toolbar-title {
+    display: none;
+  }
+
+  .toolbar-btn {
+    height: 38px;
+    min-width: 38px;
+    padding: 0 8px;
+  }
+
+  .toolbar-btn .btn-label {
+    display: none;
+  }
+
+  .toc-drawer {
+    --drawer-width: 100dvw;
+  }
+
+  .toc-drawer-sheet {
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  .toc-drawer-header {
+    padding: max(12px, env(safe-area-inset-top, 12px)) 14px 12px 16px;
+  }
+
+  .toc-close-btn {
+    height: auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 14px;
+  }
+
+  .font-control-group .toolbar-btn {
+    height: 36px;
+    min-width: 32px;
+    padding: 0 5px;
+  }
+
+  .font-size-badge {
+    min-width: 34px;
+    padding: 0 4px;
+    line-height: 36px;
+    font-size: 11px;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    height: 44px;
+    padding: 0 13px;
+  }
+
+  .reader-main {
+    padding: 18px 14px 56px;
+  }
+
+  .md-content th,
+  .md-content td {
+    padding: 0.5em 0.65em;
+  }
+
+  .md-content .code-block pre {
+    padding: 0.8em 0.85em;
+  }
+}
+
+/* ---------- Print Styles ---------- */
+@media print {
+  .toolbar,
+  .toc-drawer,
+  .back-to-top,
+  .code-copy-btn {
+    display: none !important;
+  }
+
+  .reader-main {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/.hljs{color:#24292e;background:#fff}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#d73a49}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#6f42c1}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#005cc5}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#032f62}.hljs-built_in,.hljs-symbol{color:#e36209}.hljs-code,.hljs-comment,.hljs-formula{color:#6a737d}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#22863a}.hljs-subst{color:#24292e}.hljs-section{color:#005cc5;font-weight:700}.hljs-bullet{color:#735c0f}.hljs-emphasis{color:#24292e;font-style:italic}.hljs-strong{color:#24292e;font-weight:700}.hljs-addition{color:#22863a;background-color:#f0fff4}.hljs-deletion{color:#b31d28;background-color:#ffeef0}
+
+  </style>
+</head>
+<body>
+  <header class="toolbar" role="banner">
+    <div class="toolbar-left">
+      <button id="toc-open-btn" type="button" class="toolbar-btn" aria-label="開啟目錄選單" aria-expanded="false" aria-controls="toc-drawer" title="章節目錄 (H1 ~ H3)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <span class="toc-btn-label">目錄</span>
+      </button>
+      <h1 class="toolbar-title">詩歌494首賞析</h1>
+    </div>
+    <div class="toolbar-right">
+      <div class="font-control-group" role="group" aria-label="字體大小調整">
+        <button id="font-dec-btn" type="button" class="toolbar-btn" aria-label="縮小字體" title="縮小字體">A-</button>
+        <span id="font-size-badge" class="font-size-badge" aria-live="polite">30px</span>
+        <button id="font-inc-btn" type="button" class="toolbar-btn" aria-label="放大字體" title="放大字體">A+</button>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true">
+      <div id="reading-progress-bar" class="reading-progress-bar"></div>
+    </div>
+  </header>
+
+  <dialog id="toc-drawer" class="toc-drawer" aria-label="章節目錄">
+    <div class="toc-drawer-scroller">
+      <nav class="toc-drawer-sheet" aria-label="H1 至 H3 標題目錄">
+        <div class="toc-drawer-header">
+          <h2 class="toc-drawer-title">章節目錄</h2>
+          <button id="toc-close-btn" type="button" class="toolbar-btn toc-close-btn" aria-label="關閉目錄" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span class="toc-close-label">關閉</span>
+          </button>
+        </div>
+        <ul id="toc-list" class="toc-list">
+          <li class="toc-item toc-level-1"><a class="toc-link is-active" href="#詩歌494首賞析" data-target-id="詩歌494首賞析">詩歌494首賞析</a></li>
+          <li class="toc-item toc-level-2"><a class="toc-link" href="#數主祝福要一一的數" data-target-id="數主祝福要一一的數">數主祝福！要一一的數！</a></li>
+          <li class="toc-item toc-level-2"><a class="toc-link" href="#若數主祝福疑惑要消散" data-target-id="若數主祝福疑惑要消散">若數主祝福，疑惑要消散</a></li>
+          <li class="toc-item toc-level-2"><a class="toc-link" href="#若念主應許心就不會動" data-target-id="若念主應許心就不會動">若念主應許，心就不會動</a></li>
+          <li class="toc-item toc-level-2"><a class="toc-link" href="#無論遇見何試探總有主承擔" data-target-id="無論遇見何試探總有主承擔">無論遇見何試探，總有主承擔</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <main class="reader-main">
+    <article id="md-content" class="md-content">
+<h1 id="詩歌494首賞析">詩歌494首賞析</h1>
+<p>對基督徒而言，『祝福』這辭並不算陌生。然而許多時候，在我們的領會裏，我們以為祝福就是神在物質上賜給我們的昌盛，這些『祝福』我們當然該一一數算。我們不能否認，人的生存的確需要神的保守和祝福。然而，這樣的祝福並不是為著別的目的，乃是為著神的旨意；否則，這種祝福不過叫我們活著卻滿了虛空。照著舊約藉著祭司祝福的表樣，（民六23～27，）與新約藉著使徒祝福的表樣，（林後十三14，）正確的祝福乃是將人帶到神面前，並將作恩典、愛和交通的神，帶到人裏面，使人享受三一神—父、子、靈。因此，祝福是一件享受三一神的事。</p>
+<h2 id="數主祝福要一一的數">數主祝福！要一一的數！</h2>
+<p>保羅說，『萬有全是你們的，或保羅、或亞波羅、或磯法、或世界、或生命、或死亡、或現今的事、或要來的事，全是你們的。』（林前三21～22。）凡事無論好或壞，積極或消極，都是福；在天上、地上、或地底下，沒有一事對我們是損失；只要我們愛主，萬有都互相效力，叫我們得益處。（羅八28。）所以，『數主祝福！要一一的數！』因為我們已被神揀選、豫定、呼召，並得救了，我們乃是一班在神祝福之下的人，一切對我們都是福。</p>
+<p>從聖經中以色列人在神手中的遭遇，以及神百姓所經過的歷程，我們可以知道，神一面在以色列身上作事，另一面祂卻一直把自己隱藏起來。神作了許多事，但以色列人卻看不出作這些事的，到底是誰。因此以賽亞說，『神阿，你實在是自隱的神。』（賽四五15。）所以『當你經過試煉，茫然無所從，你心絕望，以為甚麼都失蹤』的時候，仍要信祂、愛祂。（彼前一8。）因為看得見的試煉是虛假的，是暫時的；隱藏在我們深處作工那看不見的神，纔是真的。所以我們在一切事上，只能憑信心，不能憑眼見。（林後五7。）</p>
+<h2 id="若數主祝福疑惑要消散">若數主祝福，疑惑要消散</h2>
+<p>神在人身上作工的路，是照著祂的自隱，所以我們數算主的祝福，當一一的數算。這樣的『數』，就像摩西在申命記中，向新一代以色列人『追述』神的作為：神如何將他們從埃及帶到西乃山；如何給他們各種屬天的供應；如何帶他們經過大而可畏的曠野，行走四十年之久，卻周全的供應他們，使他們一無所缺；他們的衣服沒有穿破，腳也沒有走腫。（申八4。）摩西的『追述』使新一代的以色列人知道，耶和華他們的神纔是神，是信實的神，向愛祂、守祂誡命的人守約並施慈愛，直到千代；祂必愛他們，賜福與他們。（七9，13。）藉此，以色列人認識並希奇神曾『如何眷顧』、『如何愛』他們。</p>
+<p>所以，『數主祝福！要一一的數！』這會幫助我們不再信靠自己，而絕對的信靠神。當我們數主祝福，祂就會按我們已過的所是，給我們新的亮光和啟示，幫助我們認識神慈愛的心和神公義的手，並認識我們的己、天然、肉體如何時常強烈阻撓神的祝福。保羅說，『我們被壓太重，力不能勝，…叫我們不信靠自己，只信靠…神。』（林後一8～9。）我們若立定心志，只信靠神，不信靠自己，那麼祝福就要臨到，並成為我們的恩典。所以『當你有所罣慮，如同挑重擔，覺得所要負的十架苦難堪』，就需要簡單的『數主祝福』，也就是不信靠我們屬肉體的智慧（12）和天然的力量，乃靠神的恩典，來面對我們的困境；那麼，『疑惑要消散，並要不止住的歡樂和頌讚』了。</p>
+<h2 id="若念主應許心就不會動">若念主應許，心就不會動</h2>
+<p>在我們得救以前，我們是憑著自己在這屬世的曠野裏行走，但現今我們已經蒙拯救與神同行。我們與主同行時，會遭遇阻撓與試煉；這阻撓和試煉是要對付我們特異的點。在環境中，許多不同的人事物都可能反對我們，成為我們的阻撓。然而，這些阻撓都是必需的，好叫我們得著潔淨。所以，『當你看見別人屬世的亨通，你若念主應許，心就不會動。』因為我們相信，『祂已將又寶貴又極大的應許賜給我們，叫你們既逃離世上從情慾來的敗壞，就…得有分於神的性情。』（彼後一4。）</p>
+<p>神是要用上好的福，來祝福我們。這最高的福就是叫我們這些罪人進入神的居所，留在祂的面前，甚至我們自己也成了這個居所。詩篇的作者常表達他們渴望在神的殿中，（八四4，10，）因為沒有一種福像神居所的福那樣甜美、浩大。我們需要看見神給我們諸多的祝福，原因是要我們成為祂的居所。所以詩人纔說，『你所受的祝福，原來無處買，你有了父的家，又有主的愛。』（第三節。）</p>
+<h2 id="無論遇見何試探總有主承擔">無論遇見何試探，總有主承擔</h2>
+<p>詩人因著對主的經歷，滿帶確信的告訴我們：『無論遇見大小的試探，不必灰心，萬事總有主承擔。』因為神是信實的，必不容我們受試誘過於所能受的，祂也必隨著試誘開一條出路，叫我們能忍受得住。（林前十13。）並且神已經『在基督裏，曾用諸天界裏各樣屬靈的福分，祝福了我們』。（弗一3。）所以就連天使都要為我們這些承受莫大救恩的人效力。因此，『你若數主祝福，天使要來臨，伺候你，服侍你，直到你路盡。』神是慈愛、公義、信實、並賜福的一位，不論我們的光景如何，神向著我們仍舊信實。至終祂必完成祂的定旨，使我們享受祂完滿的祝福。</p>
+
+    </article>
+  </main>
+
+  <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="回到頁面頂端" title="回到頂端">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+    <span>頂端</span>
+  </button>
+
+  <script>
+(function () {
+  'use strict';
+
+  var FONT_SIZES = [26,30,34,38,42,46];
+  var currentIdx = FONT_SIZES.indexOf(30);
+  if (currentIdx === -1) currentIdx = 2;
+
+  var root = document.documentElement;
+  var decBtn = document.getElementById('font-dec-btn');
+  var incBtn = document.getElementById('font-inc-btn');
+  var badge = document.getElementById('font-size-badge');
+
+  function applyFontSize() {
+    var size = FONT_SIZES[currentIdx];
+    root.style.setProperty('--md-font-size', size + 'px');
+    if (badge) badge.textContent = size + 'px';
+    if (decBtn) decBtn.disabled = currentIdx === 0;
+    if (incBtn) incBtn.disabled = currentIdx === FONT_SIZES.length - 1;
+  }
+
+  if (decBtn) {
+    decBtn.addEventListener('click', function () {
+      if (currentIdx > 0) { currentIdx -= 1; applyFontSize(); }
+    });
+  }
+  if (incBtn) {
+    incBtn.addEventListener('click', function () {
+      if (currentIdx < FONT_SIZES.length - 1) { currentIdx += 1; applyFontSize(); }
+    });
+  }
+  applyFontSize();
+
+  // TOC Drawer
+  var drawer = document.getElementById('toc-drawer');
+  var openBtn = document.getElementById('toc-open-btn');
+  var closeBtn = document.getElementById('toc-close-btn');
+  var tocList = document.getElementById('toc-list');
+  var scroller = drawer ? drawer.querySelector('.toc-drawer-scroller') : null;
+  var sheet = drawer ? drawer.querySelector('.toc-drawer-sheet') : null;
+
+  var pendingScrollId = null;
+  var isOpening = false;
+  var reducedMotion = function () {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+
+  function scrollToHeading(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+
+  if (drawer && openBtn && closeBtn && scroller && sheet) {
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      scroller.addEventListener('scroll', function () {
+        var w = sheet.offsetWidth || 1;
+        var ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / w));
+        drawer.style.setProperty('--drawer-backdrop', String(ratio));
+      });
+    }
+
+    function onClosed() {
+      if (!drawer.open || isOpening) return;
+      drawer.close();
+      openBtn.setAttribute('aria-expanded', 'false');
+      if (pendingScrollId) {
+        var id = pendingScrollId;
+        pendingScrollId = null;
+        scrollToHeading(id);
+      }
+    }
+
+    var threshold = Math.min(0.01, 1 / Math.max(window.innerWidth, 320));
+    var drawerObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      if (!entry) return;
+      if (entry.intersectionRatio < threshold) onClosed();
+      else if (entry.intersectionRatio >= 0.99) {
+        isOpening = false;
+        openBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus({ preventScroll: true });
+      }
+    }, { root: drawer, threshold: [threshold, 0.99] });
+    drawerObserver.observe(sheet);
+
+    function openDrawer() {
+      if (drawer.open) return;
+      isOpening = true;
+      drawer.showModal();
+      if (!CSS.supports('scroll-initial-target', 'nearest')) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            scroller.scrollTo({ left: 0, behavior: 'auto' });
+          });
+        });
+      } else {
+        requestAnimationFrame(function () {
+          scroller.scrollTo({ left: 0, behavior: 'auto' });
+        });
+      }
+      setTimeout(function () { isOpening = false; }, 300);
+    }
+
+    function closeDrawer(targetId) {
+      if (!drawer.open) return;
+      pendingScrollId = targetId || null;
+      isOpening = false;
+      if (reducedMotion()) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+        onClosed();
+        return;
+      }
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+    }
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', function () { closeDrawer(); });
+    drawer.addEventListener('click', function (e) {
+      if (e.target instanceof Node && !sheet.contains(e.target)) closeDrawer();
+    });
+    drawer.addEventListener('cancel', function (e) {
+      if (e.cancelable) { e.preventDefault(); closeDrawer(); }
+      else openBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    if (tocList) {
+      var links = Array.prototype.slice.call(tocList.querySelectorAll('a.toc-link'));
+      function setActive(id) {
+        links.forEach(function (link) {
+          var active = link.getAttribute('data-target-id') === id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      tocList.addEventListener('click', function (e) {
+        var anchor = e.target && e.target.closest ? e.target.closest('a.toc-link') : null;
+        if (!anchor) return;
+        var targetId = anchor.getAttribute('data-target-id');
+        if (!targetId) return;
+        e.preventDefault();
+        setActive(targetId);
+        closeDrawer(targetId);
+      });
+
+      var headings = links
+        .map(function (l) { return document.getElementById(l.getAttribute('data-target-id') || ''); })
+        .filter(Boolean);
+
+      if (headings.length > 0 && 'IntersectionObserver' in window) {
+        var visible = new Set();
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) visible.add(entry.target.id);
+            else visible.delete(entry.target.id);
+          });
+          if (visible.size > 0) {
+            for (var i = 0; i < headings.length; i++) {
+              if (visible.has(headings[i].id)) { setActive(headings[i].id); break; }
+            }
+          } else {
+            var lastAbove = null;
+            for (var j = 0; j < headings.length; j++) {
+              if (headings[j].getBoundingClientRect().top <= 100) lastAbove = headings[j];
+            }
+            if (lastAbove) setActive(lastAbove.id);
+          }
+        }, { rootMargin: '-64px 0px -70% 0px', threshold: 0 });
+        headings.forEach(function (h) { spy.observe(h); });
+      }
+    }
+  }
+
+  // Code Block Copy Buttons
+  var content = document.getElementById('md-content');
+  if (content) {
+    content.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.code-copy-btn') : null;
+      if (!btn) return;
+      var block = btn.closest('.code-block');
+      var codeEl = block ? block.querySelector('pre code') : null;
+      var text = codeEl ? (codeEl.textContent || '') : '';
+      if (!text) return;
+
+      function markCopied() {
+        var prev = btn.textContent;
+        btn.textContent = '已複製';
+        btn.disabled = true;
+        setTimeout(function () {
+          btn.textContent = prev || '複製';
+          btn.disabled = false;
+        }, 1600);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        markCopied();
+      }
+    });
+  }
+
+  // Reading Progress Bar & Back-to-Top Button
+  var progressBar = document.getElementById('reading-progress-bar');
+  var backToTopBtn = document.getElementById('back-to-top-btn');
+  var rafPending = false;
+
+  function updateReadingProgress() {
+    rafPending = false;
+    var scrollTop = window.scrollY || root.scrollTop || 0;
+    var maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+    var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    if (progressBar) {
+      progressBar.style.setProperty('--reading-progress', ratio.toFixed(4));
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('is-visible', scrollTop > 240);
+    }
+  }
+
+  function scheduleProgress() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateReadingProgress);
+  }
+
+  window.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress, { passive: true });
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    });
+  }
+  updateReadingProgress();
+})();
+  </script>
+</body>
+</html>
