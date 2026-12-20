@@ -3,17 +3,18 @@
 
 """
 《晨興聖言》自動化更新管線 (Morning Revival Update Pipeline)
-遵循《專案規格.md》(SRS 2.0) 規範，執行以下自動化任務：
+遵循《專案規格.md》(SRS 2.2) 規範，執行以下自動化任務：
   1. Fetch: 自淡水會所來源網站 (或指定來源) 擷取最新網頁內容
-  2. Parse & Clean: 結構化提取經文、綱目與每日信息，落實引文清洗與參讀截除
-  3. Render: 於獨立週次子目錄 (output/<週次>/) 產生首頁經文彙總 (index.html)、結構化綱目 (綱目.html) 及週一至週六每日閱讀頁面，並同步更新根目錄各週總覽頁 (output/index.html)
-  4. Validate: 執行品管驗證，確保出處清洗與標籤符合規範
+  2. Parse & Clean: 結構化提取系列名稱、經文、綱目與每日信息，落實引文清洗與參讀截除
+  3. Render: 依特會／訓練系列分層歸檔，於 output/<系列>/<週次>/ 產生首頁經文彙總 (index.html)、結構化綱目 (綱目.html) 及週一至週六每日閱讀頁面，並同步更新根目錄各系列總覽頁 (output/index.html)
+  4. Validate: 執行品管驗證，確保出處清洗、相對路徑與標籤符合規範
 """
 
 import os
 import sys
 import re
 import ssl
+import json
 import hashlib
 import argparse
 import urllib.request
@@ -129,24 +130,49 @@ def clean_paragraph_text(text: str) -> str:
     return text
 
 
+def extract_series_info(training_info: str) -> tuple:
+    """從特會／訓練標題擷取 (series_title, series_slug, training_prefix)"""
+    raw = (training_info or "").strip()
+    m_quote = re.search(r"[『「]([^』」]+)[』」]", raw)
+    if m_quote:
+        series_title = m_quote.group(1).strip()
+        training_prefix = raw[:m_quote.start()].strip(" 、，。：:")
+    elif raw:
+        series_title = raw
+        training_prefix = ""
+    else:
+        series_title = "晨興聖言"
+        training_prefix = ""
+
+    series_slug = re.sub(r"[、，。：:「」『』/\\*?<>|\"'\s]+", "", series_title).strip()
+    if not series_slug:
+        series_slug = "晨興聖言"
+    return series_title, series_slug, training_prefix
+
+
 def parse_morning_revival_data(lines: list) -> dict:
     """解析網頁文本為結構化資料物件"""
-    # 1. 解析篇題與讀經資訊
+    # 1. 解析特會／訓練系列、篇題與讀經資訊
     week_str = "第十週"
     main_title = "模成基督的死與達到傑出的復活"
     scripture = "讀經：腓三10~11"
     training_info = ""
 
     for l in lines[:50]:
-        if "半年度訓練" in l or "訓練" in l:
-            training_info = l
         m_week = re.search(r"(第[一二三四五六七八九十0-9]+週)[、：:\s]*(.*)", l)
-        if m_week and not training_info.startswith(l):
+        if not training_info and not m_week and (
+            any(k in l for k in ["半年度訓練", "訓練", "特會", "相調"])
+            or ("『" in l and "』" in l)
+        ):
+            training_info = l.strip()
+        if m_week and (not training_info or not training_info.startswith(l)):
             week_str = m_week.group(1).strip()
             if m_week.group(2).strip():
                 main_title = m_week.group(2).strip()
         if l.startswith("讀經：") or l.startswith("讀經:"):
             scripture = l.strip()
+
+    series_title, series_slug, training_prefix = extract_series_info(training_info)
 
     # 2. 解析綱目結構 (Outline Parser)
     # 綱目界於 【週   一】 與 "第X週 • 週一" (或 ■ / ・ / ‧) 之間
@@ -324,6 +350,9 @@ def parse_morning_revival_data(lines: list) -> dict:
 
     return {
         "training": training_info,
+        "training_prefix": training_prefix,
+        "series_title": series_title,
+        "series_slug": series_slug,
         "week_str": week_str,
         "main_title": main_title,
         "scripture": scripture,
@@ -379,9 +408,9 @@ def render_header(title: str = "晨興聖言", show_menu_btn: bool = True) -> st
   </header>"""
 
 
-def render_drawer(active_page: str) -> str:
+def render_drawer(active_page: str, root_prefix: str = "../../") -> str:
     nav_items = [
-        ("../index.html", "📚 各週總覽"),
+        (f"{root_prefix}index.html", "📚 各週總覽"),
         ("index.html", "🏠 首頁 (經文)"),
         ("綱目.html", "📋 綱目"),
         ("週一.html", "📅 週一進度"),
@@ -444,39 +473,125 @@ def get_asset_version(filename: str) -> str:
     return "2"
 
 
+def discover_series_directories(output_dir: Path) -> list:
+    """掃描 output/ 下所有系列子目錄及其週次清單，依 order 由新到舊排序"""
+    series_list = []
+    for d in output_dir.iterdir():
+        if not d.is_dir() or d.name.startswith("."):
+            continue
+        meta_file = d / "series.json"
+        week_dirs = [
+            w for w in d.iterdir()
+            if w.is_dir() and re.match(r"^第[一二三四五六七八九十0-9]+週$", w.name)
+        ]
+        if not meta_file.exists() and not week_dirs:
+            continue
+
+        meta = {}
+        if meta_file.exists():
+            try:
+                meta = json.loads(meta_file.read_text(encoding="utf-8"))
+            except Exception:
+                meta = {}
+
+        week_dirs.sort(key=lambda w: chinese_week_to_int(w.name))
+        series_list.append({
+            "dir": d,
+            "slug": d.name,
+            "title": meta.get("title") or d.name,
+            "training": meta.get("training") or "",
+            "order": int(meta.get("order", 0)),
+            "week_dirs": week_dirs,
+        })
+
+    series_list.sort(key=lambda s: (-s["order"], s["slug"]))
+    return series_list
+
+
+def ensure_series_metadata(output_dir: Path, series_dir: Path, parsed_data: dict):
+    """建立或更新系列目錄的 series.json（新系列自動遞增 order）"""
+    meta_file = series_dir / "series.json"
+    existing_meta = {}
+    if meta_file.exists():
+        try:
+            existing_meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        except Exception:
+            existing_meta = {}
+
+    if "order" in existing_meta:
+        order = int(existing_meta["order"])
+    else:
+        max_order = 0
+        for d in output_dir.iterdir():
+            mf = d / "series.json"
+            if d.is_dir() and mf.exists():
+                try:
+                    max_order = max(max_order, int(json.loads(mf.read_text(encoding="utf-8")).get("order", 0)))
+                except Exception:
+                    pass
+        order = max_order + 1
+
+    meta = {
+        "title": parsed_data.get("series_title") or existing_meta.get("title") or series_dir.name,
+        "training": parsed_data.get("training") or existing_meta.get("training") or "",
+        "order": order,
+    }
+    meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def render_portal_index_html(output_dir: Path) -> str:
-    """掃描 output/ 下所有週次子目錄，生成精簡版根目錄 output/index.html 各週總覽入口頁"""
+    """掃描 output/ 下所有系列與週次子目錄，生成分系列總覽入口頁 output/index.html"""
     css_ver = get_asset_version("styles.css")
     js_ver = get_asset_version("app.js")
-    week_dirs = []
-    for d in output_dir.iterdir():
-        if d.is_dir() and re.match(r"^第[一二三四五六七八九十0-9]+週$", d.name):
-            idx_file = d / "index.html"
-            main_title = d.name
+    series_list = discover_series_directories(output_dir)
+
+    series_blocks = []
+    for idx, s in enumerate(series_list):
+        is_latest = (idx == 0)
+        s_slug = s["slug"]
+        s_title = s["title"]
+        s_training = s["training"]
+        _, _, training_prefix = extract_series_info(s_training)
+        week_cards = []
+        for w_dir in s["week_dirs"]:
+            w_str = w_dir.name
+            idx_file = w_dir / "index.html"
+            main_title = w_str
             if idx_file.exists():
                 content = idx_file.read_text(encoding="utf-8")
                 m_title = re.search(r'<h2 class="main-title">\s*(.*?)\s*</h2>', content, re.S)
                 if m_title:
                     main_title = m_title.group(1).strip()
-            week_dirs.append({
-                "week_str": d.name,
-                "order": chinese_week_to_int(d.name),
-                "main_title": main_title,
-            })
+            week_cards.append(f"""        <a href="{s_slug}/{w_str}/index.html" class="week-card">
+          <span class="badge week-badge">{w_str}</span>
+          <span class="week-title">{main_title}</span>
+          <span class="week-arrow" aria-hidden="true">→</span>
+        </a>""")
 
-    week_dirs.sort(key=lambda x: x["order"])
+        cards_joined = "\n".join(week_cards)
+        open_attr = " open" if is_latest else ""
+        latest_cls = " series-latest" if is_latest else ""
+        badge_cls = "badge series-status-badge" if is_latest else "badge series-status-badge is-archive"
+        badge_text = "最新系列" if is_latest else "歷屆系列"
+        training_html = f'\n        <p class="series-training">{training_prefix}</p>' if training_prefix else ""
 
-    week_cards = []
-    for w in week_dirs:
-        w_str = w["week_str"]
-        m_title = w["main_title"]
-        week_cards.append(f"""      <a href="{w_str}/index.html" class="week-card">
-        <span class="badge week-badge">{w_str}</span>
-        <span class="week-title">{m_title}</span>
-        <span class="week-arrow" aria-hidden="true">→</span>
-      </a>""")
+        series_blocks.append(f"""    <details class="series-group{latest_cls}"{open_attr}>
+      <summary class="series-summary">
+        <div class="series-summary-top">
+          <span class="{badge_cls}">{badge_text}</span>
+          <span class="series-count">共 {len(s["week_dirs"])} 週</span>
+          <span class="series-chevron" aria-hidden="true">▾</span>
+        </div>
+        <h2 class="series-title">{s_title}</h2>{training_html}
+      </summary>
+      <div class="series-body">
+        <div class="week-list">
+{cards_joined}
+        </div>
+      </div>
+    </details>""")
 
-    cards_joined = "\n".join(week_cards)
+    blocks_joined = "\n\n".join(series_blocks)
 
     return f"""<!DOCTYPE html>
 <html lang="zh-TW">
@@ -493,9 +608,7 @@ def render_portal_index_html(output_dir: Path) -> str:
 {render_header("晨興聖言", show_menu_btn=False)}
 
   <main class="portal-main">
-    <div class="week-list">
-{cards_joined}
-    </div>
+{blocks_joined}
   </main>
 
   <script src="app.js?v={js_ver}"></script>
@@ -549,7 +662,7 @@ def render_index_html(data: dict) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v={css_ver}">
+  <link rel="stylesheet" href="../../styles.css?v={css_ver}">
 </head>
 <body class="font-22px theme-light">
 {render_header("晨興聖言")}
@@ -582,7 +695,7 @@ def render_index_html(data: dict) -> str:
     </main>
   </div>
 
-  <script src="../app.js?v={js_ver}"></script>
+  <script src="../../app.js?v={js_ver}"></script>
 </body>
 </html>
 """
@@ -648,7 +761,7 @@ def render_outline_html(data: dict) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v={css_ver}">
+  <link rel="stylesheet" href="../../styles.css?v={css_ver}">
 </head>
 <body class="font-22px theme-light">
 {render_header("晨興聖言")}
@@ -681,7 +794,7 @@ def render_outline_html(data: dict) -> str:
     </main>
   </div>
 
-  <script src="../app.js?v={js_ver}"></script>
+  <script src="../../app.js?v={js_ver}"></script>
 </body>
 </html>
 """
@@ -729,7 +842,7 @@ def render_daily_html(data: dict, day_name: str) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v={css_ver}">
+  <link rel="stylesheet" href="../../styles.css?v={css_ver}">
 </head>
 <body class="font-22px theme-light">
 {render_header("晨興聖言")}
@@ -792,7 +905,7 @@ def render_daily_html(data: dict, day_name: str) -> str:
     </main>
   </div>
 
-  <script src="../app.js?v={js_ver}"></script>
+  <script src="../../app.js?v={js_ver}"></script>
 </body>
 </html>
 """
@@ -801,11 +914,11 @@ def render_daily_html(data: dict, day_name: str) -> str:
 # ==============================================================================
 # 4. 品管驗證器 (Quality Validator)
 # ==============================================================================
-def validate_week_directory(week_dir: Path) -> bool:
+def validate_week_directory(week_dir: Path, asset_prefix: str = "../../", label: str = None) -> bool:
     """檢驗單一週次子目錄下的 HTML 檔案是否符合 SRS 規格"""
     expected_files = ["index.html", "綱目.html"] + [f"{d}.html" for d in DAYS]
     passed = True
-    w_name = week_dir.name
+    w_name = label or week_dir.name
 
     for fname in expected_files:
         fpath = week_dir / fname
@@ -817,9 +930,12 @@ def validate_week_directory(week_dir: Path) -> bool:
         with open(fpath, "r", encoding="utf-8") as f:
             content = f.read()
 
-        # 0. 檢驗共用樣式與腳本相對路徑引用
-        if 'href="../styles.css' not in content or 'src="../app.js' not in content:
-            print(f"❌ [{w_name}/{fname}] 未正確引用上層 ../styles.css 或 ../app.js")
+        # 0. 檢驗共用樣式、腳本與總覽連結相對路徑引用
+        if f'href="{asset_prefix}styles.css' not in content or f'src="{asset_prefix}app.js' not in content:
+            print(f"❌ [{w_name}/{fname}] 未正確引用上層 {asset_prefix}styles.css 或 {asset_prefix}app.js")
+            passed = False
+        if f'href="{asset_prefix}index.html"' not in content:
+            print(f"❌ [{w_name}/{fname}] 側邊導覽缺少返回總覽連結 {asset_prefix}index.html")
             passed = False
 
         # 1. 檢驗書目出處引文清洗狀況
@@ -858,7 +974,7 @@ def validate_week_directory(week_dir: Path) -> bool:
 
 
 def validate_output_directory(output_dir: Path) -> bool:
-    """自動檢驗輸出目錄下的總覽頁與所有週次子目錄是否百分之百符合 SRS 規格"""
+    """自動檢驗輸出目錄下的總覽頁與所有系列／週次子目錄是否百分之百符合 SRS 規格"""
     print("\n🔍 正在執行產出品質規範驗證 (SRS Validation)...")
     passed = True
 
@@ -866,24 +982,27 @@ def validate_output_directory(output_dir: Path) -> bool:
         print("❌ 缺少根目錄各週總覽頁: output/index.html")
         passed = False
 
-    week_dirs = [
-        d for d in output_dir.iterdir()
-        if d.is_dir() and re.match(r"^第[一二三四五六七八九十0-9]+週$", d.name)
-    ]
-    week_dirs.sort(key=lambda d: chinese_week_to_int(d.name))
-
-    if not week_dirs:
-        print("❌ output/ 目錄下未發現任何週次子目錄")
+    series_list = discover_series_directories(output_dir)
+    if not series_list:
+        print("❌ output/ 目錄下未發現任何系列／週次子目錄")
         passed = False
 
-    for w_dir in week_dirs:
-        if validate_week_directory(w_dir):
-            print(f"  ✔️ [{w_dir.name}] 8 個頁面全數通過驗證")
-        else:
+    total_weeks = 0
+    for s in series_list:
+        print(f"  📂 系列：[{s['title']}] ({s['slug']}/)")
+        if not s["week_dirs"]:
+            print(f"    ❌ 系列目錄下未發現任何週次子目錄")
             passed = False
+            continue
+        for w_dir in s["week_dirs"]:
+            total_weeks += 1
+            if validate_week_directory(w_dir, asset_prefix="../../", label=f"{s['slug']}/{w_dir.name}"):
+                print(f"    ✔️ [{w_dir.name}] 8 個頁面全數通過驗證")
+            else:
+                passed = False
 
     if passed:
-        print(f"✅ 共 {len(week_dirs)} 個週次子目錄與總覽首頁皆通過品管驗證！完全符合 SRS 規範！\n")
+        print(f"✅ 共 {len(series_list)} 個系列、{total_weeks} 個週次子目錄與總覽首頁皆通過品管驗證！完全符合 SRS 規範！\n")
     else:
         print("⚠️ 品管驗證未全數通過，請檢視上方錯誤訊息。\n")
 
@@ -896,6 +1015,7 @@ def validate_output_directory(output_dir: Path) -> bool:
 def run_pipeline(source_url: str = DEFAULT_SOURCE_URL,
                  input_file: str = None,
                  output_dir_path: str = None,
+                 series_override: str = None,
                  dry_run: bool = False,
                  verify_only: bool = False):
     if output_dir_path:
@@ -925,7 +1045,9 @@ def run_pipeline(source_url: str = DEFAULT_SOURCE_URL,
 
     # 結構化解析與清洗
     parsed_data = parse_morning_revival_data(lines)
+    series_slug = series_override or parsed_data["series_slug"]
     week_str = parsed_data["week_str"]
+    print(f"📚 解析系列: {parsed_data['series_title']} (目錄: {series_slug}/)")
     print(f"📌 解析主題: {week_str} • {parsed_data['main_title']}")
     print(f"📖 讀經進度: {parsed_data['scripture']}")
     print(f"📋 綱目大點數: {len(parsed_data.get('outline_sections', []))} 個大點")
@@ -934,35 +1056,39 @@ def run_pipeline(source_url: str = DEFAULT_SOURCE_URL,
         print("💡 Dry-run 模式：略過檔案寫入。")
         return
 
-    # 建立該週獨立子目錄
-    week_dir = output_dir / week_str
+    # 建立該系列與該週獨立子目錄
+    series_dir = output_dir / series_slug
+    series_dir.mkdir(parents=True, exist_ok=True)
+    ensure_series_metadata(output_dir, series_dir, parsed_data)
+
+    week_dir = series_dir / week_str
     week_dir.mkdir(parents=True, exist_ok=True)
 
     # 寫入該週 index.html
     index_html = render_index_html(parsed_data)
     with open(week_dir / "index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
-    print(f"✨ 已生成本週首頁經文彙總: output/{week_str}/index.html")
+    print(f"✨ 已生成本週首頁經文彙總: output/{series_slug}/{week_str}/index.html")
 
     # 寫入該週 綱目.html
     if parsed_data.get("outline_sections"):
         outline_html = render_outline_html(parsed_data)
         with open(week_dir / "綱目.html", "w", encoding="utf-8") as f:
             f.write(outline_html)
-        print(f"✨ 已生成本週結構化綱目: output/{week_str}/綱目.html")
+        print(f"✨ 已生成本週結構化綱目: output/{series_slug}/{week_str}/綱目.html")
 
     # 寫入該週各每日頁面
     for d in DAYS:
         daily_html = render_daily_html(parsed_data, d)
         with open(week_dir / f"{d}.html", "w", encoding="utf-8") as f:
             f.write(daily_html)
-        print(f"✨ 已生成本週每日閱讀模組: output/{week_str}/{d}.html")
+        print(f"✨ 已生成本週每日閱讀模組: output/{series_slug}/{week_str}/{d}.html")
 
-    # 更新根目錄各週總覽頁 output/index.html
+    # 更新根目錄各系列總覽頁 output/index.html
     portal_html = render_portal_index_html(output_dir)
     with open(output_dir / "index.html", "w", encoding="utf-8") as f:
         f.write(portal_html)
-    print("✨ 已更新根目錄各週總覽頁: output/index.html")
+    print("✨ 已更新根目錄各系列總覽頁: output/index.html")
 
     # 執行品管驗證
     validate_output_directory(output_dir)
@@ -973,6 +1099,7 @@ def main():
     parser.add_argument("--url", default=DEFAULT_SOURCE_URL, help="來源網址 (預設淡水會所晨興網址)")
     parser.add_argument("--input-file", help="使用本地 HTML/文字快取檔更新 (離線測試用)")
     parser.add_argument("--output-dir", default=None, help="輸出目錄路徑 (預設 morning-revival/output/)")
+    parser.add_argument("--series", default=None, help="手動指定系列子目錄名稱 (預設自動自特會／訓練標題擷取)")
     parser.add_argument("--dry-run", action="store_true", help="僅解析不寫入檔案")
     parser.add_argument("--verify-only", action="store_true", help="僅驗證現有 output 檔案品質")
 
@@ -981,6 +1108,7 @@ def main():
         source_url=args.url,
         input_file=args.input_file,
         output_dir_path=args.output_dir,
+        series_override=args.series,
         dry_run=args.dry_run,
         verify_only=args.verify_only
     )

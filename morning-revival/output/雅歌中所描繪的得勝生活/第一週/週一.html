@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第一週 • 週一 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=1397a437">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1 active">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第一週</span>
+            <span class="badge">週一</span>
+          </div>
+          <h2 class="main-title">
+            雅歌的第一階段—受吸引追求基督以得滿足
+          </h2>
+          <p class="reading-scripture">讀經：歌一1～二7，約十四21、23，二一15～17</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">歌一1</span>
+              『歌中的歌，就是所羅門的歌。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">傳一14</span>
+              『我見日光之下所作的一切工，看哪，都是虛空，都是捕風。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">傳三11</span>
+              『神造萬物，各按其時成為美好，又將永遠安置在世人心裏。…』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              雅歌是聖經中一卷特別的書，因其不是一卷歷史、律法、豫言或福音的書。…本書是一首絕佳婚姻裏愛之歷史的詩歌，這是最高標準的羅曼史。全本聖經是神『愛上』人的羅曼史，就是愛的故事。
+            </p>
+            <p class="content-paragraph">
+              雅歌是基督與祂個別信徒聯合之愛的描繪。全本新約所強調的是身體生活，不是個人生活（羅十二4～5，林前十二27）。但雅歌強調的不是團體的身體，乃是個別的信徒。…沒有與主個別的交通作基礎，我們就無法有正確的身體生活。…雅歌的內容是個別信徒與基督愛的交通中進展的經歷。用戴德生（Hudson Taylor） 的說法，這是與基督聯結並交通的書。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              所羅門曾作詩歌一千零五首（王上四32）；在他這麼多的詩句中，最好、最寶貝的，就是這歌，所以說，這是歌中的歌。…傳道書是虛空的虛空，這歌是歌中的歌。
+            </p>
+              <p class="content-paragraph">
+              傳道書是說流蕩的生活；這歌是從流蕩得了安息。傳道書是說人憑着知識得不着滿足；這歌是說人憑着愛纔能得着滿足。傳道書是說追求在日光之下的；這歌是說追求在基督裏的。傳道書是說東西尋錯了，路也錯了，所以結局是虛空的虛空；這歌是說東西尋得對，路也對，所以結局也好。
+            </p>
+              <p class="content-paragraph">
+              傳道書的內容是所羅門在墮落離開神，又回轉歸向神之後，對墮落人類在日光之下，在敗壞世界中之人生的描繪。他專心尋求、查究天下所作的一切，他觀察到照着自然的現象，萬事都是循環，一代又一代都是一樣，令人厭煩，並無新事。他下結論說，對墮落人類的人生而言，這一切都是虛空的虛空，都是捕風。…他在這卷書中的結論，就像結局悲慘之人的挽歌。
+            </p>
+              <p class="content-paragraph">
+              照傳道書看，人的歷史從起初到現今，都是虛空。因為受造之物服在虛空和敗壞的奴役之下〔羅八20～21〕，在日光之下凡事都是虛空。…我們生而死，就是說，我們從出生之日，就一直在死。由此我們看見，在日光之下，人生是虛空的虛空。
+            </p>
+              <p class="content-paragraph">
+              神造萬物，各按其時成為美好，又將永遠（就是對永遠之事的渴望）安置在世人心裏。雖是這樣，人仍然不能參透神從始至終的作為（傳三11）。神造人時，將所羅門所稱為『永遠』的東西放在人裏面。這就是說，在人裏面有一種對神的渴望，對永遠之事的渴望。物質的事也許是可享受的，卻是暫時的。…照着我們自己的經歷，我們知道，每當我們在人生中有所成功的時候，也有虛空的感覺。這指明在人裏面有對永遠之事的渴望。神已將這樣的渴望，這樣的尋求，放在人的心裏，使人尋求神。每個人，尤其每個有思想的人，裏面都有這種對永遠的渴望和尋求。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../app.js?v=daf9656e"></script>
+</body>
+</html>

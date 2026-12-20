@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第九週 • 首頁 (經文) | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1 active">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <article class="reading-article">
+        <!-- Title Card -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="badge">第九週 經文匯總</span>
+          </div>
+          <h2 class="main-title">
+            祝福
+          </h2>
+          <p class="reading-scripture" style="margin-top: 0.5rem; font-size: 0.9em; color: var(--text-muted);">讀經：創四七 7、10，四八 9、14 ～ 16、20，來五 6，七 7，十一 21，民六 22 ～ 27，林後十三 14</p>
+        </div>
+
+        <!-- 週一經文卡片 -->
+        <section id="sec-mon" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週一 經文</h3>
+            <a href="週一.html" class="daily-tag" style="margin-left: auto;" title="進入週一信息">進入 週一</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創四八15～16</span>
+              『他就給約瑟祝福說，願我祖亞伯拉罕和我父以撒行事爲人都在祂面前的神，就是一生牧養我直到今日的神，那救贖我脫離一切患難的使者，賜福與這兩個少年人。願他們歸在我的名下，和我祖亞伯拉罕、我父以撒的名下。…』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週二經文卡片 -->
+        <section id="sec-tue" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週二 經文</h3>
+            <a href="週二.html" class="daily-tag" style="margin-left: auto;" title="進入週二信息">進入 週二</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創四七7</span>
+              『約瑟領他父親雅各進去，站在法老面前，雅各就給法老祝福。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">來七7</span>
+              『向來都是卑小的蒙尊優的祝福，這是一無可駁的。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週三經文卡片 -->
+        <section id="sec-wed" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週三 經文</h3>
+            <a href="週三.html" class="daily-tag" style="margin-left: auto;" title="進入週三信息">進入 週三</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">民六23～24</span>
+              『…你們要這樣爲以色列人祝福，說，願耶和華賜福給你，保護你。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週四經文卡片 -->
+        <section id="sec-thu" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週四 經文</h3>
+            <a href="週四.html" class="daily-tag" style="margin-left: auto;" title="進入週四信息">進入 週四</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">民六25～27</span>
+              『願耶和華使祂的面光照你，賜恩給你；願耶和華向你仰臉，賜你平安。他們要如此將我的名賜給以色列人，好使我賜福給他們。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週五經文卡片 -->
+        <section id="sec-fri" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週五 經文</h3>
+            <a href="週五.html" class="daily-tag" style="margin-left: auto;" title="進入週五信息">進入 週五</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">林後十三14</span>
+              『願主耶穌基督的恩，神的愛，聖靈的交通，與你們眾人同在。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">腓一25</span>
+              『我〔保羅〕…知道仍要留下，繼續與你們眾人同住，使你們得到信仰上的進步和喜樂。』
+            </div>
+          </div>
+        </section>
+
+        <!-- 週六經文卡片 -->
+        <section id="sec-sat" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📅</span>
+            <h3>週六 經文</h3>
+            <a href="週六.html" class="daily-tag" style="margin-left: auto;" title="進入週六信息">進入 週六</a>
+          </div>
+          <div class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創四九1</span>
+              『雅各叫了他的兒子們來，說，你們都來聚集，我好把你們日後必遇的事告訴你們。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">創四九28</span>
+              『這一切就是以色列的十二支派；這也是他們的父親祝福他們時，對他們所說的話。他爲他們所祝的福，都是按着各人的福分。』
+            </div>
+          </div>
+        </section>
+
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../app.js?v=daf9656e"></script>
+</body>
+</html>

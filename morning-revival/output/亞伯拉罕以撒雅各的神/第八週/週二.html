@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第八週 • 週二 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1 active">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第八週</span>
+            <span class="badge">週二</span>
+          </div>
+          <h2 class="main-title">
+            成熟的過程
+          </h2>
+          <p class="reading-scripture">讀經：創四七 7、10，來六 1，西一 28 ～ 29，弗四 14</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">創四三14</span>
+              『但願全足的神在那人面前賜你們憐憫，使他釋放你們的那弟兄和便雅憫回來。至於我，我若喪了兒子，就喪了罷。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">羅九16</span>
+              『這樣看來，這不在於那定意的，也不在於那奔跑的，只在於那施憐憫的神。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              成熟的問題在於度量的擴充。你要讓神有更多的時間，給你受你所不能受的苦難，以便擴充你的度量。…基督徒的生命是自然成長的。…生命不是靈修來的。…不必用力結果子。我們用力只會躭誤生命長進，卻不能促進生命長大成熟。要緊的是接受神在環境中的安排，這安排就是聖靈的管治。逃躲一次神的安排，就是失去一次度量被擴充的機會；如此我們裏面生命成熟的時間便要延長，甚至要補課纔能成熟。信徒經過苦難之後，和以前絕不會一樣；不是度量被擴充，就是更加剛硬了。所以信徒遭受苦難時需要注意，要看見生命成熟是接受聖靈管治的總和。人只看見那人生命成熟，卻未看見那人歷年逐日暗中所接受加起來的聖靈管治。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              雅各的歷史也必須成爲我們的傳記。我們必須相信，我們日常生活中的每件事，都在神主宰的手下。雅各所遭遇的每件事，都是爲着他的變化和成熟。雅各要被變化，必須被壓到環境裏，叫他無可選擇，只得經歷改變。我們和雅各一樣，在被改變之後，神要主宰的用人、事、物倒空所充滿我們的一切，除去我們先入的一切，使我們的度量增加，好被神充滿。
+            </p>
+              <p class="content-paragraph">
+              成熟的生命成了掌權的生命。…我們都該有成熟的一面和掌權的一面。事實上，在埃及掌權的不是約瑟，乃是雅各，以色列。倘若你問一個埃及人，誰在統治他們？他會說，是一個希伯來人，一個以色列人在統治。以色列在埃及掌權，因爲以色列在生命上已經成熟了。惟有成熟的生命，纔能爲神所用來爲着祂的國，爲着祂的掌權。
+            </p>
+              <p class="content-paragraph">
+              從雅各的經歷我們看見，我們所遭遇的每件事，都在神的主宰之下，叫我們被變化，得成熟。沒有一件事是偶然的。神永遠的定旨，只能藉着我們的變化和成熟來完成。
+            </p>
+              <p class="content-paragraph">
+              雅各對於末後階段這一切叫他成熟的對付，實際上沒有甚麼反應。…他毫無掙扎，完全順從環境。一切的情況發生時，他都接受。（創四三 11，13。）對於他可能失去兒子，他說，『我若喪了兒子，就喪了罷。』（14。）這是何等的服從！
+            </p>
+              <p class="content-paragraph">
+              雅各在早期總是信靠自己的機巧和能力。然而經過了末後階段的對付之後，他不再信靠自己，乃是信靠神。…經過了他一生的經歷，他終於領悟在他的處境中，算得數的乃是神的憐憫，不是他的機巧和能力。他也學知這位憐憫的神不僅是全能的，也是全足的，能在每一種情況中應付他的需要。因此，雅各對他的兒子們說，『但願全足的神在那人面前賜你們憐憫。』（14。）現在他的信靠和安息完全在於他全足之神的憐憫，不再在於他自己和他的能力。在這裏我們看見一個完全被變化而成熟的人。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../app.js?v=daf9656e"></script>
+</body>
+</html>

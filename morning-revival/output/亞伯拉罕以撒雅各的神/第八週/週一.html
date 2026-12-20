@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第八週 • 週一 | 晨興聖言</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=45299ac8">
+</head>
+<body class="font-22px theme-light">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <button id="mobile-toc-toggle" class="btn-icon" aria-label="切換導覽選單">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="header-title">
+        <h1>晨興聖言</h1>
+      </div>
+
+      <div class="header-controls">
+        <button id="font-size-btn" class="btn-control" title="調整字體大小 (22px -> 24px -> 26px 循環)">
+          <span class="btn-icon-text">A+</span>
+          <span id="font-size-label">22px</span>
+        </button>
+
+        <button id="theme-btn" class="btn-control" title="切換深淺模式">
+          <svg id="sun-icon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="layout-container">
+    <!-- TOC Sidebar / Mobile Drawer -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-header">
+        <h2>頁面導覽</h2>
+        <button id="toc-close-btn" class="btn-icon mobile-only" aria-label="關閉導覽">✕</button>
+      </div>
+      <nav id="toc-nav" class="toc-nav">
+        <ul>
+          <li><a href="../../index.html" class="toc-link level-1">📚 各週總覽</a></li>
+          <li><a href="index.html" class="toc-link level-1">🏠 首頁 (經文)</a></li>
+          <li><a href="綱目.html" class="toc-link level-1">📋 綱目</a></li>
+          <li><a href="週一.html" class="toc-link level-1 active">📅 週一進度</a></li>
+          <li><a href="週二.html" class="toc-link level-1">📅 週二進度</a></li>
+          <li><a href="週三.html" class="toc-link level-1">📅 週三進度</a></li>
+          <li><a href="週四.html" class="toc-link level-1">📅 週四進度</a></li>
+          <li><a href="週五.html" class="toc-link level-1">📅 週五進度</a></li>
+          <li><a href="週六.html" class="toc-link level-1">📅 週六進度</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div id="toc-overlay" class="toc-overlay"></div>
+
+    <main class="main-content">
+      <!-- Article Content -->
+      <article class="reading-article">
+        <!-- Title & Meta Header -->
+        <div class="title-card">
+          <div class="title-meta">
+            <span class="date-text">第八週</span>
+            <span class="badge">週一</span>
+          </div>
+          <h2 class="main-title">
+            成熟的過程
+          </h2>
+          <p class="reading-scripture">讀經：創四七 7、10，來六 1，西一 28 ～ 29，弗四 14</p>
+        </div>
+
+        <!-- Section 1: Morning Nourishment (晨興餧養) -->
+        <section id="sec-nourishment" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">🌅</span>
+            <h3>晨興餧養</h3>
+          </div>
+
+          <!-- Scripture Cards -->
+          <div id="nourishment-verses" class="verse-card-group">
+            <div class="verse-card">
+              <span class="verse-ref">來六1</span>
+              『所以，我們旣離開了那論到基督之開端的話，就當竭力前進，達到完全、成熟…。』
+            </div>
+            <div class="verse-card">
+              <span class="verse-ref">來十二11</span>
+              『一切的管教，當時固然不覺得喜樂，反覺得愁苦；後來卻給那藉此受過操練的人，結出平安的義果。』
+            </div>
+          </div>
+
+          <!-- Nourishment Body Text -->
+          <div id="nourishment-text" class="reading-body">
+            <p class="content-paragraph">
+              在〔創世記三十七章〕以前，雅各是個變化過的人；但他尚未成熟。變化乃是在我們天然生命裏的改變，而成熟乃是我們被那改變我們的神聖生命所充滿。我們可能在天然的生命裏變化了，卻沒有被神聖的生命所充滿。三十七至四十五章乃是雅各成熟過程的記載。…也許在雅各一生中，從來沒有像在這九章受苦這麼多。…雅各在這裏所受的苦，深深摸着他個人的情感。在這幾章以後，雅各再沒有對付了。他完全成熟了，他被神聖生命所充滿，他有神的彰顯和神的管治權。…惟有成熟的生命纔能帶有神的形像，並施行神的管治權。…神主宰的把雅各放在祂手下，使他成熟。…雅各要成熟，首先必須失去他心頭的寶貝—約瑟。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: Selected Reading (信息選讀) -->
+        <section id="sec-reading" class="reading-section">
+          <div class="section-heading reading-heading">
+            <span class="reading-icon">📖</span>
+            <h3>信息選讀</h3>
+          </div>
+
+          <div class="reading-body">
+            <div id="read-1">
+                            <p class="content-paragraph">
+              變化的最後階段就是成熟。成熟的意思是生命達到豐滿。…變化是生命裏新陳代謝的改變。…惟有藉着變化，我們纔能達到成熟。我們有天然的生命，這生命無益於神的經綸。我們天然的生命不需要用別的生命來頂替，但是需要有新陳代謝的改變。我們不但需要外在表面的改變，也需要內在性質的改變。我們人的生命對於神的經綸是必需的，但不該一直是天然人的生命；它該是在性質上經過了變化的人的生命，使神的生命能與人變化過的生命調和成爲一。這是一件深奧的事。…成熟不是我們這人被改變的問題，乃是我們一再得着神聖的生命分賜到我們裏面，直到我們有了生命的豐滿。
+            </p>
+              <p class="content-paragraph">
+              到了拉結死的時候，雅各開始遭受損失，但甚至這損失也叫他得利，就是得着便雅憫。到了創世記三十七章，雅各遭受另一次損失，就是失去約瑟。…從這時起，雅各失去一樣又一樣的東西。最終，到了四十七章，他得着了生命的豐滿。生命的豐滿乃是祝福，就是生命的滿溢。…所以，在二十七章我們看見一個抓奪的人，在三十七章我們看見一個變化的人，在四十七章我們看見一個成熟的人。雅各的變化開始於神進來摸他的時候，（三二 25，）這變化持續直到三十七章，那時變化的過程就相對的完成了。然而在這一章，雅各還沒有成熟，還沒有生命的豐滿。要得着這個，他必須經歷末後階段的對付，就是在希伯崙的對付。
+            </p>
+              <p class="content-paragraph">
+              現在我們必須來看雅各，一個變化過的人，如何能被生命充滿。人是器皿。然而，我們不像瓶罐，我們不是沒有感覺、知覺或意志的器皿。…要將一樣東西放在我們這活的器皿裏…很難…，因爲我們滿了意見、願望和意圖。…神要將祂的生命放在我們裏面，也不是容易的事。…從約瑟被賣到雅各打發他的兒子們去埃及，至少有二十年的時間。聖經沒有記載雅各在這些年間所作的。…等到約瑟被取去，雅各實際上一無所剩。所以，在那些沉默的年間，他是一個毫無野心、興趣，也無事可作的人。這必是神將祂自己多而又多的分賜到雅各裏面的時候。…在希伯崙這二十年，雅各從一切轄制或霸佔中得着了釋放。他不但退休了，他也自由了。
+            </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="app-footer">
+        <p>晨興聖言 — 淡水會所網頁版</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../app.js?v=daf9656e"></script>
+</body>
+</html>
