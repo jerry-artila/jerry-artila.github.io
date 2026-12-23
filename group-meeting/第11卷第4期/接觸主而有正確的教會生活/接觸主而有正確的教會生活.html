@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接觸主而有正確的召會生活</title>
+  <script>
+    (function () {
+      var scales = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+      try {
+        var savedTheme = localStorage.getItem("md2html:theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedScale = parseFloat(localStorage.getItem("md2html:fontScale"));
+        if (!isNaN(savedScale) && scales.indexOf(savedScale) !== -1) {
+          document.documentElement.style.setProperty("--font-scale", String(savedScale));
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&amp;display=swap">
+  <style>
+/* md2html 預設樣式表 (v0.3.0)
+ * 1. 使用語意化 CSS 變數 (:root) 定義排版、標題、Quote、清單與色彩，方便專案級 .md2html.css 或 Studio 覆寫。
+ * 2. 透過 --font-scale 搭配 rem/em 實現全域等比例字體縮放（支援年長者手機大字閱讀）。
+ * 3. 內建 html[data-theme="dark"] 暗色模式變數，與頁首主題切換鈕無縫整合。
+ */
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-weight-body: 400;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --max-width: 860px;
+  --line-height: 1.75;
+  --letter-spacing: 0em;
+  --paragraph-spacing: 1rem;
+  --font-size-base: 16px;
+  --font-scale: 1;
+  --header-height: 56px;
+
+  /* 亮色色彩系統 */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-link: #2563eb;
+  --color-link-hover: #1d4ed8;
+  --color-code-bg: #f1f5f9;
+  --color-code-text: #be185d;
+  --color-pre-bg: #f8fafc;
+  --color-blockquote-bg: #f8fafc;
+  --color-blockquote-border: #3b82f6;
+  --color-table-header-bg: #f1f5f9;
+  --color-table-stripe-bg: #f8fafc;
+
+  /* 引用區塊（Quote）變數：支援 5 種風格範本與細項微調 */
+  --quote-style: classic;
+  --quote-bg: var(--color-blockquote-bg);
+  --quote-text: var(--color-text);
+  --quote-border-color: var(--color-blockquote-border);
+  --quote-border-left-width: 4px;
+  --quote-border-top: 0px solid transparent;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-radius: 0px 6px 6px 0px;
+  --quote-shadow: none;
+  --quote-padding-y: 0.75rem;
+  --quote-padding-x: 1.25rem;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-mark-color: rgba(59, 130, 246, 0.28);
+
+  /* 清單（List）變數：項目符號形狀、大小、顏色與縮排 */
+  --list-style-type: disc;
+  --list-marker-color: currentColor;
+  --list-marker-size: 1em;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+
+  /* 頁首工具列與目錄抽屜色彩 */
+  --toolbar-bg: rgba(255, 255, 255, 0.94);
+  --toolbar-text: #0f172a;
+  --toolbar-border: #e2e8f0;
+  --toolbar-btn-bg: #f1f5f9;
+  --toolbar-btn-hover: #e2e8f0;
+  --toolbar-btn-border: #cbd5e1;
+  --toolbar-accent: #2563eb;
+  --drawer-bg: #ffffff;
+  --drawer-active-bg: #eff6ff;
+  --drawer-active-text: #1d4ed8;
+
+  /* 標題專屬變數（方便專案級或 Studio 獨立覆寫） */
+  --color-h1: #0f172a;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.25rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+/* 暗色模式色彩系統（高對比度，保護夜間與長輩視力） */
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-border: #334155;
+  --color-link: #60a5fa;
+  --color-link-hover: #93c5fd;
+  --color-code-bg: #1e293b;
+  --color-code-text: #f472b6;
+  --color-pre-bg: #161b22;
+  --color-blockquote-bg: #1e293b;
+  --color-blockquote-border: #38bdf8;
+  --color-table-header-bg: #1e293b;
+  --color-table-stripe-bg: #162033;
+
+  --quote-bg: var(--color-blockquote-bg);
+  --quote-text: var(--color-text);
+  --quote-border-color: var(--color-blockquote-border);
+  --quote-mark-color: rgba(56, 189, 248, 0.3);
+
+  --toolbar-bg: rgba(15, 23, 42, 0.94);
+  --toolbar-text: #f8fafc;
+  --toolbar-border: #334155;
+  --toolbar-btn-bg: #1e293b;
+  --toolbar-btn-hover: #334155;
+  --toolbar-btn-border: #475569;
+  --toolbar-accent: #38bdf8;
+  --drawer-bg: #111c33;
+  --drawer-active-bg: #1e3a5f;
+  --drawer-active-text: #7dd3fc;
+
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(var(--font-size-base) * var(--font-scale, 1));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* =========================================================
+ * 頁首置頂工具列與漢堡目錄抽屜（固定使用 px，避免隨內文放大破版）
+ * ========================================================= */
+.md-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--toolbar-bg);
+  color: var(--toolbar-text);
+  border-bottom: 1px solid var(--toolbar-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.md-toolbar-left,
+.md-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.md-toolbar-left {
+  flex: 1 1 auto;
+}
+
+.md-toolbar-right {
+  flex: 0 0 auto;
+}
+
+.md-toolbar-title {
+  color: var(--toolbar-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 6px;
+}
+
+.md-toolbar-title:hover {
+  text-decoration: none;
+  color: var(--toolbar-accent);
+}
+
+.md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--toolbar-btn-border);
+  border-radius: 8px;
+  background-color: var(--toolbar-btn-bg);
+  color: var(--toolbar-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-btn:hover:not(:disabled) {
+  background-color: var(--toolbar-btn-hover);
+}
+
+.md-btn:focus-visible {
+  outline: 2px solid var(--toolbar-accent);
+  outline-offset: 2px;
+}
+
+.md-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.md-font-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--toolbar-btn-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--toolbar-btn-bg);
+}
+
+.md-font-group .md-btn {
+  border: 0;
+  border-radius: 0;
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+.md-font-group .md-btn + .md-btn {
+  border-left: 1px solid var(--toolbar-btn-border);
+}
+
+.md-font-reset {
+  min-width: 56px !important;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 漢堡目錄抽屜 */
+.md-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background-color: rgba(15, 23, 42, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.md-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.md-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 200;
+  width: min(320px, 86vw);
+  background-color: var(--drawer-bg);
+  color: var(--toolbar-text);
+  border-right: 1px solid var(--toolbar-border);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  transform: translateX(-100%);
+  transition: transform 0.24s ease;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.md-drawer.is-open {
+  transform: translateX(0);
+}
+
+.md-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--toolbar-border);
+}
+
+.md-drawer-heading {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.md-toc-nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md-toc-item {
+  margin: 2px 0;
+}
+
+.md-toc-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.md-toc-link:hover {
+  background-color: var(--toolbar-btn-bg);
+  text-decoration: none;
+}
+
+.md-toc-link.is-active {
+  background-color: var(--drawer-active-bg);
+  color: var(--drawer-active-text);
+  font-weight: 700;
+}
+
+.md-toc-level-1 > .md-toc-link {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.md-toc-level-2 > .md-toc-link {
+  padding-left: 22px;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+.md-toc-level-3 > .md-toc-link {
+  padding-left: 36px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.md-toc-level-3 > .md-toc-link.is-active {
+  color: var(--drawer-active-text);
+}
+
+.md-toc-empty {
+  padding: 16px 12px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+/* =========================================================
+ * 文章主體（全部使用 rem/em，隨 --font-scale 嚴格等比例縮放）
+ * ========================================================= */
+main.md-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  letter-spacing: var(--letter-spacing);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 標題樣式 */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--color-h1);
+  font-size: var(--size-h1);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+h2 {
+  color: var(--color-h2);
+  font-size: var(--size-h2);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+h3 {
+  color: var(--color-h3);
+  font-size: var(--size-h3);
+}
+
+h4 {
+  color: var(--color-h4);
+  font-size: var(--size-h4);
+}
+
+h5 {
+  color: var(--color-h5);
+  font-size: var(--size-h5);
+}
+
+h6 {
+  color: var(--color-h6);
+  font-size: var(--size-h6);
+}
+
+/* 段落、連結與分隔線 */
+p {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+
+/* 清單（僅作用於文章主體，避免影響側邊目錄抽屜） */
+main.md-content ul,
+main.md-content ol {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+  padding-left: var(--list-indent);
+}
+
+main.md-content ul {
+  list-style-type: var(--list-style-type);
+}
+
+main.md-content li {
+  margin-bottom: var(--list-item-gap);
+}
+
+main.md-content li::marker {
+  color: var(--list-marker-color);
+  font-size: var(--list-marker-size);
+}
+
+main.md-content li > p {
+  margin-bottom: 0.4rem;
+}
+
+/* 引用區塊（由 CSS 變數完整驅動 5 種風格與細部微調） */
+main.md-content blockquote {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: var(--quote-bg);
+  color: var(--quote-text);
+  border-top: var(--quote-border-top);
+  border-right: var(--quote-border-right);
+  border-bottom: var(--quote-border-bottom);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  box-shadow: var(--quote-shadow);
+  font-style: var(--quote-font-style);
+}
+
+main.md-content blockquote::before {
+  content: var(--quote-mark-content);
+  position: absolute;
+  top: -0.15rem;
+  left: 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  line-height: 1;
+  font-style: normal;
+  color: var(--quote-mark-color);
+  pointer-events: none;
+}
+
+main.md-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行內程式碼與程式碼區塊 */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+  padding: 0.15em 0.4em;
+  background-color: var(--color-code-bg);
+  color: var(--color-code-text);
+  border-radius: 4px;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-pre-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+/* 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+thead th {
+  background-color: var(--color-table-header-bg);
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-table-stripe-bg);
+}
+
+/* 圖片 */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* 數學公式區塊（兼顧手機大字閱讀不撐爆版面） */
+.math-display {
+  margin: 1.25rem 0;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+/* 手機窄螢幕自適應（專為年長者手機大字閱讀優化） */
+@media (max-width: 640px) {
+  .md-toolbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .md-toolbar-title {
+    display: none;
+  }
+
+  .md-btn {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .md-font-reset {
+    min-width: 50px !important;
+  }
+
+  main.md-content {
+    padding: 1.25rem 1rem 3.5rem;
+  }
+
+  main.md-content blockquote {
+    padding: var(--quote-padding-y) min(var(--quote-padding-x), 1.5rem);
+  }
+}
+
+/* 列印友善樣式：隱藏互動工具列與抽屜 */
+@media print {
+  .md-toolbar,
+  .md-drawer,
+  .md-drawer-backdrop {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  main.md-content {
+    padding: 0;
+    max-width: none;
+  }
+
+  pre, blockquote, table {
+    break-inside: avoid;
+  }
+}
+  </style>
+  <style>
+/* md2html:studio:start */
+/* 此區塊由 md2html studio 自動管理；您可在結束標記下方自由手寫額外 CSS，不會被覆蓋。 */
+
+:root {
+  --font-body: "Iansui", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-weight-body: 400;
+  --letter-spacing: 0em;
+  --line-height: 1.75;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+  --list-marker-size: 1em;
+  --list-style-type: disc;
+  --max-width: 860px;
+  --paragraph-spacing: 1rem;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-border-left-width: 4px;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-top: 0px solid transparent;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-padding-x: 1.25rem;
+  --quote-padding-y: 0.75rem;
+  --quote-radius: 6px;
+  --quote-shadow: none;
+  --quote-style: classic;
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.3rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+:root:not([data-theme="dark"]) {
+  --color-bg: #ffffff;
+  --color-border: #e5e7eb;
+  --color-h1: #0f172a;
+  --color-h2: #5458d9;
+  --color-h3: #606a85;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+  --color-link: #2563eb;
+  --color-muted: #6b7280;
+  --color-table-header-bg: #f1f5f9;
+  --color-text: #1f2937;
+  --list-marker-color: currentColor;
+  --quote-bg: #f8fafc;
+  --quote-border-color: #3b82f6;
+  --quote-text: #1f2937;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-border: #334155;
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+  --color-link: #60a5fa;
+  --color-muted: #94a3b8;
+  --color-table-header-bg: #1e293b;
+  --color-text: #e2e8f0;
+  --list-marker-color: currentColor;
+  --quote-bg: #1e293b;
+  --quote-border-color: #38bdf8;
+  --quote-text: #e2e8f0;
+}
+/* md2html:studio:end */
+  </style>
+</head>
+<body>
+  <header class="md-toolbar" role="banner">
+    <div class="md-toolbar-left">
+      <button type="button" id="md-menu-btn" class="md-btn" aria-label="開啟標題目錄" aria-controls="md-drawer" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>目錄</span>
+      </button>
+      <a href="#top" id="md-top-link" class="md-toolbar-title" title="接觸主而有正確的召會生活">接觸主而有正確的召會生活</a>
+    </div>
+    <div class="md-toolbar-right">
+      <div class="md-font-group" role="group" aria-label="字體大小調整">
+        <button type="button" id="md-font-dec" class="md-btn" aria-label="縮小字體" title="縮小字體">A−</button>
+        <button type="button" id="md-font-reset" class="md-btn md-font-reset" aria-label="重設為預設字體大小" title="點擊還原 100% 預設大小">100%</button>
+        <button type="button" id="md-font-inc" class="md-btn" aria-label="放大字體" title="放大字體">A+</button>
+      </div>
+      <button type="button" id="md-theme-toggle" class="md-btn" aria-label="切換明暗模式" title="切換明／暗模式">🌙</button>
+    </div>
+  </header>
+
+  <div id="md-drawer-backdrop" class="md-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="md-drawer" class="md-drawer" aria-label="文章標題目錄" aria-hidden="true">
+    <div class="md-drawer-header">
+      <span class="md-drawer-heading">文章目錄</span>
+      <button type="button" id="md-drawer-close" class="md-btn" aria-label="關閉目錄">✕</button>
+    </div>
+    <nav class="md-toc-nav">
+      <ul class="md-toc-list">
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="#heading" data-target-id="heading">接觸主而有正確的召會生活</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">接觸並享受主的路</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#heading-2" data-target-id="heading-2">愛祂</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#heading-3" data-target-id="heading-3">將自己奉獻給主</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#heading-4" data-target-id="heading-4">藉着禱告用靈在主話中接觸主</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#heading-5" data-target-id="heading-5">照着靈裏的感覺禱告</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-6" data-target-id="heading-6">早晨與主同在的重要</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-7" data-target-id="heading-7">花時間與主同在是基督徒生活與召會生活的關鍵</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-8" data-target-id="heading-8">與主合作，使祂能作我們的一切</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-9" data-target-id="heading-9">生命長進與召會生活豐富的祕訣</a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="top" class="md-content">
+<h1 id="heading">接觸主而有正確的召會生活</h1>
+<p>雅歌給我們看見，作我們生命的主是一個人位，我們必須接觸祂，與祂有個人、情深、私下並屬靈的關係。我們都需要認識如何實際的接觸主，花時間與主同在，好叫我們有正確的基督徒生活和召會生活，而成就神的定旨。</p>
+<p>神中心的思想是要將祂自己作到我們裏面，成為我們的生命和一切。我們都有過這樣的經歷：當我們悔改，承認我們的罪，相信主耶穌，真誠的渴望得着祂，祂就進到我們裏面，我們便感覺裏面被摸着。無論我們在甚麼時候、甚麼地方，只要調整我們的心和靈來接觸主，祂就在那靈裏並藉着那靈進到我們裏面。然後，我們就感覺裏面被祂摸着，並有祂的說話；這感覺不是來自外面，乃是來自裏面，並且祂一旦進到我們裏面，就絕不離開我們。這是三一神，就是父神在子神裏作為靈神的神聖眷臨。為着我們有三一神這神聖的人位，天天住在我們裏面，我們讚美主。</p>
+<h2 id="heading-1">接觸並享受主的路</h2>
+<p>我們天天需要以實際且活的方式，接觸、享受、並接受祂作我們的生命和一切。我們惟一的需要，就是看見如何對待住在我們裏面的這一位。這並非僅僅道理的教訓，這乃是真實且實際的。活而全能的三一神在我們裏面，乃是一件偉大又奇妙的事。因此我們必須知道如何簡單的接觸祂，並與祂來往。</p>
+<h3 id="heading-2">愛祂</h3>
+<p>首先，我們需要愛祂。在約翰福音裏，主沒有要求我們為祂作任何事。祂只要求兩件事，就是要我們信入祂並且愛祂。耶穌復活後問彼得：『你愛我比這些更深麼？』（二一15。）今天主向我們要求同樣的事。弟兄姊妹，你愛主麼？我們都需要愛主。在所有信徒裏面，包括退後的信徒裏面，都有對主的渴慕和愛。我們對主的愛也許非常微小，但甚至那樣就彀好了。這微小的愛是一粒種子，從其中可以長出許多東西。我們每個人裏面都有一個呼召、要求和渴慕，催促我們要愛主。我們需要回應這呼召，並且告訴主：『主，我愛你，但我的愛太少。主，求你使我愛你更多。』</p>
+<h3 id="heading-3">將自己奉獻給主</h3>
+<p>除了愛主以外，我們也需要將自己奉獻給祂。我們一生中，至少必須有一次，確定的將自己奉獻給主。我們若從未這樣奉獻，現在就必須這樣作。我們必須到主面前去告訴祂：『主，你用你的寶血買了我。我蒙了你的救贖。所以我是你的。我屬於你。我將自己交給你，因着愛將自己獻給你。』我們以前也許這樣作過，但如果從我們上次奉獻到如今已經事隔多年，我們就必須更新我們的奉獻。我們將自己奉獻給主後，主就會有立場在我們裏面運行，祂會開始在我們裏面行動並說話，我們也能在這立場上接觸祂並與祂交通。</p>
+<h3 id="heading-4">藉着禱告用靈在主話中接觸主</h3>
+<p>除了愛主並將自己奉獻給祂，我們也必須花時間在祂的話上。我們需要用我們的心和靈來讀祂的話。林後三章十七節說，主就是那靈，而約翰六章六十三節啓示，主的話就是靈。用我們的靈讀主的話，意思就是用我們全人最深處來接觸主的話。讀主的話與看報紙有很大的不同。看報紙只需要用眼睛看字，並用心思領會。但讀主的話要求得更多。要正確的讀主的話，我們不僅需要用我們的心思領會主的話，並用我們的心愛主的話，也需要用我們的靈來感覺主的話。</p>
+<p>許多人也許不熟悉感覺主的話這件事。用我們的靈感覺主的話，所需要的不僅是讀主的話，也需要禱告主的話。我們讀一兩節聖經後，需要花一些時間用我們所讀的來禱告。例如，我們也許讀路加十八章十九節：『耶穌對他說，你為甚麼稱我是良善的？除了神一位以外，再沒有良善的。』我們讀完後可以接着禱告：『主，你的話說，沒有一位是良善的。因此，我不是良善的。除了神自己以外，沒有良善的。主，我真讚美你，你是惟一良善的那位。在我裏面沒有良善的東西。』這樣禱告以後，我們也許繼續禱告：『主，既然在我裏面沒有良善，請拯救我脫離對自己的信靠，教導我如何享受你並信靠你。你是惟一良善的那位。』藉着這樣用主的話並就着主的話禱告，我們就運用我們的靈，並在話裏接觸主。這是讀主的話最簡單且最有功效的路。</p>
+<p>每位信徒都該快速的將全本聖經從頭到末了至少讀過一遍，得着一個概觀。然後，在速讀以後，他該回過頭，慢慢的逐一消化每一節。第一種讀法好比去超市大採購，並將這些食物帶回家儲存。第二種讀法好比每天一點一點的烹煮並享用食物。我們每天早餐該喫一點食物，午餐喫一點，晚餐也喫一點。同樣的，我們每天需要將一點話接受到我們裏面。我們若每天花時間讀少許經文，並就着經文禱告，神的話就會成為我們的食物，我們就憑這話而活。</p>
+<h3 id="heading-5">照着靈裏的感覺禱告</h3>
+<p>同時我們必須學習如何從我們的靈禱告。已往我們也許單單從我們的記憶或心思禱告，但藉着每天禱告幾節聖經，我們會學習從我們的靈禱告。從我們的靈禱告，就是跟隨我們內裏的感覺來禱告。我們可以用以下的事例和方式說明這事。假定某位弟兄的母親病了。這位弟兄也許關切他的母親，但他來接觸主時，該忘記他母親的病。他該忘記一切，單單來到主面前，不照他心思裏所有的來禱告主，乃用主的話，照着他內裏深處的感覺禱告。他若這樣作，越禱告就越感覺主的同在。至終，當他在主的同在裏，他裏面的主會題醒他為母親禱告。這樣，當這位弟兄為他的母親禱告，就不是出於他自己，乃是出於主自己而透過他禱告出來。</p>
+<p>姊妹們都曉得，養育孩子的方法就是餧養他們。孩子若喫喝得好，就會天天長大。同樣的，基督徒是藉着接觸主而從主得餧養，藉此在神聖的生命裏長大。從主得餧養，乃是藉着活讀主的話，並用主的話向主禱告。我們若將這事當作道理，對我們就不會有益處。這樣的話乃是給我們接受並實行的指引，我們都該竭力實行。</p>
+<p>主就是那靈，並且主在祂的話裏。因此，我們禱讀主話時，不是要接受知識、道理和教訓，乃是要接觸主，並得祂的餧養。我們需要藉着話從主得餧養，並藉着有效能的禱告接觸主。這樣主就會對我們說話，向我們啓示祂自己，並將我們帶進光中，暴露我們真正的光景。這樣，我們會真實的認識主和我們自己。我們也會經歷主、享受主並被祂充滿。這會使我們長大，並會釋放許多積極的祝福。</p>
+<p>我們若每天花十五分鐘讀主的話並接觸主，那麼數週以後，甚至連召會的聚會也會改觀。聚會將變得豐富、有能力、剛強、活潑，並且在這樣的氣氛裏，許多罪人會被帶到主面前。這一切奇妙之事的祕訣、關鍵，就是藉着讀主的話並有效能的禱告來接觸主。</p>
+<h2 id="heading-6">早晨與主同在的重要</h2>
+<p>早晨我們需要早起，花時間與主同在，讀主的話，藉着又新又活的禱告接觸主，告訴主我們愛祂。早晨一切都是新鮮的。但若環境不許可一個人早起，他可以在晚上的時間與主同在。然而，人經過一天的工作，晚上通常是疲倦的，很難新鮮活潑的接觸主。曾有人問慕勒喬治（George Müller），為甚麼早晨花時間與主同在比較好。他回答說，在舊約，人獻燔祭給主，不可獻上祭牲的糞。他們需要獻上脂油。（出二九13～14。）他說，深夜如同糞，清晨如同脂油。同樣，以色列人收取嗎哪的時間不是深夜，乃是清晨。（十六21。）在全本聖經中，尋求主的人都在清晨早起接觸主。我們若每天都早起，藉着讀主的話和禱告，花時間與主同在，這會有很大的幫助。弟兄姊妹若實行這事，六個月後召會中的一切都會在屬靈上進步。</p>
+<p>我們可以在這件事上彼此幫助，問問別人如何實行，在聚會中作見證，說到自己與主同在的時間。主會在我們早晨親近祂時鑒察、煉淨、潔淨、膏抹我們，並向我們說話。祂會以活的方式在我們身上成就許多事。我們不需要等主來開始這樣一段時間。歷代以來，主都在等候祂的百姓領悟他們是器皿，需要被祂充滿。我們與主的接觸取決於我們與祂的合作。我們與祂合作，是藉着愛祂，將自己奉獻給祂，並天天站在奉獻的立場上接觸祂。我們要切記，要以活的方式讀主的話並禱告，最好的時間乃是清晨。</p>
+<h2 id="heading-7">花時間與主同在是基督徒生活與召會生活的關鍵</h2>
+<p>主是活而真實且便利的，等待我們享受祂，接受祂並經歷祂。每早晨我們需要花一些時間與主同在，讀讀禱禱、禱禱讀讀。不需要花很長的時間，至多需要半小時。我們應當讀幾節聖經，照我們所領會的禱告。許多經節我們可能不明白，但我們不該受困擾。遇到不明白的地方，可以暫時擺在一邊。也許將來再回來看時，就會有更多的領會。我們該簡單接受我們所禱告並藉着禱告所領會的，這會滋養我們的靈。</p>
+<p>每天我們在上班前喫早餐，好使我們整天得着加力，而憑我們所喫的活着。同樣，我們需要在清晨享受主，接受祂作我們生命的供應。這會使我們的靈得着加力，我們也會憑我們從主自己所得着的而活。這樣從主有所接受，會使我們在祂裏面長大。這會帶來許多美好、屬靈、屬天的東西，就如恩賜和職事。雖然我們沒有職業傳道人，但我們還是需要真實職事的顯明和恩賜的表顯。恩賜和職事得顯明的路，是藉着在主裏長大，而長大的路乃是藉着從主得餧養而接受主。我們越從主得餧養，就越長大；我們越長大，就越有某些恩賜和職事。我們也會有能力、權柄、屬靈的活力、智慧和亮光。我們若都持續、誠摯、忠信的實行這樣與主接觸，召會就會豐富而有能力。這是祕訣。主是新鮮、活潑、便利、真實和豐富的；讓我們學習如何天天接觸祂並享受祂。</p>
+<p>主若使我們對某個特別的需要有負擔，我們就該照祂所說的禱告。這是真正的禱告。我們不該膚淺的禱告。我們需要從我們全人最深處來禱告。有時我們裏面深處感覺到一個負擔，但我們不曉得如何發表。這時我們只能歎息。（羅八26。）這是最有效能的禱告。我們越歎息：『哦，主！』就越感覺裏面的膏抹。這是我們靈裏說不出來的禱告。最重要的乃是藉着讀和禱來接觸主。正如熨斗插上插頭通電，就會熱起來。同樣，我們若每早晨接觸主，祂會使我們『熱起來』，甚至將我們焚燒起來。連罪大惡極的人也能這樣實行；主會用祂的寶血潔淨並煉淨這樣的人。這是真實且奇妙的。惟有如此，我們纔能經歷主對我們是何等真實且便利。</p>
+<p>沒有比這更容易的路。一旦我們開始實行早晨接觸主，就會越過越習練這件事。這會成為我們的習慣，使我們在開車和工作時接觸祂；姊妹們作家事或在廚房烹調時，也能像早晨那樣接觸主。我們可以把接觸主比作呼吸空氣。（哀三55～56。）我們雖然會自然的呼吸，但也需要操練深深吸入新鮮空氣。同樣的原則，我們需要經歷、實行並操練這樣接觸主。我們都需要蒙保守並得幫助，藉這樣接觸主來生活行動，為主說話。</p>
+<h2 id="heading-8">與主合作，使祂能作我們的一切</h2>
+<p>我們作基督徒不是要恪守一種道理和教訓的宗教，乃是接受一個活的人位，就是三一神；祂是豐富、廣闊、真實且便利的，但祂需要我們的合作。我們需要與主合作，給祂機會作我們的一切。當我們站在戶外用力深呼吸，我們乃是與空氣合作，使空氣能進入我們裏面，在我們的經歷中成為我們的分。同樣，我們需要藉着享受、接受並經歷主而與祂合作。</p>
+<p>我們需要接觸主。我們若讓主焚燒我們，我們所有的鄰居都會被主焚燒。我們無法說出由於這種屬靈的焚燒，會有多少奇妙的事出現。也許我們帶領得救的一位鄰居會像使徒，領許多人歸主。我們不僅要有誠摯向着主的心，更需要有這樣與主合作的經歷和實行。我們不需要任何人來傳達純粹道理的教訓。我們惟一需要的，乃是藉着早晨的禱讀來接觸活的主，如此我們就會有積極方面的發展。</p>
+<p>我們需要每早晨來到主面前；然後，我們也該來在一起交通，彼此分享主，展覽並彰顯我們所經歷的基督，向全宇宙作見證。我們也需要對不信者講說主。我們若作這一切事，就會有地上最美好的召會生活。主要作與祂在五旬節那天所作同樣的事。門徒們是加利利的漁夫，是沒有學問的小人物，但主使用他們作祂的見證人，使祂得着繁殖，因為他們以有效能的方式來接觸主。這使主有自由的道路往前，這是主今天所需要的。我們不需要純粹道理式的教訓，主自己是我們活的信息；祂以活的方式向我們說話，而我們為祂說話。這是我們今天的基督徒生活和召會生活所必需的。</p>
+<h2 id="heading-9">生命長進與召會生活豐富的祕訣</h2>
+<blockquote>
+<p>李常受弟兄見證：在我基督徒生活的頭七年，我每週聚會五次，其中有三次在主日。我也殷勤、熱心的用頭腦研讀聖經。然而在那七年中，我沒有多少長進。但之後因着主的憐憫和幫助，我在一年中就有許多長進。怎麼會發生這樣的事？這是因為第八年我得着幫助，學習如何禱告着讀主的話，並且有效能的向主禱告，以活的方式接觸主。當我學習如何這樣作，主就開始向我說許多事。祂也摸着我，煉淨我，潔淨我，變化我，並呼召我。經過那段時間，結果有許多事發生。</p>
+<p>那年主興起我為祂說話。那是我職事服事的開始。靠着主的恩典我能見證，我沒有上過聖經學校，也未受過牧師或傳道人的教導。我乃是受主的兒女幫助，藉着禱告和主的話，以活的方式接觸主。我有把握，弟兄姊妹若這樣實行，許多屬靈的事會發生。主的祝福會隨着我們，我們會有亮光、恩賜、能力、傳揚、教導和建造。真正的召會生活要由此而來。</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>參讀：李常受文集一九六一至一九六二年第四册，為着召會的建造實際的經歷基督，第四章；接觸主，在靈裏被充滿，並有正確的基督徒聚會，以完成神永遠的定旨，第二章。</p>
+</blockquote>
+
+  </main>
+  <script>
+    (function () {
+      var SCALES = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+      var DEFAULT_IDX = 1;
+      var root = document.documentElement;
+
+      var menuBtn = document.getElementById("md-menu-btn");
+      var drawer = document.getElementById("md-drawer");
+      var backdrop = document.getElementById("md-drawer-backdrop");
+      var closeBtn = document.getElementById("md-drawer-close");
+      var topLink = document.getElementById("md-top-link");
+
+      var decBtn = document.getElementById("md-font-dec");
+      var resetBtn = document.getElementById("md-font-reset");
+      var incBtn = document.getElementById("md-font-inc");
+      var themeBtn = document.getElementById("md-theme-toggle");
+
+      function readStorage(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function writeStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      
+      function setDrawerOpen(open) {
+        drawer.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+        backdrop.setAttribute("aria-hidden", open ? "false" : "true");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      menuBtn.addEventListener("click", function () {
+        setDrawerOpen(!drawer.classList.contains("is-open"));
+      });
+      closeBtn.addEventListener("click", function () { setDrawerOpen(false); });
+      backdrop.addEventListener("click", function () { setDrawerOpen(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".md-toc-link"));
+      tocLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      });
+
+      if (topLink) {
+        topLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      
+      if ("IntersectionObserver" in window && tocLinks.length > 0) {
+        var linkById = {};
+        var headings = [];
+        tocLinks.forEach(function (link) {
+          var id = link.getAttribute("data-target-id");
+          var el = document.getElementById(id);
+          if (el) {
+            linkById[id] = link;
+            headings.push(el);
+          }
+        });
+        var activeId = null;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+              tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
+              if (linkById[activeId]) {
+                linkById[activeId].classList.add("is-active");
+              }
+            }
+          });
+        }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      
+      var currentIdx = DEFAULT_IDX;
+      var savedScale = parseFloat(readStorage("md2html:fontScale"));
+      if (!isNaN(savedScale)) {
+        var foundIdx = SCALES.indexOf(savedScale);
+        if (foundIdx !== -1) currentIdx = foundIdx;
+      }
+
+      function applyScale(idx, persist) {
+        currentIdx = Math.max(0, Math.min(SCALES.length - 1, idx));
+        var scale = SCALES[currentIdx];
+        root.style.setProperty("--font-scale", String(scale));
+        resetBtn.textContent = Math.round(scale * 100) + "%";
+        decBtn.disabled = currentIdx === 0;
+        incBtn.disabled = currentIdx === SCALES.length - 1;
+        if (persist) {
+          writeStorage("md2html:fontScale", String(scale));
+        }
+      }
+
+      decBtn.addEventListener("click", function () { applyScale(currentIdx - 1, true); });
+      incBtn.addEventListener("click", function () { applyScale(currentIdx + 1, true); });
+      resetBtn.addEventListener("click", function () { applyScale(DEFAULT_IDX, true); });
+      applyScale(currentIdx, false);
+
+      
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+        themeBtn.setAttribute("aria-label", next === "dark" ? "切換為亮色模式" : "切換為暗色模式");
+        themeBtn.setAttribute("title", next === "dark" ? "切換為亮色模式" : "切換為暗色模式");
+        if (persist) {
+          writeStorage("md2html:theme", next);
+        }
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var now = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(now === "dark" ? "light" : "dark", true);
+      });
+      applyTheme(root.getAttribute("data-theme") || "light", false);
+    })();
+  </script>
+</body>
+</html>
