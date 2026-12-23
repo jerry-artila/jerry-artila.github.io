@@ -1,122 +1,88 @@
 ---
 name: 生成小排信息網頁
 description: >-
-  將排聚會（group-meeting）新增子目錄中的屬靈信息圖片（如《職事文摘》掃描/截圖）完整擷取文字，產生 Markdown 檔、手機友善的響應式全文網頁（index.html）與綱要摘要網頁（摘要.html），並同步更新總目錄（雙按鈕連結）與前後篇導航連結。當使用者提及新增小排信息子目錄、整理屬靈信息圖片成網頁、或執行「生成小排信息網頁」時啟用此技能。
+  將排聚會（group-meeting）新增子目錄中的屬靈信息圖片（如《職事文摘》直排截圖）找出並先向使用者確認，再完整擷取文字拼接為單一 Markdown 檔，使用 md2html 套用專案樣式表（.md2html.css）轉換為手機友善 HTML 網頁，並自動啟動 md2html studio 於 Google Chrome 開啟供檢視與調整樣式。當使用者提及新增小排信息、整理屬靈信息圖片、或執行「生成小排信息網頁」時啟用此技能。
 ---
 
 # 生成小排信息網頁
 
-此技能定義將 `group-meeting` 子目錄中的屬靈信息圖片（通常為《職事文摘》共 8 頁直排截圖）轉換為標準 Markdown、響應式全文網頁 (`index.html`) 與綱要摘要網頁 (`摘要.html`) 的完整規範與流程。
+此技能定義將 `group-meeting` 專案中新加入的屬靈信息圖片（例如《職事文摘》繁體直排截圖）整理為 Markdown 並透過 `md2html` 與 `md2html studio` 產生長輩手機友善閱讀網頁的標準工作流程。
 
 ---
 
-## 標準作業流程 (Workflow)
+## 標準作業流程（Workflow）
 
-### 步驟 1：檢視子目錄與讀取圖片
-1. 確認目標子目錄路徑（例如 `group-meeting/<子目錄名稱>/`）內的所有圖片檔案（`.png`, `.PNG`, `.jpg`, `.jpeg`）。
-2. 依檔名順序使用 `read_file` 檢視每一張圖片，辨識以下資訊：
-   - **篇題名稱**（以首頁大標題為準；若子目錄名稱因打字或符號簡化略有差異，**請保留子目錄名稱不變**，但文章內文與網頁標題使用圖片上的正確篇題）。
-   - **專欄類別**：圖片頁眉右上角標示（如：`真理`、`生命`、`事奉`、`福音` 等）。
-   - **卷期與頁碼**：圖片頁尾標示（如：`第十一卷．第三期`）。
-   - **完整內文**：注意原文為**繁體中文直排（由右至左、由上至下）**，且常分為上下兩欄。請逐字精確轉錄，保留完整標點符號（如『』、「」、—、…）與經節括號出處，以及最後一頁的「參讀」書目。
-   - **異體字規範**：維持原文用字習慣（如：`裏`、`纔`、`彀`、`豫`、`喫`、`題` 等）。
-
-### 步驟 2：建立 Markdown 檔案 (`<篇題名稱>.md`)
-在該子目錄下建立 `<篇題名稱>.md`，結構如下：
-```markdown
-# <篇題名稱>
-
-<引言段落 1>
-
-<引言段落 2（若有）>
-
-## <小標題一>
-
-<內文段落...>
-
-## <小標題二>
-
-<內文段落...>
-
----
-
-> （參讀：<參讀書目內容>。）
-```
-
-### 步驟 3：建立全文網頁 (`<子目錄名稱>/index.html`) 與綱要摘要網頁 (`<子目錄名稱>/摘要.html`)
-1. 讀取 HTML 範本：[article-template.html](./references/article-template.html)（內建支援 **`22px / 26px / 30px`** 三級字體大小循環切換、Sepia / Light / Dark 主題模式切換、側邊欄漢堡選單目錄導航、以及頂部 **「📖 閱讀全文 / 📋 綱要摘要」** 雙按鈕切換列 `.mode-tabs`）。
-2. **統一主題色與共用 CSS 鐵律**：
-   - 所有文章（不論專欄為生命、真理、事奉或福音）**一律統一採用護眼綠色系主題**（已直接內建於 `references/article-template.html` 中，不再依專欄類別分色）：
-     - Sepia：`--accent-color: #215a36`、`--accent-light: rgba(33, 90, 54, 0.08)`
-     - Light：`--accent-color: #27673e`、`--accent-light: rgba(39, 103, 62, 0.08)`
-     - Dark：`--accent-color: #68b984`、`--accent-light: rgba(104, 185, 132, 0.16)`
-   - **完整沿用 `<style>` 區塊**：生成 `index.html` 與 `摘要.html` 時，**必須 100% 逐字複製並保留 `references/article-template.html` 的整個 `<style>...</style>` 區塊**，切勿因某篇文章未用到列表、次標題或專欄框而自行刪減或修改共用 CSS，確保所有文章網頁版型與樣式完全一致。
-
-3. **建立全文網頁 (`index.html`)**：
-   - 頂部 `.mode-tabs` 設定 `index.html` 為 `.active`。
-   - 第一個區塊為 `#sec-intro`，將引言段落包在 `<div class="lead-box">` 內，並在側邊欄目錄列為 `引言：<簡短引言主題>`。
-   - 每個主標題使用 `<section id="sec-xxx"><h2 class="section-title">...</h2><p>...</p></section>`，並在側邊欄目錄依序標示 `一、...`、`二、...`。
-   - **次標題與分段小標規範**：凡原文有次標題或明顯的重點分段小標（如粗體小標），一律統一使用 `<h3 id="sec-sub-xxx" class="sub-section-title">...</h3>` 獨立呈現，並在側邊欄目錄加入縮排子項 `<li class="toc-item"><a href="#sec-sub-xxx" class="toc-link toc-sub">· ...</a></li>`，避免部分文章用 `<h3>`、部分文章用行內 `<p><strong>` 造成版型不一致。
-   - 最後為 `#sec-reference`（`<div class="reference-box">📖 參讀：...</div>`），並在側邊欄目錄列為 `參讀書目`。
-   - 設定頁尾導航 (`.footer-nav`)：左側按鈕連結至上一篇文章（`../<上一篇子目錄>/index.html`），右側按鈕連結回總目錄（`../index.html`）。
-
-4. **建立綱要摘要網頁 (`摘要.html`)**：
-   - **必須完整保留與 `article-template.html` / `index.html` 100% 一致的 `<style>` 區塊**、統一綠色主題與 `22px / 26px / 30px` 字級切換，適合長輩手機閱讀。
-   - 頂部 `.mode-tabs` 設定 `摘要.html` 為 `.active`。
-   - **摘要內容結構與長度規範**（比照《以撒豫表父神的愛子基督/摘要.html》）：
-     - 分為 **壹、貳、參、肆、伍、陸（或柒）** 共 6～7 個大點，涵蓋引言與各段落核心負擔。
-     - 壹、引言使用 `<div class="lead-box">` 濃縮全篇核心啟示（約 3～4 句話）。
-     - 貳～柒大點依內容性質使用 `<ul class="summary-list">` 或 `<ol class="summary-list">`，每點以 `<li><strong>重點小標（含經節出處）：</strong>精煉說明內容...</li>` 呈現，條理分明、重點加粗醒目。
-   - 側邊欄目錄 (`drawer-toc-list`) 對應列出 `壹、...` 至 `柒、...` 及 `參讀出處`。
-   - 頁尾導航 (`.footer-nav`) 左側按鈕指向 `index.html`（`📖 閱讀本篇全文`），右側按鈕指向 `../index.html`（`聚會文章列表 →`）。
-
-### 步驟 4：更新上一篇文章的頁尾導航與根目錄 `group-meeting/index.html`
-1. **更新上一篇文章的 `index.html`**：
-   - 將原本指向 `../index.html`（返回目錄）的右側導航按鈕，改為指向新文章 `../<新子目錄名稱>/index.html`：
-     ```html
-     <a href="../<新子目錄名稱>/index.html" class="nav-card-btn" style="text-align: right;">
-       <span class="nav-card-sub">下一篇</span>
-       <span class="nav-card-title"><新篇題名稱> →</span>
-     </a>
-     ```
-2. **更新總目錄 `group-meeting/index.html`**：
-   - 在 `<meta name="description">` 中加入新篇題名稱。
-   - 在 `.article-list` 最下方新增一張 `.article-card`（包含 **「📖 全文連結」** 與 **「📋 摘要連結」** 並列雙按鈕）：
-     ```html
-     <div class="article-card">
-       <span class="card-badge"><類別>篇 · 職事文摘 <卷期></span>
-       <h2 class="card-title"><新篇題名稱></h2>
-       <p class="card-desc">
-         <2～3 句精煉摘要，概述本篇信息核心負擔>
-       </p>
-       <div class="card-meta">
-         <span><頁數> 頁內容完整擷取</span>
-         <span>含 <引言+小標題總數> 個段落目錄導航</span>
-       </div>
-       <div class="card-actions">
-         <a href="<新子目錄名稱>/index.html" class="card-btn card-btn-primary">📖 全文連結</a>
-         <a href="<新子目錄名稱>/摘要.html" class="card-btn card-btn-secondary">📋 摘要連結</a>
-       </div>
-     </div>
-     ```
-
-### 步驟 5：驗證檢查
-- 確認 `group-meeting/.gitignore` 已忽略圖片檔（`*.jpg`, `*.jpeg`, `*.png`, `*.PNG`），不會將圖片加入 Git 追蹤。
-- **CSS 一致性檢查**：確認新生成的 `index.html` 與 `摘要.html` 的 `<style>...</style>` 區塊與 `references/article-template.html` **完全一致（0 差異）**。
-- 確認 `index.html` 與 `摘要.html` 的所有內部錨點 (`#sec-...`) 與側邊欄目錄連結 (`href="#sec-..."`) 完全對應。
-- 確認總目錄雙按鈕連結、內頁頂部「閱讀全文 / 綱要摘要」切換按鈕、以及前後篇導航相對路徑正確無誤。
-
-### 步驟 6：Git 推送與產生短網址連結
-1. **網域規範**：本網站已由 `https://jerry-artila.github.io` 映射至自訂網域 **`https://www.blowing-in-the-wind.net`**（注意需包含 `www.`）。
-   - 總目錄網址：`https://www.blowing-in-the-wind.net/group-meeting/`
-   - 全文網址：`https://www.blowing-in-the-wind.net/group-meeting/<URL-encoded子目錄名稱>/index.html`
-   - 摘要網址：`https://www.blowing-in-the-wind.net/group-meeting/<URL-encoded子目錄名稱>/%E6%91%98%E8%A6%81.html`
-2. **產生短網址（is.gd）**：
-   為避免中文路徑經過 URL 編碼後過長不便分享（如 LINE 群組傳送），提供連結給使用者 review 時，**必須使用 `is.gd` 將網址轉換為短網址**（使用 `--data-urlencode` 確保已編碼的中文路徑不會被二次解碼）：
+### 步驟 1：找出最新新增的信息圖片並等待使用者確認
+1. 掃描專案目錄（如 `第11卷第4期/<子目錄>/`）中的圖片檔案（`.jpeg`、`.jpg`、`.png`、`.webp`、`.heic`），依檔案修改／建立時間排序，找出最新新增（或尚未建立對應 `.md`）的信息圖片與所在子目錄：
    ```bash
-   curl -s --get --data-urlencode "format=simple" --data-urlencode "url=<完整URL-encoded網址>" "https://is.gd/create.php"
+   find . -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.heic" \) -exec stat -f "%m %B %Sm %SB %N" -t "%Y-%m-%d %H:%M:%S" {} + | sort -rn | head -n 20
    ```
-3. **回覆格式**：向使用者回報時，清楚列出：
-   - 📖 **最新信息《篇題名稱》— 全文閱讀**（短網址 + 原網址）
-   - 📋 **最新信息《篇題名稱》— 綱要摘要**（短網址 + 原網址）
-   - 📚 **排聚會追求系列總目錄**（短網址 + 原網址）
+2. 依檔名由小到大排序，向使用者回報：
+   - 所在子目錄（含可點擊 `file://` 連結）
+   - 找到的所有圖片檔名、總張數與時間戳記（含可點擊 `file://` 連結）
+3. **強制確認點**：**停在此步驟，等待使用者確認圖片範圍無誤後，再繼續執行步驟 2～4**。未獲確認前，不預先轉錄圖片或產生檔案。
+
+---
+
+### 步驟 2：逐頁讀取圖片並拼接為單一 Markdown（`<子目錄名稱>.md`）
+使用者確認圖片清單後，執行以下轉錄與整理：
+
+1. **高解析度逐頁讀取**：
+   - 依檔名順序使用 `read_file` 搭配 `ImageOptions: { MediaResolution: "high" }` 檢視所有圖片（圖片較多時建議每批 5 張並行讀取，確保辨識精準度）。
+2. **直排與上下欄閱讀順序**：
+   - 《職事文摘》原文為**繁體中文直排（由右至左、由上至下）**，且每頁通常分為上下兩欄。
+   - 每頁務必先由右至左讀完**上欄**，再由右至左讀完**下欄**，跨欄與跨頁句子需無縫拼接、逐行核對，避免漏字或跳行。
+3. **略過版面雜訊**：
+   - 不轉錄手機狀態列、頁眉（如專欄名「真理」、文章書眉）、頁尾（如「第十一卷・第四期」、頁碼、「職事文摘」）與 QR code。
+4. **忠實保留原文用字與標點（重要）**：
+   - **不可**將臺灣福音書房／恢復本聖經體系的傳統正字與異體字改寫成現代慣用字。
+   - 務必保留原文寫法與標點，例如：`『』`、`—`、`～`、`…`、`着`、`裏`、`纔`、`豫`、`羣`、`彀`、`册`、`啓`、`題`、`喫`、`號咷`、`燒燬` 等，以及括號內的完整經節出處。
+5. **Markdown 結構與命名**：
+   - 在圖片所在子目錄下建立 `<子目錄名稱>.md`（檔名與子目錄名稱一致，例如 `第11卷第4期/雅歌-歌中的歌/雅歌-歌中的歌.md`）。
+   - 階層格式如下：
+     ```markdown
+     # <篇題>
+
+     <引言段落...>
+
+     ## <主標題一>
+
+     <內文段落...>
+
+     ### <次標題或粗體領銜條列小標（若有，例如：（一）...）>
+
+     <內文段落...>
+
+     ---
+
+     > 參讀：<篇末參讀書目內容>
+     ```
+   - 若書中僅為段落內的非粗體行內列點，則維持段落內以 `（一）`、`（二）` 行內呈現。
+
+---
+
+### 步驟 3：使用 `md2html` 轉換為 HTML 網頁（`<子目錄名稱>.html`）
+1. 確認全域 `md2html` CLI 可用，並執行轉換：
+   ```bash
+   md2html --version && md2html "<子目錄>/<子目錄名稱>.md"
+   ```
+2. `md2html` 會自動向上探索並套用專案根目錄的 `.md2html.css`（含長輩手機閱讀字型如 Google Fonts `Iansui` 芫荽體、字體縮放工具列、目錄抽屜與亮／暗模式），在同目錄產出 `<子目錄名稱>.html`。
+3. 確認指令結束碼為 `0`，且產出的 `<子目錄名稱>.html` 存在且非空。
+
+---
+
+### 步驟 4：啟動 `md2html studio` 並開啟 Google Chrome 檢視
+1. 若本對話中已有先前的 `md2html studio` 背景伺服器正在執行，先將其結束以釋放 `8765` 埠。
+2. 以背景常駐模式（`IsDaemon: true`）啟動 `md2html studio` 指向本次產出的 Markdown 檔：
+   ```bash
+   md2html studio "<子目錄>/<子目錄名稱>.md"
+   ```
+   確認伺服器已監聽於 `http://127.0.0.1:8765`。
+3. 以 Google Chrome 開啟 `http://127.0.0.1:8765` 供使用者檢視內容與版面：
+   ```bash
+   open -a "Google Chrome" http://127.0.0.1:8765
+   ```
+4. 向使用者回報完成，提供以下項目：
+   - 產出的 `<子目錄名稱>.md` 與 `<子目錄名稱>.html` 可點擊 `file://` 連結
+   - 套用的專案樣式表 `.md2html.css` 連結
+   - Chrome 預覽網址 `http://127.0.0.1:8765`（提醒可直接切換「桌機 / 手機 375px」、「亮色 / 暗色」檢視內容，或微調中文字型與樣式後按「💾 儲存至專案 CSS」一鍵套用並重轉全專案 HTML）。
