@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人經過死，神就有路</title>
+  <script>
+    (function () {
+      var scales = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+      try {
+        var savedTheme = localStorage.getItem("md2html:theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedScale = parseFloat(localStorage.getItem("md2html:fontScale"));
+        if (!isNaN(savedScale) && scales.indexOf(savedScale) !== -1) {
+          document.documentElement.style.setProperty("--font-scale", String(savedScale));
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+/* md2html 預設樣式表 (v0.3.0)
+ * 1. 使用語意化 CSS 變數 (:root) 定義排版、標題、Quote、清單與色彩，方便專案級 .md2html.css 或 Studio 覆寫。
+ * 2. 透過 --font-scale 搭配 rem/em 實現全域等比例字體縮放（支援年長者手機大字閱讀）。
+ * 3. 內建 html[data-theme="dark"] 暗色模式變數，與頁首主題切換鈕無縫整合。
+ */
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --max-width: 860px;
+  --line-height: 1.75;
+  --letter-spacing: 0em;
+  --paragraph-spacing: 1rem;
+  --font-size-base: 16px;
+  --font-scale: 1;
+  --header-height: 56px;
+
+  /* 亮色色彩系統 */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-link: #2563eb;
+  --color-link-hover: #1d4ed8;
+  --color-code-bg: #f1f5f9;
+  --color-code-text: #be185d;
+  --color-pre-bg: #f8fafc;
+  --color-blockquote-bg: #f8fafc;
+  --color-blockquote-border: #3b82f6;
+  --color-table-header-bg: #f1f5f9;
+  --color-table-stripe-bg: #f8fafc;
+
+  /* 引用區塊（Quote）變數：支援 5 種風格範本與細項微調 */
+  --quote-style: classic;
+  --quote-bg: var(--color-blockquote-bg);
+  --quote-text: var(--color-text);
+  --quote-border-color: var(--color-blockquote-border);
+  --quote-border-left-width: 4px;
+  --quote-border-top: 0px solid transparent;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-radius: 0px 6px 6px 0px;
+  --quote-shadow: none;
+  --quote-padding-y: 0.75rem;
+  --quote-padding-x: 1.25rem;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-mark-color: rgba(59, 130, 246, 0.28);
+
+  /* 清單（List）變數：項目符號形狀、大小、顏色與縮排 */
+  --list-style-type: disc;
+  --list-marker-color: currentColor;
+  --list-marker-size: 1em;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+
+  /* 頁首工具列與目錄抽屜色彩 */
+  --toolbar-bg: rgba(255, 255, 255, 0.94);
+  --toolbar-text: #0f172a;
+  --toolbar-border: #e2e8f0;
+  --toolbar-btn-bg: #f1f5f9;
+  --toolbar-btn-hover: #e2e8f0;
+  --toolbar-btn-border: #cbd5e1;
+  --toolbar-accent: #2563eb;
+  --drawer-bg: #ffffff;
+  --drawer-active-bg: #eff6ff;
+  --drawer-active-text: #1d4ed8;
+
+  /* 標題專屬變數（方便專案級或 Studio 獨立覆寫） */
+  --color-h1: #0f172a;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.25rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+/* 暗色模式色彩系統（高對比度，保護夜間與長輩視力） */
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-border: #334155;
+  --color-link: #60a5fa;
+  --color-link-hover: #93c5fd;
+  --color-code-bg: #1e293b;
+  --color-code-text: #f472b6;
+  --color-pre-bg: #161b22;
+  --color-blockquote-bg: #1e293b;
+  --color-blockquote-border: #38bdf8;
+  --color-table-header-bg: #1e293b;
+  --color-table-stripe-bg: #162033;
+
+  --quote-bg: var(--color-blockquote-bg);
+  --quote-text: var(--color-text);
+  --quote-border-color: var(--color-blockquote-border);
+  --quote-mark-color: rgba(56, 189, 248, 0.3);
+
+  --toolbar-bg: rgba(15, 23, 42, 0.94);
+  --toolbar-text: #f8fafc;
+  --toolbar-border: #334155;
+  --toolbar-btn-bg: #1e293b;
+  --toolbar-btn-hover: #334155;
+  --toolbar-btn-border: #475569;
+  --toolbar-accent: #38bdf8;
+  --drawer-bg: #111c33;
+  --drawer-active-bg: #1e3a5f;
+  --drawer-active-text: #7dd3fc;
+
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(var(--font-size-base) * var(--font-scale, 1));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* =========================================================
+ * 頁首置頂工具列與漢堡目錄抽屜（固定使用 px，避免隨內文放大破版）
+ * ========================================================= */
+.md-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--toolbar-bg);
+  color: var(--toolbar-text);
+  border-bottom: 1px solid var(--toolbar-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.md-toolbar-left,
+.md-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.md-toolbar-left {
+  flex: 1 1 auto;
+}
+
+.md-toolbar-right {
+  flex: 0 0 auto;
+}
+
+.md-toolbar-title {
+  color: var(--toolbar-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 6px;
+}
+
+.md-toolbar-title:hover {
+  text-decoration: none;
+  color: var(--toolbar-accent);
+}
+
+.md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--toolbar-btn-border);
+  border-radius: 8px;
+  background-color: var(--toolbar-btn-bg);
+  color: var(--toolbar-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-btn:hover:not(:disabled) {
+  background-color: var(--toolbar-btn-hover);
+}
+
+.md-btn:focus-visible {
+  outline: 2px solid var(--toolbar-accent);
+  outline-offset: 2px;
+}
+
+.md-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.md-font-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--toolbar-btn-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--toolbar-btn-bg);
+}
+
+.md-font-group .md-btn {
+  border: 0;
+  border-radius: 0;
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+.md-font-group .md-btn + .md-btn {
+  border-left: 1px solid var(--toolbar-btn-border);
+}
+
+.md-font-reset {
+  min-width: 56px !important;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 漢堡目錄抽屜 */
+.md-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background-color: rgba(15, 23, 42, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.md-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.md-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 200;
+  width: min(320px, 86vw);
+  background-color: var(--drawer-bg);
+  color: var(--toolbar-text);
+  border-right: 1px solid var(--toolbar-border);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  transform: translateX(-100%);
+  transition: transform 0.24s ease;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.md-drawer.is-open {
+  transform: translateX(0);
+}
+
+.md-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--toolbar-border);
+}
+
+.md-drawer-heading {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.md-toc-nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md-toc-item {
+  margin: 2px 0;
+}
+
+.md-toc-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.md-toc-link:hover {
+  background-color: var(--toolbar-btn-bg);
+  text-decoration: none;
+}
+
+.md-toc-link.is-active {
+  background-color: var(--drawer-active-bg);
+  color: var(--drawer-active-text);
+  font-weight: 700;
+}
+
+.md-toc-level-1 > .md-toc-link {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.md-toc-level-2 > .md-toc-link {
+  padding-left: 22px;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+.md-toc-level-3 > .md-toc-link {
+  padding-left: 36px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.md-toc-level-3 > .md-toc-link.is-active {
+  color: var(--drawer-active-text);
+}
+
+.md-toc-empty {
+  padding: 16px 12px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+/* =========================================================
+ * 文章主體（全部使用 rem/em，隨 --font-scale 嚴格等比例縮放）
+ * ========================================================= */
+main.md-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  letter-spacing: var(--letter-spacing);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 標題樣式 */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--color-h1);
+  font-size: var(--size-h1);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+h2 {
+  color: var(--color-h2);
+  font-size: var(--size-h2);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+h3 {
+  color: var(--color-h3);
+  font-size: var(--size-h3);
+}
+
+h4 {
+  color: var(--color-h4);
+  font-size: var(--size-h4);
+}
+
+h5 {
+  color: var(--color-h5);
+  font-size: var(--size-h5);
+}
+
+h6 {
+  color: var(--color-h6);
+  font-size: var(--size-h6);
+}
+
+/* 段落、連結與分隔線 */
+p {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+
+/* 清單（僅作用於文章主體，避免影響側邊目錄抽屜） */
+main.md-content ul,
+main.md-content ol {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+  padding-left: var(--list-indent);
+}
+
+main.md-content ul {
+  list-style-type: var(--list-style-type);
+}
+
+main.md-content li {
+  margin-bottom: var(--list-item-gap);
+}
+
+main.md-content li::marker {
+  color: var(--list-marker-color);
+  font-size: var(--list-marker-size);
+}
+
+main.md-content li > p {
+  margin-bottom: 0.4rem;
+}
+
+/* 引用區塊（由 CSS 變數完整驅動 5 種風格與細部微調） */
+main.md-content blockquote {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: var(--quote-bg);
+  color: var(--quote-text);
+  border-top: var(--quote-border-top);
+  border-right: var(--quote-border-right);
+  border-bottom: var(--quote-border-bottom);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  box-shadow: var(--quote-shadow);
+  font-style: var(--quote-font-style);
+}
+
+main.md-content blockquote::before {
+  content: var(--quote-mark-content);
+  position: absolute;
+  top: -0.15rem;
+  left: 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  line-height: 1;
+  font-style: normal;
+  color: var(--quote-mark-color);
+  pointer-events: none;
+}
+
+main.md-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行內程式碼與程式碼區塊 */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+  padding: 0.15em 0.4em;
+  background-color: var(--color-code-bg);
+  color: var(--color-code-text);
+  border-radius: 4px;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-pre-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+/* 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+thead th {
+  background-color: var(--color-table-header-bg);
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-table-stripe-bg);
+}
+
+/* 圖片 */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* 數學公式區塊（兼顧手機大字閱讀不撐爆版面） */
+.math-display {
+  margin: 1.25rem 0;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+/* 手機窄螢幕自適應（專為年長者手機大字閱讀優化） */
+@media (max-width: 640px) {
+  .md-toolbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .md-toolbar-title {
+    display: none;
+  }
+
+  .md-btn {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .md-font-reset {
+    min-width: 50px !important;
+  }
+
+  main.md-content {
+    padding: 1.25rem 1rem 3.5rem;
+  }
+
+  main.md-content blockquote {
+    padding: var(--quote-padding-y) min(var(--quote-padding-x), 1.5rem);
+  }
+}
+
+/* 列印友善樣式：隱藏互動工具列與抽屜 */
+@media print {
+  .md-toolbar,
+  .md-drawer,
+  .md-drawer-backdrop {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  main.md-content {
+    padding: 0;
+    max-width: none;
+  }
+
+  pre, blockquote, table {
+    break-inside: avoid;
+  }
+}
+  </style>
+  <style>
+/* md2html:studio:start */
+/* 此區塊由 md2html studio 自動管理；您可在結束標記下方自由手寫額外 CSS，不會被覆蓋。 */
+:root {
+  --letter-spacing: 0em;
+  --line-height: 1.75;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+  --list-marker-size: 1em;
+  --list-style-type: disc;
+  --max-width: 860px;
+  --paragraph-spacing: 1rem;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-border-left-width: 4px;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-top: 0px solid transparent;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-padding-x: 1.25rem;
+  --quote-padding-y: 0.75rem;
+  --quote-radius: 6px;
+  --quote-shadow: none;
+  --quote-style: classic;
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.3rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+:root:not([data-theme="dark"]) {
+  --color-bg: #ffffff;
+  --color-border: #e5e7eb;
+  --color-h1: #0f172a;
+  --color-h2: #5458d9;
+  --color-h3: #606a85;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+  --color-link: #2563eb;
+  --color-muted: #6b7280;
+  --color-table-header-bg: #f1f5f9;
+  --color-text: #1f2937;
+  --list-marker-color: currentColor;
+  --quote-bg: #f8fafc;
+  --quote-border-color: #3b82f6;
+  --quote-text: #1f2937;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-border: #334155;
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+  --color-link: #60a5fa;
+  --color-muted: #94a3b8;
+  --color-table-header-bg: #1e293b;
+  --color-text: #e2e8f0;
+  --list-marker-color: currentColor;
+  --quote-bg: #1e293b;
+  --quote-border-color: #38bdf8;
+  --quote-text: #e2e8f0;
+}
+/* md2html:studio:end */
+  </style>
+</head>
+<body>
+  <header class="md-toolbar" role="banner">
+    <div class="md-toolbar-left">
+      <button type="button" id="md-menu-btn" class="md-btn" aria-label="開啟標題目錄" aria-controls="md-drawer" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>目錄</span>
+      </button>
+      <a href="#top" id="md-top-link" class="md-toolbar-title" title="人經過死，神就有路">人經過死，神就有路</a>
+    </div>
+    <div class="md-toolbar-right">
+      <div class="md-font-group" role="group" aria-label="字體大小調整">
+        <button type="button" id="md-font-dec" class="md-btn" aria-label="縮小字體" title="縮小字體">A−</button>
+        <button type="button" id="md-font-reset" class="md-btn md-font-reset" aria-label="重設為預設字體大小" title="點擊還原 100% 預設大小">100%</button>
+        <button type="button" id="md-font-inc" class="md-btn" aria-label="放大字體" title="放大字體">A+</button>
+      </div>
+      <button type="button" id="md-theme-toggle" class="md-btn" aria-label="切換明暗模式" title="切換明／暗模式">🌙</button>
+    </div>
+  </header>
+
+  <div id="md-drawer-backdrop" class="md-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="md-drawer" class="md-drawer" aria-label="文章標題目錄" aria-hidden="true">
+    <div class="md-drawer-header">
+      <span class="md-drawer-heading">文章目錄</span>
+      <button type="button" id="md-drawer-close" class="md-btn" aria-label="關閉目錄">✕</button>
+    </div>
+    <nav class="md-toc-nav">
+      <ul class="md-toc-list">
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="#heading" data-target-id="heading">人經過死，神就有路</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">滿足神心意的路</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-2" data-target-id="heading-2">己的生命必須置於死地</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-3" data-target-id="heading-3">必須先經過燔祭的奉獻</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-4" data-target-id="heading-4">經過死的事奉，纔能釋放神聖的生命</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-5" data-target-id="heading-5">燔祭壇的事奉</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-6" data-target-id="heading-6">經過十字架，被火焚燒</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-7" data-target-id="heading-7">神乃是烈火，燒出金、銀、寶石</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-8" data-target-id="heading-8">麥子死了以產生繁增</a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="top" class="md-content">
+<h1 id="heading">人經過死，神就有路</h1>
+<p>神指示亞伯拉罕帶着他獨生的兒子以撒，把他獻為燔祭。燔祭豫表基督。經歷基督作燔祭，乃是在於過一種完全且絕對為着神並滿足神的生活，並在於經歷基督是使神子民能過這樣一種生活的生命。</p>
+<p>以撒如燔祭被獻上之後，又在復活裏被歸還。亞伯拉罕得回以撒，就相信並經歷神是叫死人復活的神。照樣，我們從神所接受的每項恩賜、屬靈祝福、工作和成就，必須經過死。我們向神獻上從祂所接受的之後，祂會在復活裏將其歸還我們。我們生命中的每一件事，都必須經過死的最終試驗，使復活的神有路。我們若經過死，神就有路了。</p>
+<h2 id="heading-1">滿足神心意的路</h2>
+<p>基督徒在地上若要滿足神的心意，就必須解決兩項問題：第一，生命問題—我們必須在神聖的生命裏長大，纔得以像神並彰顯神。第二，工作問題—我們必須恢復神在地上的主權，並為神掌權。今天我們所作的工，包括傳福音，帶領人信主、追求主等，都是要在地上恢復神的主權，並在人身上將仇敵對付出去。我們越帶領信徒愛主，就越多恢復神在人身上的主權。為此，我們己的生命必須被置於死地，讓神的生命活出來。</p>
+<p>神對人的心意是要人『像神』並『為神掌權』，但這不是憑人自己能作出來的，神也無意要人憑自己作出來。基督徒的生命乃是要讓神的生命從人裏面活出來，基督徒的工作乃是要恢復神的主權，並對付撒但；但前提是人必須把自己擺在死地，纔能達到這兩面的目的。</p>
+<h2 id="heading-2">己的生命必須置於死地</h2>
+<p>在生命一面，基督徒裏面有神的生命，也有己的生命。神的生命要在人身上長出來，人自己的生命卻成了攔阻。如果要讓神的生命從我們身上長出來，我們己的生命就必須死。我們的己被治死有多少，神的生命長出來的機會就有多少。</p>
+<p>林後四章七節說，『但我們有這寶貝在瓦器裏，要顯明這超越的能力，是屬於神，不是出於我們。』這節說明我們乃是盛裝寶貝的瓦器，而這寶貝就是神的生命在我們裏面。要讓神的生命顯出來，外面的瓦器就必須被破碎。這就是說，我們身上己的生命必須被殺死，神的生命纔能顯出來。我們若看見這點，就會憑着聖靈定罪自己，聖靈也會帶領我們將己的生命置於死地，好使我們裏面神的生命得以顯出來。</p>
+<h2 id="heading-3">必須先經過燔祭的奉獻</h2>
+<p>當神的生命在我們裏面長大，我們就能像神並彰顯神。然而，在另一面，我們還需要恢復神在地上的主權，為神掌權，行符合神心意的事奉。我們可以從舊約窺見這條滿足神心的事奉之路。</p>
+<p>從創世記到出埃及記末了，我們看見神呼召亞伯拉罕，並拯救他的後裔以色列人出埃及，乃是要使他們作祭司的國度，專一的事奉神。（出八1，十九6。）但在出埃及記中，以色列人被神拯救出來之後，還沒有明確並正式的事奉。直到利未記開始，纔給我們看見蒙救贖的人該如何與神交通並事奉神。接着，民數記記載以色列人的行程與爭戰。但不論是敬拜神、事奉神、跟隨神、或為神爭戰，都必須先經過利未記一章燔祭的奉獻。</p>
+<p>利未記裏其他的祭都是為解決人在神面前的問題，惟獨燔祭是完全獻給神，使神滿足的祭物。獻上燔祭這幅圖畫說出，人要事奉神，絕不能憑自己的力量，想要為神作甚麼。反之，他必須把自己和自己的一切都擺在一邊，像被殺的祭牲擺在祭壇上，讓神的火來燒，這樣纔是滿足神心的事奉。</p>
+<h2 id="heading-4">經過死的事奉，纔能釋放神聖的生命</h2>
+<p>在約翰十二章，當主耶穌進耶路撒冷城時，受到大批羣眾的歡迎，那可說是主在地上最光榮的一天。許多人因着主所行的神蹟要來看祂，甚至法利賽人也嫉妒祂。（12～13，17～21。）但在這時，主卻告訴祂的門徒說，『人子得榮耀的時候到了。我實實在在的告訴你們，一粒麥子不落在地裏死了，仍舊是一粒；若是死了，就結出許多子粒來。』（23～24。）然後又說，『若有人服事我，就當跟從我；我在那裏，服事我的人也要在那裏。』（26。）主在這裏說到一粒麥子落在地裏死了，乃是指祂要上十字架受死。然而，主在這裏所說的死，不是為着罪的問題，乃是為着釋放祂裏面神聖的生命。</p>
+<p>主的死雖然有贖罪的一面，但最主要的乃是要把祂神聖的生命從祂人性的體殼中釋放出來。祂本是完全聖別無罪的，卻仍然需要經過死，纔能把祂裏面神聖的生命釋放出來。照樣，我們要事奉神，要把生命供應給人，也需要經過死。若不經過死，我們裏面神聖的生命就不能釋放出來。主說，若有人要服事祂，就當跟從祂。主在地上服事的終結乃是上十字架，也就是走到死地。照樣，服事主的人也需要跟隨主走十字架的路，一直走到死地。</p>
+<h2 id="heading-5">燔祭壇的事奉</h2>
+<p>神把以色列人拯救出來，乃是要他們作祭司事奉神。祭司事奉神的中心工作，就是到神面前去燒香，燒香豫表禱告，以成就神的定旨。（出三十7～8。）當香氣上升達到神面前，表示從我們這裏有東西出去能摸着神。這是代表人在神面前一切的事奉。</p>
+<p>燒香的火是取自祭壇上的火，而祭壇上的火是神從天上降下來的。（利九24。）當初神拯救以色列人出埃及，把他們帶到曠野，就指示他們建造會幕並設立燔祭壇。他們雖然照神的吩咐建立了這一切，但還不能事奉神，因為火還沒有從神那裏降下來。以色列人必須將祭牲宰殺、剝皮、切塊、洗淨擺在祭壇上，然後火纔從天上降下來。</p>
+<p>除此以外，神叫摩西吩咐亞倫和他兒子們：祭壇上的火要在其上一直燒着，不可熄滅。（六9，12～13。）一切事奉都得從這火燒出來，凡不根據這火的，就會像拿答、亞比戶獻凡火一樣，遭遇神的審判而死亡。（十1～2。）</p>
+<p>在舊約裏，凡要進會幕事奉神的，都必須經過燔祭壇。無論人是否有罪，都必須經過燔祭壇的殺死。沒有一個憑自己天然的人能來事奉神。在召會中最攔阻、最破壞主工作的，就是人的肉體。人的肉體若是還存在，神的聖靈就只好退去，不會與其相爭。（創六3。）</p>
+<p>因此，我們如果要事奉神，就必須經過祭壇，就是經過祭牲被宰殺、剝皮、切塊並洗淨的地方。之後，就有火把祭物焚燒成灰，產生馨香之氣升到神面前，讓神得着滿足。我們惟有如此經過燔祭壇的火來焚燒，纔能產生讓神滿足的事奉。</p>
+<h2 id="heading-6">經過十字架，被火焚燒</h2>
+<p>到了新約，主耶穌就是神的帳幕和聖殿。（約一14，二19～21。）在新約時代，人要事奉神，就必須到主這裏來。在主這裏有祭壇，就是祂在各各他被釘的十字架。主在十字架上，已經把自己當作燔祭獻在祭壇上了；之後，祂的一百二十位門徒在耶路撒冷的樓房上，也將自己完全擺在祭壇上。（徒一12～15。）到了五旬節，聖靈就如同火焰降在那些門徒身上，（二3，）新約的事奉就從此開始了。</p>
+<p>雖然新約的事奉是經過門徒，但源頭卻是出自那天上降下來的火。這火乃是祭壇上的火，是神悅納的火，要燒出對神的事奉。在路加十二章四十九至五十節，主耶穌說，『我來要把火丟在地上，若是已經着起來，那是我所願意的。我有當受的浸，還沒有成就，我是何等的困迫！』主來乃是要把火丟在地上，而祂有當受的浸，就是十字架的死。如果祂不經過死，火就不能丟下來。</p>
+<p>基督徒的事奉和召會的工作，絕對不是出於人的推動。今天在宇宙中，基督已經作為燔祭獻在祭壇上，神的火也從天上降下來了；這火就是生命能力的聖靈，要在祭壇上一直不滅的焚燒。無論何人只要肯出代價，捨棄一切，來到祭壇上，接受十字架的死，壇上的火就要在他身上燒。在此，神就得着了人，人也得着了神，天和地就相通了，神與人也完全的調和，這就是基督徒的事奉。</p>
+<h2 id="heading-7">神乃是烈火，燒出金、銀、寶石</h2>
+<p>希伯來書說，『我們的神乃是烈火。』（十二29。）神是烈火，要到地上來燒。首先，是燔祭壇上的燒。這是悅納的燒，拯救的燒，以及燒出金、銀、寶石的燒。（林前三12～14。）金表徵神的生命和性情，銀表徵基督的救贖，寶石表徵那靈變化的工作。凡是甘心樂意到祭壇上被燒的人，都要經歷十字架的燒，好在神面前成為馨香之氣，蒙神悅納，並且成為金、銀、寶石。</p>
+<p>其次，是香壇前的燒。當拿答、亞比戶沒有經過燔祭壇的燒，就獻上凡火，結果就在香壇那裏被火燒滅。這說出凡不肯捨棄自己，不肯受對付，憑着自己熱心事奉的基督徒，雖然是得救了，卻因為沒有在祭壇上燒過，就沒有金、銀、寶石，只有木、草、禾稭。木表徵人天然的性情，草表徵人的肉體血氣，禾稭表徵屬地的事物。這些都不是出於神的，不會蒙神悅納，並且至終都要被燒燬。（15。）</p>
+<p>以上這兩種的燒，乃是基督徒可能經歷的；然而還有一種燒乃是沒有得救之人所要經歷的燒，那就是火湖裏的燒。（啟二十15。）凡不是屬於神、出於神的，至終都要和撒但一起被丟到火湖裏焚燒，那就是永遠痛苦的焚燒。</p>
+<p>既然一切都要經過焚燒，但願我們今天就作那些願意經過祭壇之火焚燒的人，讓我們的生活與事奉都被焚燒，經過十字架那榮耀、甜美的死，成為蒙神悅納、滿足神心意的人。</p>
+<h2 id="heading-8">麥子死了以產生繁增</h2>
+<p>所有事奉主的人，都必須認識聖經所啟示事奉主的生命。在約翰十二章二十四至二十六節，主把事奉主的生命比作一粒麥子。你若把一粒麥子擺在臺子上，天天恭維它，甚麼事也不會發生，不會長出生命。你必須把麥子從受恭維的地位移開，撒到土裏去，叫麥子埋在土裏，死在土裏。麥子一死就產生繁增；一粒麥子繁增出許多子粒。主的工作就像麥子的繁增。</p>
+<p>所有事奉的人都需要像麥子一樣撒在土裏，纔可能長出好的事奉。你若要事奉主，就要準備好，遲早有一天你會被撒在土裏，你必須在那裏死了，再從那裏長出來。長出來的不再是天然的生命，而是復活的生命。因此，在召會的事奉中，無論發生甚麼事，千萬不要和人爭，一爭就了了。一爭就證明，你從來沒有為着主的緣故落到地裏去。</p>
+<p>事奉主一定要有果效，這件事無庸置疑。主耶穌作工也要求果效。主耶穌作工的果效乃在於祂落在地裏死了，就結出許多子粒來。這是為主作工的路。我們應該盼望我們的工作有果效。但要切記，首先我們必須被種在地裏。主藉着這分職事把主的恢復帶到世界各處去，職事的擴展看似轟轟烈烈，然而，在某個時候總有環境興起來，自然而然把我們埋到土裏去，叫我們無論是否願意，都得到土裏去。這時主就要得着出路。（參『李常受文集一九八八年第四冊』，事奉主的生命，第一章。）</p>
+<hr>
+<blockquote>
+<p>（參讀：李常受文集一九五四年第一冊，燔祭的生活與事奉，第五至八章。）</p>
+</blockquote>
+
+  </main>
+  <script>
+    (function () {
+      var SCALES = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+      var DEFAULT_IDX = 1;
+      var root = document.documentElement;
+
+      var menuBtn = document.getElementById("md-menu-btn");
+      var drawer = document.getElementById("md-drawer");
+      var backdrop = document.getElementById("md-drawer-backdrop");
+      var closeBtn = document.getElementById("md-drawer-close");
+      var topLink = document.getElementById("md-top-link");
+
+      var decBtn = document.getElementById("md-font-dec");
+      var resetBtn = document.getElementById("md-font-reset");
+      var incBtn = document.getElementById("md-font-inc");
+      var themeBtn = document.getElementById("md-theme-toggle");
+
+      function readStorage(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function writeStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      
+      function setDrawerOpen(open) {
+        drawer.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+        backdrop.setAttribute("aria-hidden", open ? "false" : "true");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      menuBtn.addEventListener("click", function () {
+        setDrawerOpen(!drawer.classList.contains("is-open"));
+      });
+      closeBtn.addEventListener("click", function () { setDrawerOpen(false); });
+      backdrop.addEventListener("click", function () { setDrawerOpen(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".md-toc-link"));
+      tocLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      });
+
+      if (topLink) {
+        topLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      
+      if ("IntersectionObserver" in window && tocLinks.length > 0) {
+        var linkById = {};
+        var headings = [];
+        tocLinks.forEach(function (link) {
+          var id = link.getAttribute("data-target-id");
+          var el = document.getElementById(id);
+          if (el) {
+            linkById[id] = link;
+            headings.push(el);
+          }
+        });
+        var activeId = null;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+              tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
+              if (linkById[activeId]) {
+                linkById[activeId].classList.add("is-active");
+              }
+            }
+          });
+        }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      
+      var currentIdx = DEFAULT_IDX;
+      var savedScale = parseFloat(readStorage("md2html:fontScale"));
+      if (!isNaN(savedScale)) {
+        var foundIdx = SCALES.indexOf(savedScale);
+        if (foundIdx !== -1) currentIdx = foundIdx;
+      }
+
+      function applyScale(idx, persist) {
+        currentIdx = Math.max(0, Math.min(SCALES.length - 1, idx));
+        var scale = SCALES[currentIdx];
+        root.style.setProperty("--font-scale", String(scale));
+        resetBtn.textContent = Math.round(scale * 100) + "%";
+        decBtn.disabled = currentIdx === 0;
+        incBtn.disabled = currentIdx === SCALES.length - 1;
+        if (persist) {
+          writeStorage("md2html:fontScale", String(scale));
+        }
+      }
+
+      decBtn.addEventListener("click", function () { applyScale(currentIdx - 1, true); });
+      incBtn.addEventListener("click", function () { applyScale(currentIdx + 1, true); });
+      resetBtn.addEventListener("click", function () { applyScale(DEFAULT_IDX, true); });
+      applyScale(currentIdx, false);
+
+      
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+        themeBtn.setAttribute("aria-label", next === "dark" ? "切換為亮色模式" : "切換為暗色模式");
+        themeBtn.setAttribute("title", next === "dark" ? "切換為亮色模式" : "切換為暗色模式");
+        if (persist) {
+          writeStorage("md2html:theme", next);
+        }
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var now = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(now === "dark" ? "light" : "dark", true);
+      });
+      applyTheme(root.getAttribute("data-theme") || "light", false);
+    })();
+  </script>
+</body>
+</html>
