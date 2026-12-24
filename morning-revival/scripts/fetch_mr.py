@@ -501,21 +501,18 @@ def parse_morning_revival_data(blocks: list) -> dict:
 # ==============================================================================
 # 3. Markdown 生成器 (Markdown Renderers)
 # ==============================================================================
-def _render_meta_header(title_line: str, data: dict) -> list:
-    lines = [f"# {title_line}", ""]
-    if data.get("training"):
-        lines.append(f"- **特會**：{data['training']}")
-    if data.get("scripture"):
-        sc = re.sub(r"^讀經[：:]\s*", "", data["scripture"]).strip()
-        lines.append(f"- **讀經**：{sc}")
-    lines.extend(["", "---", ""])
-    return lines
+def _strip_outer_quotes(text: str) -> str:
+    """移除經文最外層包裹的『』或「」引號"""
+    s = text.strip()
+    if (s.startswith("『") and s.endswith("』")) or (s.startswith("「") and s.endswith("」")):
+        return s[1:-1].strip()
+    return s
 
 
 def render_verses_summary_md(data: dict) -> str:
-    """生成『經文匯總.md』"""
+    """生成『經文匯總.md』（精簡 H1 標題＋分隔線、移除特會／讀經 metadata、經文去外層引號）"""
     title = f"{data['week_str']} 經文匯總：{data['main_title']}"
-    lines = _render_meta_header(title, data)
+    lines = [f"# {title}", "", "---", ""]
 
     for d in DAYS:
         d_info = data["daily"].get(d, {"verses": []})
@@ -524,7 +521,7 @@ def render_verses_summary_md(data: dict) -> str:
         verses = d_info.get("verses", [])
         if verses:
             for i, v in enumerate(verses):
-                lines.append(f"> **{v['ref']}**　{v['text']}")
+                lines.append(f"> **{v['ref']}**　{_strip_outer_quotes(v['text'])}")
                 if i < len(verses) - 1:
                     lines.append(">")
             lines.append("")
@@ -536,24 +533,23 @@ def render_verses_summary_md(data: dict) -> str:
 
 
 def render_outline_md(data: dict) -> str:
-    """生成『綱目.md』（完整保留 1～5 層與每日進度標記）"""
+    """生成『綱目.md』（精簡 H1 標題＋分隔線、移除特會／讀經與每日進度標記，完整保留 1～5 層結構）"""
     title = f"{data['week_str']} 綱目：{data['main_title']}"
-    lines = _render_meta_header(title, data)
+    lines = [f"# {title}", "", "---", ""]
 
     entries = data.get("outline_entries", [])
     prev_type = None
 
     for entry in entries:
         etype = entry["type"]
+        if etype == "day_marker":
+            continue
 
         # 清單與非清單區塊切換時維持單一空行
         if prev_type in ("l3", "l4", "l5") and etype not in ("l3", "l4", "l5"):
             lines.append("")
 
-        if etype == "day_marker":
-            lines.append(f"> **{entry['text']}**")
-            lines.append("")
-        elif etype == "l1":
+        if etype == "l1":
             lines.append(f"## {entry['num']}{entry['text']}")
             lines.append("")
         elif etype == "l2":
@@ -571,17 +567,9 @@ def render_outline_md(data: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def _strip_outer_quotes(text: str) -> str:
-    """移除經文最外層包裹的『』或「」引號"""
-    s = text.strip()
-    if (s.startswith("『") and s.endswith("』")) or (s.startswith("「") and s.endswith("」")):
-        return s[1:-1].strip()
-    return s
-
-
 def render_daily_md(data: dict, day_name: str) -> str:
-    """生成『週一.md』～『週六.md』（精簡篇題 H2、每日標題帶星期、經文去外層引號、完整保留原文出處與參讀書目）"""
-    lines = [f"## {data['main_title']}", ""]
+    """生成『週一.md』～『週六.md』（精簡篇題 H1、每日標題帶星期、經文去外層引號、完整保留原文出處與參讀書目）"""
+    lines = [f"# {data['main_title']}", ""]
 
     d_info = data["daily"].get(day_name, {})
     verses = d_info.get("verses", [])
@@ -715,6 +703,12 @@ def validate_week_directory(week_dir: Path, label: str) -> tuple:
 
         # 綱目結構檢查
         if fname == "綱目.md":
+            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+綱目：", content, re.M):
+                print(f"    ❌ [{label}/綱目.md] 缺少 H1 綱目主標題 (# 第X週 綱目：...)")
+                passed = False
+            if re.search(r"^>\s*\*\*【\s*週.+】\*\*", content, re.M):
+                print(f"    ❌ [{label}/綱目.md] 不應包含每日進度標記 (> **【週X】**)")
+                passed = False
             if not re.search(rf"^##\s+[{CN_NUM_CHARS}]、\S", content, re.M):
                 print(f"    ❌ [{label}/綱目.md] 缺少第 1 層大點標題 (## 壹、...)")
                 passed = False
@@ -724,6 +718,9 @@ def validate_week_directory(week_dir: Path, label: str) -> tuple:
 
         # 經文匯總檢查
         if fname == "經文匯總.md":
+            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+經文匯總：", content, re.M):
+                print(f"    ❌ [{label}/經文匯總.md] 缺少 H1 經文匯總主標題 (# 第X週 經文匯總：...)")
+                passed = False
             for d in DAYS:
                 if f"## {d}" not in content:
                     print(f"    ❌ [{label}/經文匯總.md] 缺少『## {d}』區塊")
@@ -734,6 +731,9 @@ def validate_week_directory(week_dir: Path, label: str) -> tuple:
         # 每日檔案內容完整性檢查
         if fname in [f"{d}.md" for d in DAYS]:
             day_label = fname[:-3]
+            if not re.search(r"^#\s+\S", content, re.M):
+                print(f"    ❌ [{label}/{fname}] 缺少 H1 篇題主標題 (# <篇題>)")
+                passed = False
             h_nourish = f"## {day_label} 晨興餧養"
             h_reading = f"## {day_label} 信息選讀"
             if h_nourish not in content or h_reading not in content:

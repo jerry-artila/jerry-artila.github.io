@@ -866,7 +866,7 @@ img {
   --quote-radius: 6px;
   --quote-shadow: none;
   --quote-style: classic;
-  --size-h1: 2rem;
+  --size-h1: 1.5rem;
   --size-h2: 1.5rem;
   --size-h3: 1.25rem;
   --size-h4: 1.1rem;
@@ -1059,31 +1059,28 @@ html[data-theme="dark"] {
 <h2 id="markdown--markdown-specifications">三、Markdown 文件格式規範 (Markdown Specifications)</h2>
 <p>所有產出之 <code>.md</code> 檔案統一採用 <strong>UTF-8 編碼</strong> 與 <strong>GFM（GitHub Flavored Markdown）</strong> 語法，並確保標題層級符合 <code>md2html</code> 側邊欄目錄（<code>H1</code>～<code>H3</code>）自動解析需求。</p>
 <h3 id="1-md">1. 經文匯總（<code>經文匯總.md</code>）</h3>
-<p>彙整該週週一至週六之晨興餧養經文，供全週綜覽與禱讀使用。</p>
+<p>彙整該週週一至週六之晨興餧養經文，採精簡 <code># &lt;第X週&gt; 經文匯總：&lt;篇題&gt;</code>（<code>H1</code>）搭配水平分隔線 <code>---</code>（不重複列出特會與讀經 metadata），經文移除最外層 <code>『』</code> 引號，供全週綜覽與禱讀使用。</p>
 <pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足
 </span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">-</span> **特會**：二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』
-</span></span><span class="line"><span class="cl"><span class="k">-</span> **讀經**：歌一1～二7，約十四21、23，二一15～17
-</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">---
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="gu">## 週一
 </span></span></span><span class="line"><span class="cl"><span class="k">
-</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**歌一1**　『歌中的歌，就是所羅門的歌。』
+</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**歌一1**　歌中的歌，就是所羅門的歌。
 </span></span></span><span class="line"><span class="cl"><span class="k">&gt;
-</span></span></span><span class="line"><span class="cl"><span class="ge">&gt; **傳一14**　『我見日光之下所作的一切工，看哪，都是虛空，都是捕風。』
+</span></span></span><span class="line"><span class="cl"><span class="ge">&gt; **傳一14**　我見日光之下所作的一切工，看哪，都是虛空，都是捕風。
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="gu">## 週二
 </span></span></span><span class="line"><span class="cl"><span class="k">
-</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**約壹三9**　『凡從神生的，就不犯罪，因為神的種子住在他裏面；他也不能犯罪，因為他是從神生的。』
+</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**約壹三9**　凡從神生的，就不犯罪，因為神的種子住在他裏面；他也不能犯罪，因為他是從神生的。
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">...（依序至週六）
 </span></span></code></pre><h3 id="2-md">2. 完整綱目（<code>綱目.md</code>）</h3>
-<p><strong>完整保留來源網站所有 1～5 層綱目結構與每日進度標記</strong>，不截斷任何細點：</p>
+<p>採精簡 <code># &lt;第X週&gt; 綱目：&lt;篇題&gt;</code> 開頭搭配水平分隔線 <code>---</code>（不重複列出特會與讀經 metadata，並<strong>移除所有每日進度標記</strong>如 <code>&gt; **【週一】**</code>），<strong>完整保留來源網站所有 1～5 層綱目結構</strong>，不截斷任何細點：</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">原始綱目層級</th>
+<th style="text-align:left">綱目元素</th>
 <th style="text-align:left">原文標號範例</th>
 <th style="text-align:left">Markdown 對應格式</th>
 <th style="text-align:left">說明</th>
@@ -1091,10 +1088,22 @@ html[data-theme="dark"] {
 </thead>
 <tbody>
 <tr>
+<td style="text-align:left"><strong>文件標題</strong></td>
+<td style="text-align:left"><code>第一週、...</code></td>
+<td style="text-align:left"><code># &lt;第X週&gt; 綱目：&lt;篇題&gt;</code></td>
+<td style="text-align:left">採 <code>H1</code> 標題，字級與色彩由 <code>.md2html.css</code> 控制</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>檔頭分隔線</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:left"><code>---</code></td>
+<td style="text-align:left">置於文件標題下方（隔一空行），區隔篇題與綱目正文</td>
+</tr>
+<tr>
 <td style="text-align:left"><strong>每日標記</strong></td>
 <td style="text-align:left"><code>【週一】</code>、<code>【週三、週四】</code></td>
-<td style="text-align:left"><code>&gt; **【週一】**</code>（置於對應區塊前）</td>
-<td style="text-align:left">保留每日進度對應關係</td>
+<td style="text-align:left"><em>（解析時識別並略過，不輸出）</em></td>
+<td style="text-align:left">不中斷綱目閱讀動線</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>第 1 層（大點）</strong></td>
@@ -1131,13 +1140,8 @@ html[data-theme="dark"] {
 <p>範例結構：</p>
 <pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 綱目：雅歌的第一階段—受吸引追求基督以得滿足
 </span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">-</span> **特會**：二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』
-</span></span><span class="line"><span class="cl"><span class="k">-</span> **讀經**：歌一1～二7，約十四21、23，二一15～17
-</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">---
-</span></span><span class="line"><span class="cl"><span class="k">
-</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**【週一】**
-</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="gu">## 壹、『歌中的歌，就是所羅門的歌』，是用詩的辭藻、言語、字句…
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="gu">### 一、雅歌與傳道書是相對的，傳道書表明『日光之下』一切積極和消極的經歷，都是『虛空的虛空』—一2～3。
@@ -1149,25 +1153,20 @@ html[data-theme="dark"] {
 </span></span><span class="line"><span class="cl">   <span class="k">-</span> **a.** （若有第 4 層細點則依序以縮排清單保留）
 </span></span><span class="line"><span class="cl">     <span class="k">-</span> **(一)** （若有第 5 層細點則再縮排一層保留）
 </span></span></code></pre><h3 id="3-md--md">3. 每日信息（<code>週一.md</code> ～ <code>週六.md</code>）</h3>
-<p>完整保留「晨興餧養」與「信息選讀」兩大區塊，<strong>保留所有書籍出處引文與文末參讀書目</strong>，僅對排版進行清晰結構化：</p>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 週一：雅歌的第一階段—受吸引追求基督以得滿足
+<p>採精簡 <code># &lt;篇題&gt;</code>（<code>H1</code>）開頭（不重複列出特會與讀經 metadata），以 <code>## &lt;週X&gt; 晨興餧養</code> 與 <code>## &lt;週X&gt; 信息選讀</code> 明確標示每日進度，經文移除最外層 <code>『』</code> 引號，並<strong>完整保留所有書籍出處引文與文末參讀書目</strong>：</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 雅歌的第一階段—受吸引追求基督以得滿足
 </span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">-</span> **特會**：二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』
-</span></span><span class="line"><span class="cl"><span class="k">-</span> **讀經**：歌一1～二7，約十四21、23，二一15～17
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">---
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">## 晨興餧養
+</span></span><span class="line"><span class="cl"><span class="gu">## 週一 晨興餧養
 </span></span></span><span class="line"><span class="cl"><span class="k">
-</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**歌一1**　『歌中的歌，就是所羅門的歌。』
+</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**歌一1**　歌中的歌，就是所羅門的歌。
 </span></span></span><span class="line"><span class="cl"><span class="k">&gt;
-</span></span></span><span class="line"><span class="cl"><span class="ge">&gt; **傳一14**　『我見日光之下所作的一切工，看哪，都是虛空，都是捕風。』
+</span></span></span><span class="line"><span class="cl"><span class="ge">&gt; **傳一14**　我見日光之下所作的一切工，看哪，都是虛空，都是捕風。
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">&lt;晨興餧養內文段落 1...&gt;
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">&lt;晨興餧養內文段落 2...（保留原始書籍出處，如：雅歌生命讀經，一○至一一頁。）&gt;
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">## 信息選讀
+</span></span><span class="line"><span class="cl"><span class="gu">## 週一 信息選讀
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">&lt;信息選讀內文段落 1...&gt;
 </span></span><span class="line"><span class="cl">
@@ -1210,7 +1209,7 @@ html[data-theme="dark"] {
 <p>每次產出後自動驗證：</p>
 <ol>
 <li>確認 <code>&lt;特會名稱&gt;/&lt;第X週&gt;/</code> 下 <strong>8 個 <code>.md</code> 檔</strong>（<code>經文匯總.md</code>、<code>綱目.md</code>、<code>週一.md</code> ～ <code>週六.md</code>）皆存在且非空。</li>
-<li>確認 <code>綱目.md</code> 至少包含第 1 層大點（<code>## 壹、</code>）與第 2 層中點（<code>### 一、</code>），無空白標題。</li>
+<li>確認 <code>綱目.md</code> 採 <code># &lt;第X週&gt; 綱目：&lt;篇題&gt;</code> 開頭、不含每日進度標記（<code>&gt; **【週X】**</code>），且至少包含第 1 層大點（<code>## 壹、</code>）與第 2 層中點（<code>### 一、</code>），無空白標題。</li>
 <li>確認 <code>經文匯總.md</code> 與每日檔案皆包含「週一」至「週六」內容；若來源網站本身某日漏填（例如經文數為 0 或內文段落為 0），驗證器須<strong>明確發出警告訊息</strong>提醒人工確認或補登。</li>
 <li>確認不含未清除之網站頁首／頁尾雜訊（如 Wix 標語或會所電話傳真）。</li>
 </ol>

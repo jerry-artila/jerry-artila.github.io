@@ -26,7 +26,8 @@
  * 3. 內建 html[data-theme="dark"] 暗色模式變數，與頁首主題切換鈕無縫整合。
  */
 :root {
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-weight-body: 400;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --max-width: 860px;
   --line-height: 1.75;
@@ -163,6 +164,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
   line-height: var(--line-height);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -676,6 +678,79 @@ img {
   }
 }
   </style>
+  <style>
+/* md2html:studio:start */
+/* 此區塊由 md2html studio 自動管理；您可在結束標記下方自由手寫額外 CSS，不會被覆蓋。 */
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-size-base: 24px;
+  --font-weight-body: 400;
+  --letter-spacing: 0em;
+  --line-height: 1.75;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+  --list-marker-size: 1em;
+  --list-style-type: disc;
+  --max-width: 860px;
+  --paragraph-spacing: 1rem;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-border-left-width: 4px;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-top: 0px solid transparent;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-padding-x: 1.25rem;
+  --quote-padding-y: 0.75rem;
+  --quote-radius: 6px;
+  --quote-shadow: none;
+  --quote-style: classic;
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.25rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+:root:not([data-theme="dark"]) {
+  --color-bg: #ffffff;
+  --color-border: #e5e7eb;
+  --color-h1: #0f172a;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+  --color-link: #2563eb;
+  --color-muted: #6b7280;
+  --color-table-header-bg: #f1f5f9;
+  --color-text: #1f2937;
+  --list-marker-color: currentColor;
+  --quote-bg: #f8fafc;
+  --quote-border-color: #3b82f6;
+  --quote-text: #1f2937;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-border: #334155;
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+  --color-link: #60a5fa;
+  --color-muted: #94a3b8;
+  --color-table-header-bg: #1e293b;
+  --color-text: #e2e8f0;
+  --list-marker-color: currentColor;
+  --quote-bg: #1e293b;
+  --quote-border-color: #38bdf8;
+  --quote-text: #e2e8f0;
+}
+/* md2html:studio:end */
+  </style>
 </head>
 <body>
   <header class="md-toolbar" role="banner">
@@ -707,6 +782,15 @@ img {
         <li class="md-toc-item md-toc-level-2">
           <a class="md-toc-link" href="#heading" data-target-id="heading">宗教的起源</a>
         </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">虛空虛無的金句</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#1" data-target-id="1">1.「虛空的虛空，凡事都是虛空。」</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#2" data-target-id="2">2.「一切有為法，如夢幻泡影，如露亦如電，應作如是觀。」</a>
+        </li>
       </ul>
     </nav>
   </aside>
@@ -714,8 +798,8 @@ img {
   <main id="top" class="md-content">
 <h2 id="heading">宗教的起源</h2>
 <ul>
-<li>如何面對無常：生老病死、成住壞空。</li>
-<li>渴慕永遠，海枯石爛，地老天荒，鑽石恆久遠</li>
+<li>如何面對<code>無常</code>：生老病死、成住壞空。</li>
+<li>渴慕<code>永遠</code>，海枯石爛，地老天荒，鑽石恆久遠</li>
 <li>如何面對死亡：人類是極少數<code>知道自己會死</code>的生物。</li>
 <li>如何面對苦難/苦厄：疾病、意外、自然災害。</li>
 <li>如何面對荒謬：<code>努力未必有回報</code>，<code>好人未必有好報</code>。</li>
@@ -724,12 +808,18 @@ img {
 <li>如何面對虛空 (虛空的虛空)</li>
 <li>如何面對恐懼</li>
 <li>如何面對挫折</li>
+<li>如何解釋 對大自然的<code>敬畏感</code>，例如：滿天星空、大海、彩虹</li>
 <li>如何解釋 <code>意義</code>, 生活的意義、工作的意義</li>
 <li>如何解釋 <code>來源與歸屬</code></li>
 <li>有沒有一種 <code>終極的解釋</code>？<code>究竟的真實</code>？</li>
 <li>古希臘哲學家伊比鳩魯（Epicurus）與盧克萊修（Lucretius）曾直言，<code>宗教最初源自人類對自然災害與死亡的恐懼</code>。</li>
 <li>英國哲學家休謨（David Hume）在《自然宗教史》中也認為，人類之所以渴望神明，不是出於冷靜的理性推導，而是出於<code>面對不確定的未來，希望與恐懼的交織(interplay)</code>。</li>
 </ul>
+<h2 id="heading-1">虛空虛無的金句</h2>
+<h3 id="1">1.「虛空的虛空，凡事都是虛空。」</h3>
+<p>《聖經·傳道書》所羅門王擁有一切財富、權力與智慧，卻在晚年給出了這句彷彿看透一切的結論。原文的「虛空」（hebel）其實是「一縷輕煙、一口氣息」的意思——你看得到它，卻怎麼也抓不住。</p>
+<h3 id="2">2.「一切有為法，如夢幻泡影，如露亦如電，應作如是觀。」</h3>
+<p>《金剛經》所有靠<code>因緣</code>條件湊出來的事物，就像做夢、水泡、露水與閃電，轉瞬即逝。這不是叫人消極，而是勸人別對泡沫太認真。</p>
 
   </main>
   <script>
