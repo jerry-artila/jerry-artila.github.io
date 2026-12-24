@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《晨興聖言》Markdown 擷取腳本說明</title>
+  <script>
+    (function () {
+      var scales = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+      try {
+        var savedTheme = localStorage.getItem("md2html:theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedScale = parseFloat(localStorage.getItem("md2html:fontScale"));
+        if (!isNaN(savedScale) && scales.indexOf(savedScale) !== -1) {
+          document.documentElement.style.setProperty("--font-scale", String(savedScale));
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+/* md2html 預設樣式表 (v0.3.0)
+ * 1. 使用語意化 CSS 變數 (:root) 定義排版、標題、Quote、清單與色彩，方便專案級 .md2html.css 或 Studio 覆寫。
+ * 2. 透過 --font-scale 搭配 rem/em 實現全域等比例字體縮放（支援年長者手機大字閱讀）。
+ * 3. 內建 html[data-theme="dark"] 暗色模式變數，與頁首主題切換鈕無縫整合。
+ */
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-weight-body: 400;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --max-width: 860px;
+  --line-height: 1.75;
+  --letter-spacing: 0em;
+  --paragraph-spacing: 1rem;
+  --font-size-base: 16px;
+  --font-scale: 1;
+  --header-height: 56px;
+
+  /* 亮色色彩系統 */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-link: #2563eb;
+  --color-link-hover: #1d4ed8;
+  --color-code-bg: #f1f5f9;
+  --color-code-text: #be185d;
+  --color-pre-bg: #f8fafc;
+  --color-blockquote-bg: #f8fafc;
+  --color-blockquote-border: #3b82f6;
+  --color-table-header-bg: #f1f5f9;
+  --color-table-stripe-bg: #f8fafc;
+
+  /* 引用區塊（Quote）變數：支援 5 種風格範本與細項微調 */
+  --quote-style: classic;
+  --quote-bg: var(--color-blockquote-bg);
+  --quote-text: var(--color-text);
+  --quote-border-color: var(--color-blockquote-border);
+  --quote-border-left-width: 4px;
+  --quote-border-top: 0px solid transparent;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-radius: 0px 6px 6px 0px;
+  --quote-shadow: none;
+  --quote-padding-y: 0.75rem;
+  --quote-padding-x: 1.25rem;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-mark-color: rgba(59, 130, 246, 0.28);
+
+  /* 清單（List）變數：項目符號形狀、大小、顏色與縮排 */
+  --list-style-type: disc;
+  --list-marker-color: currentColor;
+  --list-marker-size: 1em;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+
+  /* 頁首工具列與目錄抽屜色彩 */
+  --toolbar-bg: rgba(255, 255, 255, 0.94);
+  --toolbar-text: #0f172a;
+  --toolbar-border: #e2e8f0;
+  --toolbar-btn-bg: #f1f5f9;
+  --toolbar-btn-hover: #e2e8f0;
+  --toolbar-btn-border: #cbd5e1;
+  --toolbar-accent: #2563eb;
+  --drawer-bg: #ffffff;
+  --drawer-active-bg: #eff6ff;
+  --drawer-active-text: #1d4ed8;
+
+  /* 標題專屬變數（方便專案級或 Studio 獨立覆寫） */
+  --color-h1: #0f172a;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.25rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+/* 暗色模式色彩系統（高對比度，保護夜間與長輩視力） */
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-border: #334155;
+  --color-link: #60a5fa;
+  --color-link-hover: #93c5fd;
+  --color-code-bg: #1e293b;
+  --color-code-text: #f472b6;
+  --color-pre-bg: #161b22;
+  --color-blockquote-bg: #1e293b;
+  --color-blockquote-border: #38bdf8;
+  --color-table-header-bg: #1e293b;
+  --color-table-stripe-bg: #162033;
+
+  --quote-bg: var(--color-blockquote-bg);
+  --quote-text: var(--color-text);
+  --quote-border-color: var(--color-blockquote-border);
+  --quote-mark-color: rgba(56, 189, 248, 0.3);
+
+  --toolbar-bg: rgba(15, 23, 42, 0.94);
+  --toolbar-text: #f8fafc;
+  --toolbar-border: #334155;
+  --toolbar-btn-bg: #1e293b;
+  --toolbar-btn-hover: #334155;
+  --toolbar-btn-border: #475569;
+  --toolbar-accent: #38bdf8;
+  --drawer-bg: #111c33;
+  --drawer-active-bg: #1e3a5f;
+  --drawer-active-text: #7dd3fc;
+
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(var(--font-size-base) * var(--font-scale, 1));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* =========================================================
+ * 頁首置頂工具列與漢堡目錄抽屜（固定使用 px，避免隨內文放大破版）
+ * ========================================================= */
+.md-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--toolbar-bg);
+  color: var(--toolbar-text);
+  border-bottom: 1px solid var(--toolbar-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.md-toolbar-left,
+.md-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.md-toolbar-left {
+  flex: 1 1 auto;
+}
+
+.md-toolbar-right {
+  flex: 0 0 auto;
+}
+
+.md-toolbar-title {
+  color: var(--toolbar-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 6px;
+}
+
+.md-toolbar-title:hover {
+  text-decoration: none;
+  color: var(--toolbar-accent);
+}
+
+.md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--toolbar-btn-border);
+  border-radius: 8px;
+  background-color: var(--toolbar-btn-bg);
+  color: var(--toolbar-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-btn:hover:not(:disabled) {
+  background-color: var(--toolbar-btn-hover);
+}
+
+.md-btn:focus-visible {
+  outline: 2px solid var(--toolbar-accent);
+  outline-offset: 2px;
+}
+
+.md-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.md-font-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--toolbar-btn-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--toolbar-btn-bg);
+}
+
+.md-font-group .md-btn {
+  border: 0;
+  border-radius: 0;
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+.md-font-group .md-btn + .md-btn {
+  border-left: 1px solid var(--toolbar-btn-border);
+}
+
+.md-font-reset {
+  min-width: 56px !important;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 漢堡目錄抽屜 */
+.md-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background-color: rgba(15, 23, 42, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.md-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.md-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 200;
+  width: min(320px, 86vw);
+  background-color: var(--drawer-bg);
+  color: var(--toolbar-text);
+  border-right: 1px solid var(--toolbar-border);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  transform: translateX(-100%);
+  transition: transform 0.24s ease;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.md-drawer.is-open {
+  transform: translateX(0);
+}
+
+.md-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--toolbar-border);
+}
+
+.md-drawer-heading {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.md-toc-nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md-toc-item {
+  margin: 2px 0;
+}
+
+.md-toc-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.md-toc-link:hover {
+  background-color: var(--toolbar-btn-bg);
+  text-decoration: none;
+}
+
+.md-toc-link.is-active {
+  background-color: var(--drawer-active-bg);
+  color: var(--drawer-active-text);
+  font-weight: 700;
+}
+
+.md-toc-level-1 > .md-toc-link {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.md-toc-level-2 > .md-toc-link {
+  padding-left: 22px;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+.md-toc-level-3 > .md-toc-link {
+  padding-left: 36px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.md-toc-level-3 > .md-toc-link.is-active {
+  color: var(--drawer-active-text);
+}
+
+.md-toc-empty {
+  padding: 16px 12px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+/* =========================================================
+ * 文章主體（全部使用 rem/em，隨 --font-scale 嚴格等比例縮放）
+ * ========================================================= */
+main.md-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  letter-spacing: var(--letter-spacing);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 標題樣式 */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--color-h1);
+  font-size: var(--size-h1);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+h2 {
+  color: var(--color-h2);
+  font-size: var(--size-h2);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+h3 {
+  color: var(--color-h3);
+  font-size: var(--size-h3);
+}
+
+h4 {
+  color: var(--color-h4);
+  font-size: var(--size-h4);
+}
+
+h5 {
+  color: var(--color-h5);
+  font-size: var(--size-h5);
+}
+
+h6 {
+  color: var(--color-h6);
+  font-size: var(--size-h6);
+}
+
+/* 段落、連結與分隔線 */
+p {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+
+/* 清單（僅作用於文章主體，避免影響側邊目錄抽屜） */
+main.md-content ul,
+main.md-content ol {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+  padding-left: var(--list-indent);
+}
+
+main.md-content ul {
+  list-style-type: var(--list-style-type);
+}
+
+main.md-content li {
+  margin-bottom: var(--list-item-gap);
+}
+
+main.md-content li::marker {
+  color: var(--list-marker-color);
+  font-size: var(--list-marker-size);
+}
+
+main.md-content li > p {
+  margin-bottom: 0.4rem;
+}
+
+/* 引用區塊（由 CSS 變數完整驅動 5 種風格與細部微調） */
+main.md-content blockquote {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: var(--quote-bg);
+  color: var(--quote-text);
+  border-top: var(--quote-border-top);
+  border-right: var(--quote-border-right);
+  border-bottom: var(--quote-border-bottom);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  box-shadow: var(--quote-shadow);
+  font-style: var(--quote-font-style);
+}
+
+main.md-content blockquote::before {
+  content: var(--quote-mark-content);
+  position: absolute;
+  top: -0.15rem;
+  left: 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  line-height: 1;
+  font-style: normal;
+  color: var(--quote-mark-color);
+  pointer-events: none;
+}
+
+main.md-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行內程式碼與程式碼區塊 */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+  padding: 0.15em 0.4em;
+  background-color: var(--color-code-bg);
+  color: var(--color-code-text);
+  border-radius: 4px;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-pre-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+/* 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+thead th {
+  background-color: var(--color-table-header-bg);
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-table-stripe-bg);
+}
+
+/* 圖片 */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* 數學公式區塊（兼顧手機大字閱讀不撐爆版面） */
+.math-display {
+  margin: 1.25rem 0;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+/* 手機窄螢幕自適應（專為年長者手機大字閱讀優化） */
+@media (max-width: 640px) {
+  .md-toolbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .md-toolbar-title {
+    display: none;
+  }
+
+  .md-btn {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .md-font-reset {
+    min-width: 50px !important;
+  }
+
+  main.md-content {
+    padding: 1.25rem 1rem 3.5rem;
+  }
+
+  main.md-content blockquote {
+    padding: var(--quote-padding-y) min(var(--quote-padding-x), 1.5rem);
+  }
+}
+
+/* 列印友善樣式：隱藏互動工具列與抽屜 */
+@media print {
+  .md-toolbar,
+  .md-drawer,
+  .md-drawer-backdrop {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  main.md-content {
+    padding: 0;
+    max-width: none;
+  }
+
+  pre, blockquote, table {
+    break-inside: avoid;
+  }
+}
+  </style>
+  <style>
+/* Chroma 程式碼語法高亮：亮色模式 (github) */
+/* Background */ .bg { background-color: #f7f7f7; }
+/* PreWrapper */ .chroma { background-color: #f7f7f7; -webkit-text-size-adjust: none; }
+/* Error */ .chroma .err { color: #f6f8fa; background-color: #82071e }
+/* LineLink */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit }
+/* LineTableTD */ .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+/* LineTable */ .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+/* LineHighlight */ .chroma .hl { background-color: #dedede }
+/* LineNumbersTable */ .chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
+/* LineNumbers */ .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
+/* Line */ .chroma .line { display: flex; }
+/* Keyword */ .chroma .k { color: #cf222e }
+/* KeywordConstant */ .chroma .kc { color: #cf222e }
+/* KeywordDeclaration */ .chroma .kd { color: #cf222e }
+/* KeywordNamespace */ .chroma .kn { color: #cf222e }
+/* KeywordPseudo */ .chroma .kp { color: #cf222e }
+/* KeywordReserved */ .chroma .kr { color: #cf222e }
+/* KeywordType */ .chroma .kt { color: #cf222e }
+/* NameAttribute */ .chroma .na { color: #1f2328 }
+/* NameClass */ .chroma .nc { color: #1f2328 }
+/* NameConstant */ .chroma .no { color: #0550ae }
+/* NameDecorator */ .chroma .nd { color: #0550ae }
+/* NameEntity */ .chroma .ni { color: #6639ba }
+/* NameLabel */ .chroma .nl { color: #990000; font-weight: bold }
+/* NameNamespace */ .chroma .nn { color: #24292e }
+/* NameOther */ .chroma .nx { color: #1f2328 }
+/* NameTag */ .chroma .nt { color: #0550ae }
+/* NameBuiltin */ .chroma .nb { color: #6639ba }
+/* NameBuiltinPseudo */ .chroma .bp { color: #6a737d }
+/* NameVariable */ .chroma .nv { color: #953800 }
+/* NameVariableClass */ .chroma .vc { color: #953800 }
+/* NameVariableGlobal */ .chroma .vg { color: #953800 }
+/* NameVariableInstance */ .chroma .vi { color: #953800 }
+/* NameVariableMagic */ .chroma .vm { color: #953800 }
+/* NameFunction */ .chroma .nf { color: #6639ba }
+/* NameFunctionMagic */ .chroma .fm { color: #6639ba }
+/* LiteralString */ .chroma .s { color: #0a3069 }
+/* LiteralStringAffix */ .chroma .sa { color: #0a3069 }
+/* LiteralStringBacktick */ .chroma .sb { color: #0a3069 }
+/* LiteralStringChar */ .chroma .sc { color: #0a3069 }
+/* LiteralStringDelimiter */ .chroma .dl { color: #0a3069 }
+/* LiteralStringDoc */ .chroma .sd { color: #0a3069 }
+/* LiteralStringDouble */ .chroma .s2 { color: #0a3069 }
+/* LiteralStringEscape */ .chroma .se { color: #0a3069 }
+/* LiteralStringHeredoc */ .chroma .sh { color: #0a3069 }
+/* LiteralStringInterpol */ .chroma .si { color: #0a3069 }
+/* LiteralStringOther */ .chroma .sx { color: #0a3069 }
+/* LiteralStringRegex */ .chroma .sr { color: #0a3069 }
+/* LiteralStringSingle */ .chroma .s1 { color: #0a3069 }
+/* LiteralStringSymbol */ .chroma .ss { color: #032f62 }
+/* LiteralNumber */ .chroma .m { color: #0550ae }
+/* LiteralNumberBin */ .chroma .mb { color: #0550ae }
+/* LiteralNumberFloat */ .chroma .mf { color: #0550ae }
+/* LiteralNumberHex */ .chroma .mh { color: #0550ae }
+/* LiteralNumberInteger */ .chroma .mi { color: #0550ae }
+/* LiteralNumberIntegerLong */ .chroma .il { color: #0550ae }
+/* LiteralNumberOct */ .chroma .mo { color: #0550ae }
+/* Operator */ .chroma .o { color: #0550ae }
+/* OperatorWord */ .chroma .ow { color: #0550ae }
+/* OperatorReserved */ .chroma .or { color: #0550ae }
+/* Punctuation */ .chroma .p { color: #1f2328 }
+/* Comment */ .chroma .c { color: #57606a }
+/* CommentHashbang */ .chroma .ch { color: #57606a }
+/* CommentMultiline */ .chroma .cm { color: #57606a }
+/* CommentSingle */ .chroma .c1 { color: #57606a }
+/* CommentSpecial */ .chroma .cs { color: #57606a }
+/* CommentPreproc */ .chroma .cp { color: #57606a }
+/* CommentPreprocFile */ .chroma .cpf { color: #57606a }
+/* GenericDeleted */ .chroma .gd { color: #82071e; background-color: #ffebe9 }
+/* GenericEmph */ .chroma .ge { color: #1f2328 }
+/* GenericInserted */ .chroma .gi { color: #116329; background-color: #dafbe1 }
+/* GenericOutput */ .chroma .go { color: #1f2328 }
+/* GenericUnderline */ .chroma .gl { text-decoration: underline }
+/* TextWhitespace */ .chroma .w { color: #ffffff }
+
+/* Chroma 程式碼語法高亮：暗色模式 (github-dark) */
+/* Background */ html[data-theme="dark"] .bg { color: #e6edf3; background-color: #0d1117; }
+/* PreWrapper */ html[data-theme="dark"] .chroma { color: #e6edf3; background-color: #0d1117; -webkit-text-size-adjust: none; }
+/* Error */ html[data-theme="dark"] .chroma .err { color: #f85149 }
+/* LineLink */ html[data-theme="dark"] .chroma .lnlinks { outline: none; text-decoration: none; color: inherit }
+/* LineTableTD */ html[data-theme="dark"] .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+/* LineTable */ html[data-theme="dark"] .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+/* LineHighlight */ html[data-theme="dark"] .chroma .hl { background-color: #6e7681 }
+/* LineNumbersTable */ html[data-theme="dark"] .chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #737679 }
+/* LineNumbers */ html[data-theme="dark"] .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #6e7681 }
+/* Line */ html[data-theme="dark"] .chroma .line { display: flex; }
+/* Keyword */ html[data-theme="dark"] .chroma .k { color: #ff7b72 }
+/* KeywordConstant */ html[data-theme="dark"] .chroma .kc { color: #79c0ff }
+/* KeywordDeclaration */ html[data-theme="dark"] .chroma .kd { color: #ff7b72 }
+/* KeywordNamespace */ html[data-theme="dark"] .chroma .kn { color: #ff7b72 }
+/* KeywordPseudo */ html[data-theme="dark"] .chroma .kp { color: #79c0ff }
+/* KeywordReserved */ html[data-theme="dark"] .chroma .kr { color: #ff7b72 }
+/* KeywordType */ html[data-theme="dark"] .chroma .kt { color: #ff7b72 }
+/* NameClass */ html[data-theme="dark"] .chroma .nc { color: #f0883e; font-weight: bold }
+/* NameConstant */ html[data-theme="dark"] .chroma .no { color: #79c0ff; font-weight: bold }
+/* NameDecorator */ html[data-theme="dark"] .chroma .nd { color: #d2a8ff; font-weight: bold }
+/* NameEntity */ html[data-theme="dark"] .chroma .ni { color: #ffa657 }
+/* NameException */ html[data-theme="dark"] .chroma .ne { color: #f0883e; font-weight: bold }
+/* NameLabel */ html[data-theme="dark"] .chroma .nl { color: #79c0ff; font-weight: bold }
+/* NameNamespace */ html[data-theme="dark"] .chroma .nn { color: #ff7b72 }
+/* NameProperty */ html[data-theme="dark"] .chroma .py { color: #79c0ff }
+/* NameTag */ html[data-theme="dark"] .chroma .nt { color: #7ee787 }
+/* NameVariable */ html[data-theme="dark"] .chroma .nv { color: #79c0ff }
+/* NameVariableClass */ html[data-theme="dark"] .chroma .vc { color: #79c0ff }
+/* NameVariableGlobal */ html[data-theme="dark"] .chroma .vg { color: #79c0ff }
+/* NameVariableInstance */ html[data-theme="dark"] .chroma .vi { color: #79c0ff }
+/* NameVariableMagic */ html[data-theme="dark"] .chroma .vm { color: #79c0ff }
+/* NameFunction */ html[data-theme="dark"] .chroma .nf { color: #d2a8ff; font-weight: bold }
+/* NameFunctionMagic */ html[data-theme="dark"] .chroma .fm { color: #d2a8ff; font-weight: bold }
+/* Literal */ html[data-theme="dark"] .chroma .l { color: #a5d6ff }
+/* LiteralDate */ html[data-theme="dark"] .chroma .ld { color: #79c0ff }
+/* LiteralString */ html[data-theme="dark"] .chroma .s { color: #a5d6ff }
+/* LiteralStringAffix */ html[data-theme="dark"] .chroma .sa { color: #79c0ff }
+/* LiteralStringBacktick */ html[data-theme="dark"] .chroma .sb { color: #a5d6ff }
+/* LiteralStringChar */ html[data-theme="dark"] .chroma .sc { color: #a5d6ff }
+/* LiteralStringDelimiter */ html[data-theme="dark"] .chroma .dl { color: #79c0ff }
+/* LiteralStringDoc */ html[data-theme="dark"] .chroma .sd { color: #a5d6ff }
+/* LiteralStringDouble */ html[data-theme="dark"] .chroma .s2 { color: #a5d6ff }
+/* LiteralStringEscape */ html[data-theme="dark"] .chroma .se { color: #79c0ff }
+/* LiteralStringHeredoc */ html[data-theme="dark"] .chroma .sh { color: #79c0ff }
+/* LiteralStringInterpol */ html[data-theme="dark"] .chroma .si { color: #a5d6ff }
+/* LiteralStringOther */ html[data-theme="dark"] .chroma .sx { color: #a5d6ff }
+/* LiteralStringRegex */ html[data-theme="dark"] .chroma .sr { color: #79c0ff }
+/* LiteralStringSingle */ html[data-theme="dark"] .chroma .s1 { color: #a5d6ff }
+/* LiteralStringSymbol */ html[data-theme="dark"] .chroma .ss { color: #a5d6ff }
+/* LiteralNumber */ html[data-theme="dark"] .chroma .m { color: #a5d6ff }
+/* LiteralNumberBin */ html[data-theme="dark"] .chroma .mb { color: #a5d6ff }
+/* LiteralNumberFloat */ html[data-theme="dark"] .chroma .mf { color: #a5d6ff }
+/* LiteralNumberHex */ html[data-theme="dark"] .chroma .mh { color: #a5d6ff }
+/* LiteralNumberInteger */ html[data-theme="dark"] .chroma .mi { color: #a5d6ff }
+/* LiteralNumberIntegerLong */ html[data-theme="dark"] .chroma .il { color: #a5d6ff }
+/* LiteralNumberOct */ html[data-theme="dark"] .chroma .mo { color: #a5d6ff }
+/* Operator */ html[data-theme="dark"] .chroma .o { color: #ff7b72; font-weight: bold }
+/* OperatorWord */ html[data-theme="dark"] .chroma .ow { color: #ff7b72; font-weight: bold }
+/* OperatorReserved */ html[data-theme="dark"] .chroma .or { color: #ff7b72; font-weight: bold }
+/* Comment */ html[data-theme="dark"] .chroma .c { color: #8b949e; font-style: italic }
+/* CommentHashbang */ html[data-theme="dark"] .chroma .ch { color: #8b949e; font-style: italic }
+/* CommentMultiline */ html[data-theme="dark"] .chroma .cm { color: #8b949e; font-style: italic }
+/* CommentSingle */ html[data-theme="dark"] .chroma .c1 { color: #8b949e; font-style: italic }
+/* CommentSpecial */ html[data-theme="dark"] .chroma .cs { color: #8b949e; font-weight: bold; font-style: italic }
+/* CommentPreproc */ html[data-theme="dark"] .chroma .cp { color: #8b949e; font-weight: bold; font-style: italic }
+/* CommentPreprocFile */ html[data-theme="dark"] .chroma .cpf { color: #8b949e; font-weight: bold; font-style: italic }
+/* GenericDeleted */ html[data-theme="dark"] .chroma .gd { color: #ffa198; background-color: #490202 }
+/* GenericEmph */ html[data-theme="dark"] .chroma .ge { font-style: italic }
+/* GenericError */ html[data-theme="dark"] .chroma .gr { color: #ffa198 }
+/* GenericHeading */ html[data-theme="dark"] .chroma .gh { color: #79c0ff; font-weight: bold }
+/* GenericInserted */ html[data-theme="dark"] .chroma .gi { color: #56d364; background-color: #0f5323 }
+/* GenericOutput */ html[data-theme="dark"] .chroma .go { color: #8b949e }
+/* GenericPrompt */ html[data-theme="dark"] .chroma .gp { color: #8b949e }
+/* GenericStrong */ html[data-theme="dark"] .chroma .gs { font-weight: bold }
+/* GenericSubheading */ html[data-theme="dark"] .chroma .gu { color: #79c0ff }
+/* GenericTraceback */ html[data-theme="dark"] .chroma .gt { color: #ff7b72 }
+/* GenericUnderline */ html[data-theme="dark"] .chroma .gl { text-decoration: underline }
+/* TextWhitespace */ html[data-theme="dark"] .chroma .w { color: #6e7681 }
+  </style>
+  <style>
+/* 專案專屬 md2html 樣式設定（.md2html.css）
+ * 1. 本專案底下所有 .md 轉檔時都會自動套用此樣式，不影響其他專案。
+ * 2. 推薦直接執行 "md2html studio" 用網頁互動調整，滿意後一鍵寫入此檔！
+ * 3. 您也可以在下方直接覆寫任何 CSS 變數或標準 CSS 規則。
+ */
+
+/* md2html:studio:start */
+/* 此區塊由 md2html studio 自動管理；您可在結束標記下方自由手寫額外 CSS，不會被覆蓋。 */
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-size-base: 24px;
+  --font-weight-body: 400;
+  --letter-spacing: 0.02em;
+  --line-height: 1.8;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+  --list-marker-size: 1em;
+  --list-style-type: disc;
+  --max-width: 860px;
+  --paragraph-spacing: 1rem;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-border-left-width: 4px;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-top: 0px solid transparent;
+  --quote-font-style: normal;
+  --quote-mark-content: none;
+  --quote-padding-x: 1.25rem;
+  --quote-padding-y: 0.75rem;
+  --quote-radius: 6px;
+  --quote-shadow: none;
+  --quote-style: classic;
+  --size-h1: 2rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.25rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+}
+
+:root:not([data-theme="dark"]) {
+  --color-bg: #ffffff;
+  --color-border: #e5e7eb;
+  --color-h1: #0f172a;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+  --color-link: #2563eb;
+  --color-muted: #6b7280;
+  --color-table-header-bg: #f1f5f9;
+  --color-text: #1f2937;
+  --list-marker-color: currentColor;
+  --quote-bg: #f8fafc;
+  --quote-border-color: #3bf75a;
+  --quote-text: #1f2937;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-border: #334155;
+  --color-h1: #f8fafc;
+  --color-h2: #7dd3fc;
+  --color-h3: #93c5fd;
+  --color-h4: #cbd5e1;
+  --color-h5: #94a3b8;
+  --color-h6: #64748b;
+  --color-link: #60a5fa;
+  --color-muted: #94a3b8;
+  --color-table-header-bg: #1e293b;
+  --color-text: #e2e8f0;
+  --list-marker-color: currentColor;
+  --quote-bg: #1e293b;
+  --quote-border-color: #38bdf8;
+  --quote-text: #e2e8f0;
+}
+/* md2html:studio:end */
+  </style>
+</head>
+<body>
+  <header class="md-toolbar" role="banner">
+    <div class="md-toolbar-left">
+      <button type="button" id="md-menu-btn" class="md-btn" aria-label="開啟標題目錄" aria-controls="md-drawer" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>目錄</span>
+      </button>
+      <a href="#top" id="md-top-link" class="md-toolbar-title" title="《晨興聖言》Markdown 擷取腳本說明">《晨興聖言》Markdown 擷取腳本說明</a>
+    </div>
+    <div class="md-toolbar-right">
+      <div class="md-font-group" role="group" aria-label="字體大小調整">
+        <button type="button" id="md-font-dec" class="md-btn" aria-label="縮小字體" title="縮小字體">A−</button>
+        <button type="button" id="md-font-reset" class="md-btn md-font-reset" aria-label="重設為預設字體大小" title="點擊還原 100% 預設大小">100%</button>
+        <button type="button" id="md-font-inc" class="md-btn" aria-label="放大字體" title="放大字體">A+</button>
+      </div>
+      <button type="button" id="md-theme-toggle" class="md-btn" aria-label="切換明暗模式" title="切換明／暗模式">🌙</button>
+    </div>
+  </header>
+
+  <div id="md-drawer-backdrop" class="md-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="md-drawer" class="md-drawer" aria-label="文章標題目錄" aria-hidden="true">
+    <div class="md-drawer-header">
+      <span class="md-drawer-heading">文章目錄</span>
+      <button type="button" id="md-drawer-close" class="md-btn" aria-label="關閉目錄">✕</button>
+    </div>
+    <nav class="md-toc-nav">
+      <ul class="md-toc-list">
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="#markdown-" data-target-id="markdown-">《晨興聖言》Markdown 擷取腳本說明</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#heading" data-target-id="heading">快速開始</a>
+        </li>
+        <li class="md-toc-item md-toc-level-2">
+          <a class="md-toc-link" href="#-cli-options" data-target-id="-cli-options">命令列參數 (CLI Options)</a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="top" class="md-content">
+<h1 id="markdown-">《晨興聖言》Markdown 擷取腳本說明</h1>
+<p>本工具遵循 <a href="../%E5%B0%88%E6%A1%88%E8%A6%8F%E6%A0%BC.md"><code>專案規格.md</code></a>（SRS 3.0）設計，以零第三方套件依賴的 Python 3 標準庫，從淡水會所來源網站擷取最新一週的晨興聖言，依 <code>&lt;特會名稱&gt;/&lt;第X週&gt;/</code> 結構輸出 8 個獨立 Markdown 檔案並自動進行品質驗證。</p>
+<hr>
+<h2 id="heading">快速開始</h2>
+<p>在專案根目錄（<code>morning-revival/</code>）下執行：</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="c1"># macOS / Linux</span>
+</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Windows</span>
+</span></span><span class="line"><span class="cl">py scripts/fetch_mr.py
+</span></span></code></pre><p>執行後會自動建立：</p>
+<ul>
+<li><code>&lt;特會名稱&gt;/series.json</code></li>
+<li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/經文匯總.md</code></li>
+<li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/綱目.md</code></li>
+<li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/週一.md</code> ～ <code>週六.md</code></li>
+</ul>
+<hr>
+<h2 id="-cli-options">命令列參數 (CLI Options)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">參數</th>
+<th style="text-align:left">預設值</th>
+<th style="text-align:left">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><em>(無參數)</em></td>
+<td style="text-align:left">淡水會所晨興網址</td>
+<td style="text-align:left">抓取最新週次、輸出 8 個 <code>.md</code> 檔案並執行品管驗證</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--dry-run</code></td>
+<td style="text-align:left"><code>False</code></td>
+<td style="text-align:left">僅抓取與解析並顯示統計摘要，不寫入檔案</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--verify-only</code></td>
+<td style="text-align:left"><code>False</code></td>
+<td style="text-align:left">僅驗證現有特會與週次目錄下所有 <code>.md</code> 檔案品質</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--series &lt;NAME&gt;</code></td>
+<td style="text-align:left">自動擷取特會主題</td>
+<td style="text-align:left">手動覆寫特會資料夾名稱</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--input-file &lt;PATH&gt;</code></td>
+<td style="text-align:left"><code>None</code></td>
+<td style="text-align:left">從本地 HTML 快取檔離線解析（測試／除錯用）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--url &lt;URL&gt;</code></td>
+<td style="text-align:left">官方預設網址</td>
+<td style="text-align:left">指定其他來源網址</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--root-dir &lt;DIR&gt;</code></td>
+<td style="text-align:left">專案根目錄</td>
+<td style="text-align:left">指定輸出根目錄</td>
+</tr>
+</tbody>
+</table>
+
+  </main>
+  <script>
+    (function () {
+      var SCALES = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+      var DEFAULT_IDX = 1;
+      var root = document.documentElement;
+
+      var menuBtn = document.getElementById("md-menu-btn");
+      var drawer = document.getElementById("md-drawer");
+      var backdrop = document.getElementById("md-drawer-backdrop");
+      var closeBtn = document.getElementById("md-drawer-close");
+      var topLink = document.getElementById("md-top-link");
+
+      var decBtn = document.getElementById("md-font-dec");
+      var resetBtn = document.getElementById("md-font-reset");
+      var incBtn = document.getElementById("md-font-inc");
+      var themeBtn = document.getElementById("md-theme-toggle");
+
+      function readStorage(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function writeStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      
+      function setDrawerOpen(open) {
+        drawer.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+        backdrop.setAttribute("aria-hidden", open ? "false" : "true");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      menuBtn.addEventListener("click", function () {
+        setDrawerOpen(!drawer.classList.contains("is-open"));
+      });
+      closeBtn.addEventListener("click", function () { setDrawerOpen(false); });
+      backdrop.addEventListener("click", function () { setDrawerOpen(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".md-toc-link"));
+      tocLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      });
+
+      if (topLink) {
+        topLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      
+      if ("IntersectionObserver" in window && tocLinks.length > 0) {
+        var linkById = {};
+        var headings = [];
+        tocLinks.forEach(function (link) {
+          var id = link.getAttribute("data-target-id");
+          var el = document.getElementById(id);
+          if (el) {
+            linkById[id] = link;
+            headings.push(el);
+          }
+        });
+        var activeId = null;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activeId = entry.target.id;
+              tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
+              if (linkById[activeId]) {
+                linkById[activeId].classList.add("is-active");
+              }
+            }
+          });
+        }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      
+      var currentIdx = DEFAULT_IDX;
+      var savedScale = parseFloat(readStorage("md2html:fontScale"));
+      if (!isNaN(savedScale)) {
+        var foundIdx = SCALES.indexOf(savedScale);
+        if (foundIdx !== -1) currentIdx = foundIdx;
+      }
+
+      function applyScale(idx, persist) {
+        currentIdx = Math.max(0, Math.min(SCALES.length - 1, idx));
+        var scale = SCALES[currentIdx];
+        root.style.setProperty("--font-scale", String(scale));
+        resetBtn.textContent = Math.round(scale * 100) + "%";
+        decBtn.disabled = currentIdx === 0;
+        incBtn.disabled = currentIdx === SCALES.length - 1;
+        if (persist) {
+          writeStorage("md2html:fontScale", String(scale));
+        }
+      }
+
+      decBtn.addEventListener("click", function () { applyScale(currentIdx - 1, true); });
+      incBtn.addEventListener("click", function () { applyScale(currentIdx + 1, true); });
+      resetBtn.addEventListener("click", function () { applyScale(DEFAULT_IDX, true); });
+      applyScale(currentIdx, false);
+
+      
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+        themeBtn.setAttribute("aria-label", next === "dark" ? "切換為亮色模式" : "切換為暗色模式");
+        themeBtn.setAttribute("title", next === "dark" ? "切換為亮色模式" : "切換為暗色模式");
+        if (persist) {
+          writeStorage("md2html:theme", next);
+        }
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var now = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(now === "dark" ? "light" : "dark", true);
+      });
+      applyTheme(root.getAttribute("data-theme") || "light", false);
+    })();
+  </script>
+</body>
+</html>
