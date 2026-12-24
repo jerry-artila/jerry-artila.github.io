@@ -571,10 +571,17 @@ def render_outline_md(data: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def _strip_outer_quotes(text: str) -> str:
+    """移除經文最外層包裹的『』或「」引號"""
+    s = text.strip()
+    if (s.startswith("『") and s.endswith("』")) or (s.startswith("「") and s.endswith("」")):
+        return s[1:-1].strip()
+    return s
+
+
 def render_daily_md(data: dict, day_name: str) -> str:
-    """生成『週一.md』～『週六.md』（完整保留原文出處與參讀書目）"""
-    title = f"{data['week_str']} {day_name}：{data['main_title']}"
-    lines = _render_meta_header(title, data)
+    """生成『週一.md』～『週六.md』（精簡篇題 H2、每日標題帶星期、經文去外層引號、完整保留原文出處與參讀書目）"""
+    lines = [f"## {data['main_title']}", ""]
 
     d_info = data["daily"].get(day_name, {})
     verses = d_info.get("verses", [])
@@ -583,11 +590,11 @@ def render_daily_md(data: dict, day_name: str) -> str:
     references = d_info.get("references", [])
 
     # 晨興餧養
-    lines.append("## 晨興餧養")
+    lines.append(f"## {day_name} 晨興餧養")
     lines.append("")
     if verses:
         for i, v in enumerate(verses):
-            lines.append(f"> **{v['ref']}**　{v['text']}")
+            lines.append(f"> **{v['ref']}**　{_strip_outer_quotes(v['text'])}")
             if i < len(verses) - 1:
                 lines.append(">")
         lines.append("")
@@ -597,7 +604,7 @@ def render_daily_md(data: dict, day_name: str) -> str:
         lines.append("")
 
     # 信息選讀
-    lines.append("## 信息選讀")
+    lines.append(f"## {day_name} 信息選讀")
     lines.append("")
     for p in reading_paras:
         lines.append(p)
@@ -726,16 +733,19 @@ def validate_week_directory(week_dir: Path, label: str) -> tuple:
 
         # 每日檔案內容完整性檢查
         if fname in [f"{d}.md" for d in DAYS]:
-            if "## 晨興餧養" not in content or "## 信息選讀" not in content:
-                print(f"    ❌ [{label}/{fname}] 缺少『## 晨興餧養』或『## 信息選讀』區塊")
+            day_label = fname[:-3]
+            h_nourish = f"## {day_label} 晨興餧養"
+            h_reading = f"## {day_label} 信息選讀"
+            if h_nourish not in content or h_reading not in content:
+                print(f"    ❌ [{label}/{fname}] 缺少『{h_nourish}』或『{h_reading}』區塊")
                 passed = False
             else:
-                nourish_part = content.split("## 晨興餧養", 1)[1].split("## 信息選讀", 1)[0].strip()
-                reading_part = content.split("## 信息選讀", 1)[1].strip()
+                nourish_part = content.split(h_nourish, 1)[1].split(h_reading, 1)[0].strip()
+                reading_part = content.split(h_reading, 1)[1].strip()
                 if not nourish_part:
-                    warnings.append(f"[{label}/{fname}] 『晨興餧養』內容為空（可能來源網站漏填）")
+                    warnings.append(f"[{label}/{fname}] 『{day_label} 晨興餧養』內容為空（可能來源網站漏填）")
                 if not reading_part:
-                    warnings.append(f"[{label}/{fname}] 『信息選讀』內容為空（可能來源網站漏填）")
+                    warnings.append(f"[{label}/{fname}] 『{day_label} 信息選讀』內容為空（可能來源網站漏填）")
 
     return passed, warnings
 
