@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足</title>
+  <title>第一週 本週讀經</title>
   <script>
     (function () {
       var scales = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
@@ -700,14 +700,14 @@ img {
   --max-width: 860px;
   --paragraph-spacing: 1rem;
   --quote-border-bottom: 0px solid transparent;
-  --quote-border-left-width: 4px;
+  --quote-border-left-width: 5px;
   --quote-border-right: 0px solid transparent;
   --quote-border-top: 0px solid transparent;
-  --quote-font-style: normal;
+  --quote-font-style: italic;
   --quote-mark-content: none;
   --quote-padding-x: 1.25rem;
   --quote-padding-y: 0.75rem;
-  --quote-radius: 6px;
+  --quote-radius: 15px;
   --quote-shadow: none;
   --quote-style: classic;
   --size-h1: 1.5rem;
@@ -733,7 +733,7 @@ img {
   --color-text: #1f2937;
   --list-marker-color: currentColor;
   --quote-bg: #f8fafc;
-  --quote-border-color: #3bf75a;
+  --quote-border-color: #27d01b;
   --quote-text: #1f2937;
 }
 
@@ -756,6 +756,76 @@ html[data-theme="dark"] {
   --quote-text: #e2e8f0;
 }
 /* md2html:studio:end */
+
+/* 標題連結引導點擊提示（如 經文匯總.md 的 週一～週六 標題） */
+.md-content h2 > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--color-h2);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.md-content h2 > a::after {
+  content: "→";
+  font-size: 0.85em;
+  color: var(--color-link);
+  opacity: 0.75;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.md-content h2 > a:hover {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.md-content h2 > a:hover::after {
+  opacity: 1;
+  transform: translateX(0.2em);
+}
+
+/* 平滑捲動與右下角浮動「回到頂部」按鈕 */
+html {
+  scroll-behavior: smooth;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9999px;
+  background: var(--color-bg);
+  color: var(--color-h2);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.88;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-top:hover {
+  opacity: 1;
+  color: var(--color-link);
+  border-color: var(--color-link);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+@media print {
+  .back-to-top {
+    display: none;
+  }
+}
   </style>
 </head>
 <body>
@@ -765,7 +835,7 @@ html[data-theme="dark"] {
         <span aria-hidden="true">☰</span>
         <span>目錄</span>
       </button>
-      <a href="#top" id="md-top-link" class="md-toolbar-title" title="第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足">第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足</a>
+      <a href="#top" id="md-top-link" class="md-toolbar-title" title="第一週 本週讀經">第一週 本週讀經</a>
     </div>
     <div class="md-toolbar-right">
       <div class="md-font-group" role="group" aria-label="字體大小調整">
@@ -786,64 +856,63 @@ html[data-theme="dark"] {
     <nav class="md-toc-nav">
       <ul class="md-toc-list">
         <li class="md-toc-item md-toc-level-1">
-          <a class="md-toc-link" href="#-" data-target-id="-">第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足</a>
+          <a class="md-toc-link" href="#-" data-target-id="-">第一週 本週讀經</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading" data-target-id="heading">週一</a>
+          <a class="md-toc-link" href="#-117" data-target-id="-117">雅歌 第一章（1～17節）</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">週二</a>
+          <a class="md-toc-link" href="#-17" data-target-id="-17">雅歌 第二章（1～7節）</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading-2" data-target-id="heading-2">週三</a>
+          <a class="md-toc-link" href="#-2123" data-target-id="-2123">約翰福音 第十四章（21、23節）</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading-3" data-target-id="heading-3">週四</a>
-        </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading-4" data-target-id="heading-4">週五</a>
-        </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading-5" data-target-id="heading-5">週六</a>
+          <a class="md-toc-link" href="#-1517" data-target-id="-1517">約翰福音 第二十一章（15～17節）</a>
         </li>
       </ul>
     </nav>
   </aside>
 
   <main id="top" class="md-content">
-<h1 id="-">第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足</h1>
+<h1 id="-">第一週 本週讀經</h1>
+<p>主題：<code>雅歌的第一階段—受吸引追求基督以得滿足</code></p>
+<p>讀經：歌一1～二7，約十四21、23，二一15～17</p>
 <hr>
-<h2 id="heading">週一</h2>
-<blockquote>
-<p><strong>歌一1</strong>　歌中的歌，就是所羅門的歌。</p>
-<p><strong>傳一14</strong>　我見日光之下所作的一切工，看哪，都是虛空，都是捕風。</p>
-<p><strong>傳三11</strong>　神造萬物，各按其時成為美好，又將永遠安置在世人心裏。…</p>
-</blockquote>
-<h2 id="heading-1">週二</h2>
-<blockquote>
-<p><strong>約壹三9</strong>　凡從神生的，就不犯罪，因為神的種子住在他裏面；他也不能犯罪，因為他是從神生的。</p>
-<p><strong>約十四23</strong>　…人若愛我，就必遵守我的話，我父也必愛他，並且我們要到他那裏去，同他安排住處。</p>
-</blockquote>
-<h2 id="heading-2">週三</h2>
-<blockquote>
-<p><strong>歌一4</strong>　願你吸引我，我們就快跑跟隨你…。</p>
-<p><strong>耶三一3</strong>　耶和華從遠方向我顯現，說，我以永遠的愛愛了你，因此我以慈愛吸引了你。</p>
-</blockquote>
-<h2 id="heading-3">週四</h2>
-<blockquote>
-<p><strong>歌一2</strong>　願他用口與我親嘴！因你的愛情比酒更美。</p>
-<p><strong>詩二12</strong>　當以嘴親子，…凡投奔於祂的，都是有福的。</p>
-</blockquote>
-<h2 id="heading-4">週五</h2>
-<blockquote>
-<p><strong>歌一4</strong>　…王帶我進了他的內室…。</p>
-<p><strong>提後四22</strong>　願主與你的靈同在。願恩典與你們同在。</p>
-<p><strong>弗二22</strong>　你們也…同被建造，成為神在靈裏的居所。</p>
-</blockquote>
-<h2 id="heading-5">週六</h2>
-<blockquote>
-<p><strong>歌一10～11</strong>　你的兩腮，因髮辮的妝飾而秀美；你的頸項，因珠串而美麗。我們要為你編上金辮，鑲上銀釘。</p>
-</blockquote>
+<h2 id="-117">雅歌 第一章（1～17節）</h2>
+<p><strong>1</strong>　歌中的歌，就是所羅門的歌。</p>
+<p><strong>2</strong>　願他用口與我親嘴！因你的愛情比酒更美。</p>
+<p><strong>3</strong>　你的膏油馨香；你的名如同倒出來的香膏，所以眾童女都愛你。</p>
+<p><strong>4</strong>　願你吸引我，我們就快跑跟隨你－王帶我進了他的內室－我們必因你歡喜快樂；我們要稱讚你的愛情，勝似稱讚美酒。她們愛你是理所當然的。</p>
+<p><strong>5</strong>　耶路撒冷的眾女子阿，我雖然黑，卻是秀美，如同基達的帳棚，好像所羅門的幔子。</p>
+<p><strong>6</strong>　不要看我，因為我是黑的，因為日頭把我曬黑了。我同母的弟兄向我發怒；他們使我看守葡萄園；我自己的葡萄園，我卻沒有看守。</p>
+<p><strong>7</strong>　我心所愛的阿，求你告訴我，你在何處牧放羊羣？晌午在何處使羊羣歇臥？我何必在你眾同伴的羊羣旁邊，好像蒙著臉的人呢？</p>
+<p><strong>8</strong>　你這女子中極美麗的，你若不知道，只管出去跟隨羊羣的腳蹤，把你的山羊羔牧放在牧人帳棚的旁邊。</p>
+<p><strong>9</strong>　我的佳偶，我將你比作法老車上套的駿馬。</p>
+<p><strong>10</strong>　你的兩腮，因髮辮的妝飾而秀美；你的頸項，因珠串而美麗。</p>
+<p><strong>11</strong>　我們要為你編上金辮，鑲上銀釘。</p>
+<p><strong>12</strong>　王正坐席的時候，我的哪噠香膏發出香味。</p>
+<p><strong>13</strong>　我以我的良人為一袋沒藥，夜裏留在我的胸懷間。</p>
+<p><strong>14</strong>　我以我的良人為一束鳳仙花，在隱基底的葡萄園中。</p>
+<p><strong>15</strong>　看哪，我的佳偶，你是美麗的！你是美麗的！你的眼好像鴿子。</p>
+<p><strong>16</strong>　我的良人哪，你是美麗的，是可悅的！我們的牀榻是翠綠的，</p>
+<p><strong>17</strong>　我們房屋的棟樑是香柏木，椽子是松木。</p>
+<h2 id="-17">雅歌 第二章（1～7節）</h2>
+<p><strong>1</strong>　我是沙侖的玫瑰花，是谷中的百合花。</p>
+<p><strong>2</strong>　我的佳偶在女子中，好像百合花在荊棘中。</p>
+<p><strong>3</strong>　我的良人在男子中，如同蘋果樹在樹林中。我歡歡喜喜的坐在他的蔭下，嘗他果子的滋味覺得甘甜。</p>
+<p><strong>4</strong>　他帶我進入筵宴所，以愛為旗在我以上。</p>
+<p><strong>5</strong>　求你們用葡萄餅增補我力，用蘋果使我甦醒，因為我因愛成病。</p>
+<p><strong>6</strong>　他的左手在我頭下，他的右手將我抱住。</p>
+<p><strong>7</strong>　耶路撒冷的眾女子阿，我指著羚羊或田野的母鹿鄭重的囑咐你們，不要驚動，不要叫醒我所愛的，等她自己情願。</p>
+<h2 id="-2123">約翰福音 第十四章（21、23節）</h2>
+<p><strong>21</strong>　有了我的誡命又遵守的，這人就是愛我的；愛我的必蒙我父愛他，我也要愛他，並且要親自向他顯現。</p>
+<p><strong>23</strong>　耶穌回答說，人若愛我，就必遵守我的話，我父也必愛他，並且我們要到他那裏去，同他安排住處。</p>
+<h2 id="-1517">約翰福音 第二十一章（15～17節）</h2>
+<p><strong>15</strong>　他們喫完了早飯，耶穌對西門彼得說，約翰的兒子西門，你愛我比這些更深麼？彼得對祂說，主阿，是的，你知道我愛你。耶穌對他說，你餧養我的小羊。</p>
+<p><strong>16</strong>　耶穌第二次又對他說，約翰的兒子西門，你愛我麼？彼得對祂說，主阿，是的，你知道我愛你。耶穌對他說，你牧養我的羊。</p>
+<p><strong>17</strong>　耶穌第三次對他說，約翰的兒子西門，你愛我麼？彼得因為耶穌第三次對他說，你愛我麼？就憂愁，對耶穌說，主阿，你是無所不知的，你知道我愛你。耶穌對他說，你餧養我的羊。</p>
+<p><a href="#top" class="back-to-top" aria-label="回到頂部" title="回到頂部">↑</a></p>
 
   </main>
   <script>

@@ -856,14 +856,14 @@ img {
   --max-width: 860px;
   --paragraph-spacing: 1rem;
   --quote-border-bottom: 0px solid transparent;
-  --quote-border-left-width: 4px;
+  --quote-border-left-width: 5px;
   --quote-border-right: 0px solid transparent;
   --quote-border-top: 0px solid transparent;
-  --quote-font-style: normal;
+  --quote-font-style: italic;
   --quote-mark-content: none;
   --quote-padding-x: 1.25rem;
   --quote-padding-y: 0.75rem;
-  --quote-radius: 6px;
+  --quote-radius: 15px;
   --quote-shadow: none;
   --quote-style: classic;
   --size-h1: 1.5rem;
@@ -889,7 +889,7 @@ img {
   --color-text: #1f2937;
   --list-marker-color: currentColor;
   --quote-bg: #f8fafc;
-  --quote-border-color: #3bf75a;
+  --quote-border-color: #27d01b;
   --quote-text: #1f2937;
 }
 
@@ -912,6 +912,76 @@ html[data-theme="dark"] {
   --quote-text: #e2e8f0;
 }
 /* md2html:studio:end */
+
+/* 標題連結引導點擊提示（如 index.md 的 週一～週六 標題） */
+.md-content h2 > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--color-h2);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.md-content h2 > a::after {
+  content: "→";
+  font-size: 0.85em;
+  color: var(--color-link);
+  opacity: 0.75;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.md-content h2 > a:hover {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.md-content h2 > a:hover::after {
+  opacity: 1;
+  transform: translateX(0.2em);
+}
+
+/* 平滑捲動與右下角浮動「回到頂部」按鈕 */
+html {
+  scroll-behavior: smooth;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9999px;
+  background: var(--color-bg);
+  color: var(--color-h2);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.88;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-top:hover {
+  opacity: 1;
+  color: var(--color-link);
+  border-color: var(--color-link);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+@media print {
+  .back-to-top {
+    display: none;
+  }
+}
   </style>
 </head>
 <body>
@@ -956,7 +1026,7 @@ html[data-theme="dark"] {
 
   <main id="top" class="md-content">
 <h1 id="markdown-">《晨興聖言》Markdown 擷取腳本說明</h1>
-<p>本工具遵循 <a href="../%E5%B0%88%E6%A1%88%E8%A6%8F%E6%A0%BC.md"><code>專案規格.md</code></a>（SRS 3.0）設計，以零第三方套件依賴的 Python 3 標準庫，從淡水會所來源網站擷取最新一週的晨興聖言，依 <code>&lt;特會名稱&gt;/&lt;第X週&gt;/</code> 結構輸出 8 個獨立 Markdown 檔案並自動進行品質驗證。</p>
+<p>本工具遵循 <a href="../%E5%B0%88%E6%A1%88%E8%A6%8F%E6%A0%BC.md"><code>專案規格.md</code></a>（SRS 3.0）設計，以零第三方套件依賴的 Python 3 標準庫，從淡水會所來源網站擷取最新一週的晨興聖言，並自臺灣福音書房聖經恢復本網站自動擷取本週讀經經文，依 <code>&lt;特會名稱&gt;/&lt;第X週&gt;/</code> 結構輸出 9 個獨立 Markdown 檔案並自動進行品質驗證。</p>
 <hr>
 <h2 id="heading">快速開始</h2>
 <p>在專案根目錄（<code>morning-revival/</code>）下執行：</p>
@@ -968,7 +1038,8 @@ html[data-theme="dark"] {
 </span></span></code></pre><p>執行後會自動建立：</p>
 <ul>
 <li><code>&lt;特會名稱&gt;/series.json</code></li>
-<li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/經文匯總.md</code></li>
+<li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/index.md</code>（該週首頁／經文匯總）</li>
+<li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/本週讀經.md</code></li>
 <li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/綱目.md</code></li>
 <li><code>&lt;特會名稱&gt;/&lt;第X週&gt;/週一.md</code> ～ <code>週六.md</code></li>
 </ul>
@@ -986,7 +1057,7 @@ html[data-theme="dark"] {
 <tr>
 <td style="text-align:left"><em>(無參數)</em></td>
 <td style="text-align:left">淡水會所晨興網址</td>
-<td style="text-align:left">抓取最新週次、輸出 8 個 <code>.md</code> 檔案並執行品管驗證</td>
+<td style="text-align:left">抓取最新週次、輸出 9 個 <code>.md</code> 檔案並執行品管驗證</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>--dry-run</code></td>

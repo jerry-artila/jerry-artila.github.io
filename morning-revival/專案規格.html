@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>《晨興聖言》Markdown 系統 - 軟體需求與系統規格說明書 (SRS)</title>
+  <title>《晨興聖言》Markdown 與靜態網頁系統 - 系統規格說明書 (SRS 3.0)</title>
   <script>
     (function () {
       var scales = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
@@ -856,14 +856,14 @@ img {
   --max-width: 860px;
   --paragraph-spacing: 1rem;
   --quote-border-bottom: 0px solid transparent;
-  --quote-border-left-width: 4px;
+  --quote-border-left-width: 5px;
   --quote-border-right: 0px solid transparent;
   --quote-border-top: 0px solid transparent;
-  --quote-font-style: normal;
+  --quote-font-style: italic;
   --quote-mark-content: none;
   --quote-padding-x: 1.25rem;
   --quote-padding-y: 0.75rem;
-  --quote-radius: 6px;
+  --quote-radius: 15px;
   --quote-shadow: none;
   --quote-style: classic;
   --size-h1: 1.5rem;
@@ -889,7 +889,7 @@ img {
   --color-text: #1f2937;
   --list-marker-color: currentColor;
   --quote-bg: #f8fafc;
-  --quote-border-color: #3bf75a;
+  --quote-border-color: #27d01b;
   --quote-text: #1f2937;
 }
 
@@ -912,6 +912,76 @@ html[data-theme="dark"] {
   --quote-text: #e2e8f0;
 }
 /* md2html:studio:end */
+
+/* 標題連結引導點擊提示（如 index.md 的 週一～週六 標題） */
+.md-content h2 > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--color-h2);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.md-content h2 > a::after {
+  content: "→";
+  font-size: 0.85em;
+  color: var(--color-link);
+  opacity: 0.75;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.md-content h2 > a:hover {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.md-content h2 > a:hover::after {
+  opacity: 1;
+  transform: translateX(0.2em);
+}
+
+/* 平滑捲動與右下角浮動「回到頂部」按鈕 */
+html {
+  scroll-behavior: smooth;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9999px;
+  background: var(--color-bg);
+  color: var(--color-h2);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.88;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-top:hover {
+  opacity: 1;
+  color: var(--color-link);
+  border-color: var(--color-link);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+@media print {
+  .back-to-top {
+    display: none;
+  }
+}
   </style>
 </head>
 <body>
@@ -921,7 +991,7 @@ html[data-theme="dark"] {
         <span aria-hidden="true">☰</span>
         <span>目錄</span>
       </button>
-      <a href="#top" id="md-top-link" class="md-toolbar-title" title="《晨興聖言》Markdown 系統 - 軟體需求與系統規格說明書 (SRS)">《晨興聖言》Markdown 系統 - 軟體需求與系統規格說明書 (SRS)</a>
+      <a href="#top" id="md-top-link" class="md-toolbar-title" title="《晨興聖言》Markdown 與靜態網頁系統 - 系統規格說明書 (SRS 3.0)">《晨興聖言》Markdown 與靜態網頁系統 - 系統規格說明書 (SRS 3.0)</a>
     </div>
     <div class="md-toolbar-right">
       <div class="md-font-group" role="group" aria-label="字體大小調整">
@@ -942,141 +1012,152 @@ html[data-theme="dark"] {
     <nav class="md-toc-nav">
       <ul class="md-toc-list">
         <li class="md-toc-item md-toc-level-1">
-          <a class="md-toc-link" href="#markdown-----srs" data-target-id="markdown-----srs">《晨興聖言》Markdown 系統 - 軟體需求與系統規格說明書 (SRS)</a>
+          <a class="md-toc-link" href="#markdown-----srs-30" data-target-id="markdown-----srs-30">《晨興聖言》Markdown 與靜態網頁系統 - 系統規格說明書 (SRS 3.0)</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#-executive-summary" data-target-id="-executive-summary">一、專案概述 (Executive Summary)</a>
+          <a class="md-toc-link" href="#heading" data-target-id="heading">一、系統概述</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#heading" data-target-id="heading">核心設計原則</a>
+          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">核心設計原則</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#-directory--file-structure" data-target-id="-directory--file-structure">二、目錄與檔案架構 (Directory &amp; File Structure)</a>
+          <a class="md-toc-link" href="#heading-2" data-target-id="heading-2">二、目錄與檔案架構</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">特會與週次命名規則</a>
+          <a class="md-toc-link" href="#heading-3" data-target-id="heading-3">特會與週次命名規則</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#markdown--markdown-specifications" data-target-id="markdown--markdown-specifications">三、Markdown 文件格式規範 (Markdown Specifications)</a>
+          <a class="md-toc-link" href="#markdown-" data-target-id="markdown-">三、Markdown 文件格式規範</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#1-md" data-target-id="1-md">1. 經文匯總（<code>經文匯總.md</code>）</a>
+          <a class="md-toc-link" href="#1-indexmd" data-target-id="1-indexmd">1. 該週首頁／經文匯總（<code>index.md</code>）</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#2-md" data-target-id="2-md">2. 完整綱目（<code>綱目.md</code>）</a>
+          <a class="md-toc-link" href="#2-md" data-target-id="2-md">2. 本週讀經（<code>本週讀經.md</code>）</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#3-md--md" data-target-id="3-md--md">3. 每日信息（<code>週一.md</code> ～ <code>週六.md</code>）</a>
+          <a class="md-toc-link" href="#3-md" data-target-id="3-md">3. 完整綱目（<code>綱目.md</code>）</a>
+        </li>
+        <li class="md-toc-item md-toc-level-3">
+          <a class="md-toc-link" href="#4-md--md" data-target-id="4-md--md">4. 每日信息（<code>週一.md</code> ～ <code>週六.md</code>）</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#-pipeline--validation" data-target-id="-pipeline--validation">四、資料擷取、解析與品管驗證規範 (Pipeline &amp; Validation)</a>
+          <a class="md-toc-link" href="#-scriptsfetch-mrpy" data-target-id="-scriptsfetch-mrpy">四、自動化擷取與品管驗證 (<code>scripts/fetch_mr.py</code>)</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#1-" data-target-id="1-">1. 執行環境與技術約束</a>
+          <a class="md-toc-link" href="#1-" data-target-id="1-">1. 技術約束與容錯</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#2-html-" data-target-id="2-html-">2. HTML 結構解析與容錯規則</a>
+          <a class="md-toc-link" href="#2-" data-target-id="2-">2. 命令列用法</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#3-cli-options" data-target-id="3-cli-options">3. 命令列介面（CLI Options）</a>
-        </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#4--validation-rules" data-target-id="4--validation-rules">4. 自動品管驗證 (Validation Rules)</a>
+          <a class="md-toc-link" href="#3-" data-target-id="3-">3. 品管驗證項目</a>
         </li>
         <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#-html--phase-2-md2html--github-pages" data-target-id="-html--phase-2-md2html--github-pages">五、後續 HTML 靜態網頁整合規劃 (Phase 2: <code>md2html</code> &amp; GitHub Pages)</a>
-        </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#phase-1markdown-" data-target-id="phase-1markdown-">Phase 1（現階段）：Markdown 擷取與檔案產出管線</a>
-        </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#phase-2-md2html--github-pages-" data-target-id="phase-2-md2html--github-pages-">Phase 2（後續擴充）：整合 <code>md2html</code> 與 GitHub Pages 部署</a>
+          <a class="md-toc-link" href="#github-" data-target-id="github-">五、網頁轉換、GitHub 同步與短網址發佈流程</a>
         </li>
       </ul>
     </nav>
   </aside>
 
   <main id="top" class="md-content">
-<h1 id="markdown-----srs">《晨興聖言》Markdown 系統 - 軟體需求與系統規格說明書 (SRS)</h1>
-<p>本文件為 <strong>晨興聖言 Markdown 系統（規格 3.0）</strong> 之正式軟體需求與系統規格說明書（Software Requirement Specification）。</p>
+<h1 id="markdown-----srs-30">《晨興聖言》Markdown 與靜態網頁系統 - 系統規格說明書 (SRS 3.0)</h1>
+<p>本文件為 <strong>《晨興聖言》自動化擷取與網頁發佈系統（規格 3.0）</strong> 之正式系統規格說明書，涵蓋資料擷取、Markdown 格式規範、恢復本讀經整合、品管驗證、<code>md2html</code> 轉檔與 GitHub Pages 發佈流程。</p>
 <hr>
-<h2 id="-executive-summary">一、專案概述 (Executive Summary)</h2>
-<p>本專案旨在將 <a href="https://churchintamsui.wixsite.com/index/morning-revival">淡水會所晨興聖言</a> 之每週屬靈內容，透過自動化腳本忠實擷取並轉換為結構化、語意清晰的 <strong>Markdown (<code>.md</code>)</strong> 文件，作為整個專案的單一真相來源（Single Source of Truth）。</p>
-<h3 id="heading">核心設計原則</h3>
+<h2 id="heading">一、系統概述</h2>
+<p>本專案將 <a href="https://churchintamsui.wixsite.com/index/morning-revival">淡水會所晨興聖言</a> 每週屬靈內容與 <a href="https://line.twgbr.org/recoveryversion/bible/">臺灣福音書房新舊約聖經恢復本</a> 讀經經文，透過自動化腳本轉換為結構化 <strong>Markdown (<code>.md</code>)</strong>（單一真相來源），再以 <code>md2html</code> 套用專案樣式表 <code>.md2html.css</code> 轉為手機友善靜態 HTML 網頁，同步部署至 GitHub Pages 並產生分享短網址。</p>
+<h3 id="heading-1">核心設計原則</h3>
 <ol>
-<li><strong>忠實呈現原文</strong>：完整保留綱目的所有層級（1～5 層）、每日信息段落尾端之書籍出處引文，以及文末之「參讀」書目，不做內容刪減。</li>
-<li><strong>特會與週次分層歸檔</strong>：每個特會／訓練獨立建立一個資料夾於專案根目錄，每一週置於其下的專屬週次子資料夾，歷史資料完整留存、互不覆蓋。</li>
-<li><strong>Markdown-First 與 <code>md2html</code> 無縫銜接</strong>：所有 <code>.md</code> 文件採用語意化標題層級（<code>H1</code>～<code>H3</code>）、引用區塊（Blockquote）與標準巢狀清單，兼具純文字閱讀性，並為第二階段整合 <code>md2html</code> 轉換為響應式 HTML 網頁並部署至 GitHub Pages 做好結構準備。</li>
+<li><strong>忠實呈現原文</strong>：完整保留綱目 1～5 層結構、每日信息段落尾端書籍出處引文與文末「參讀」書目，不刪改原文用字與異體字（保留 <code>裏</code>、<code>爲</code>、<code>纔</code>、<code>彀</code>、<code>豫</code>、<code>喫</code>、<code>啓</code> 等）。</li>
+<li><strong>特會與週次分層歸檔</strong>：每個特會／訓練獨立建立根目錄子資料夾，每一週獨立歸檔於其下週次資料夾，歷史資料完整留存、互不覆蓋。</li>
+<li><strong>Markdown 與呈現分離</strong>：<code>.md</code> 專注語意與閱讀結構，排版樣式（字級、配色、標題連結箭頭提示、浮動回頂部按鈕）統一由 <code>.md2html.css</code> 與 <code>md2html</code> 控制。</li>
 </ol>
 <hr>
-<h2 id="-directory--file-structure">二、目錄與檔案架構 (Directory &amp; File Structure)</h2>
+<h2 id="heading-2">二、目錄與檔案架構</h2>
 <pre class="chroma"><code><span class="line"><span class="cl">morning-revival/
-</span></span><span class="line"><span class="cl">├── 專案規格.md                     # 本文件：系統需求與規格說明書 (SRS 3.0)
-</span></span><span class="line"><span class="cl">├── .gitignore                      # Git 忽略規則（視需要排除暫存檔）
-</span></span><span class="line"><span class="cl">├── .md2html.css                    # (Phase 2) md2html 專案級共用網頁樣式表
-</span></span><span class="line"><span class="cl">├── scripts/                        # 自動化擷取、轉換與驗證工具
-</span></span><span class="line"><span class="cl">│   ├── fetch_mr.py                 # 一鍵擷取、解析、輸出 Markdown 與品管驗證主腳本
-</span></span><span class="line"><span class="cl">│   └── README.md                   # 腳本操作與 CLI 使用說明
-</span></span><span class="line"><span class="cl">└── &lt;特會名稱&gt;/                      # 每個特會／訓練獨立資料夾（直接置於專案根目錄）
-</span></span><span class="line"><span class="cl">    │                               # 例如：雅歌中所描繪的得勝生活/
-</span></span><span class="line"><span class="cl">    ├── series.json                 # 特會詮釋資料（特會全名、主題、建立順序）
-</span></span><span class="line"><span class="cl">    └── &lt;第X週&gt;/                     # 每一週獨立子資料夾（例如：第一週/、第二週/）
-</span></span><span class="line"><span class="cl">        ├── 經文匯總.md              # 該週週一至週六晨興經文彙總
-</span></span><span class="line"><span class="cl">        ├── 綱目.md                  # 該週完整綱目（保留 1～5 層全部層級）
-</span></span><span class="line"><span class="cl">        ├── 週一.md                  # 週一晨興餧養與信息選讀
-</span></span><span class="line"><span class="cl">        ├── 週二.md                  # 週二晨興餧養與信息選讀
-</span></span><span class="line"><span class="cl">        ├── 週三.md                  # 週三晨興餧養與信息選讀
-</span></span><span class="line"><span class="cl">        ├── 週四.md                  # 週四晨興餧養與信息選讀
-</span></span><span class="line"><span class="cl">        ├── 週五.md                  # 週五晨興餧養與信息選讀
-</span></span><span class="line"><span class="cl">        └── 週六.md                  # 週六晨興餧養與信息選讀
-</span></span></code></pre><h3 id="heading-1">特會與週次命名規則</h3>
+</span></span><span class="line"><span class="cl">├── 專案規格.md                                # 本文件：系統規格說明書 (SRS 3.0)
+</span></span><span class="line"><span class="cl">├── 專案規格.html                              # 本文件之網頁版
+</span></span><span class="line"><span class="cl">├── .gitignore                                 # Git 忽略規則
+</span></span><span class="line"><span class="cl">├── .md2html.css                               # md2html 專案級樣式表（Studio 樣式＋自訂互動樣式）
+</span></span><span class="line"><span class="cl">├── .agents/
+</span></span><span class="line"><span class="cl">│   └── skills/
+</span></span><span class="line"><span class="cl">│       └── 更新晨興聖言網頁/
+</span></span><span class="line"><span class="cl">│           └── SKILL.md                       # 一鍵更新、轉檔、GitHub 同步與短網址發佈技能
+</span></span><span class="line"><span class="cl">├── scripts/
+</span></span><span class="line"><span class="cl">│   ├── fetch_mr.py                            # 擷取、解析、輸出 9 個 .md 與品管驗證主腳本
+</span></span><span class="line"><span class="cl">│   ├── README.md                              # 腳本 CLI 使用說明
+</span></span><span class="line"><span class="cl">│   └── README.html
+</span></span><span class="line"><span class="cl">└── &lt;特會名稱&gt;/                                # 每個特會／訓練獨立資料夾（如：雅歌中所描繪的得勝生活/）
+</span></span><span class="line"><span class="cl">    ├── series.json                            # 特會詮釋資料（title, training, order）
+</span></span><span class="line"><span class="cl">    └── &lt;第X週&gt;/                               # 每一週獨立子資料夾（如：第一週/）
+</span></span><span class="line"><span class="cl">        ├── index.md / index.html              # 該週首頁（週一～週六晨興經文匯總＋本週讀經與每日連結）
+</span></span><span class="line"><span class="cl">        ├── 本週讀經.md / 本週讀經.html         # 依讀經範圍自恢復本聖經擷取之完整純經文
+</span></span><span class="line"><span class="cl">        ├── 綱目.md / 綱目.html                 # 該週完整 1～5 層綱目
+</span></span><span class="line"><span class="cl">        ├── 週一.md / 週一.html                 # 週一晨興餧養與信息選讀
+</span></span><span class="line"><span class="cl">        ├── 週二.md / 週二.html
+</span></span><span class="line"><span class="cl">        ├── 週三.md / 週三.html
+</span></span><span class="line"><span class="cl">        ├── 週四.md / 週四.html
+</span></span><span class="line"><span class="cl">        ├── 週五.md / 週五.html
+</span></span><span class="line"><span class="cl">        └── 週六.md / 週六.html
+</span></span></code></pre><h3 id="heading-3">特會與週次命名規則</h3>
 <ol>
-<li><strong>特會資料夾名稱（<code>&lt;特會名稱&gt;</code>）</strong>：
-<ul>
-<li>自動擷取來源網頁之特會／訓練標題（例如：<code>二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』</code>）。</li>
-<li>優先擷取書名號 <code>『...』</code>（或 <code>「...」</code>）內之主題名稱，並去除標點符號與空白作為資料夾名稱（例如：<code>雅歌中所描繪的得勝生活</code>、<code>亞伯拉罕以撒雅各的神</code>），確保同特會各週歸檔穩定，不受前綴年份或標點微調影響。</li>
-<li>支援透過 CLI 參數 <code>--series &lt;名稱&gt;</code> 手動指定特會資料夾名稱。</li>
-</ul>
-</li>
-<li><strong>特會詮釋資料（<code>&lt;特會名稱&gt;/series.json</code>）</strong>：
-<ul>
-<li>記錄完整特會資訊，供後續建立總覽目錄或批次轉檔使用：
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;雅歌中所描繪的得勝生活&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&#34;training&#34;</span><span class="p">:</span> <span class="s2">&#34;二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&#34;order&#34;</span><span class="p">:</span> <span class="mi">1</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></li>
-</ul>
-</li>
-<li><strong>週次子資料夾名稱（<code>&lt;第X週&gt;</code>）</strong>：
-<ul>
-<li>依來源網頁之中文週次自動命名，如 <code>第一週</code>、<code>第二週</code>、<code>第三週</code>…。</li>
-</ul>
-</li>
+<li><strong>特會資料夾名稱（<code>&lt;特會名稱&gt;</code>）</strong>：自動擷取來源特會標題中 <code>『...』</code>（或 <code>「...」</code>）內之主題並去除標點與空白（如 <code>雅歌中所描繪的得勝生活</code>）；亦支援 CLI 參數 <code>--series &lt;名稱&gt;</code> 手動指定。</li>
+<li><strong>特會詮釋資料（<code>series.json</code>）</strong>：記錄 <code>title</code>、<code>training</code> 與遞增 <code>order</code>。</li>
+<li><strong>週次資料夾名稱（<code>&lt;第X週&gt;</code>）</strong>：依來源中文週次自動命名（如 <code>第一週</code>、<code>第二週</code>）。</li>
 </ol>
 <hr>
-<h2 id="markdown--markdown-specifications">三、Markdown 文件格式規範 (Markdown Specifications)</h2>
-<p>所有產出之 <code>.md</code> 檔案統一採用 <strong>UTF-8 編碼</strong> 與 <strong>GFM（GitHub Flavored Markdown）</strong> 語法，並確保標題層級符合 <code>md2html</code> 側邊欄目錄（<code>H1</code>～<code>H3</code>）自動解析需求。</p>
-<h3 id="1-md">1. 經文匯總（<code>經文匯總.md</code>）</h3>
-<p>彙整該週週一至週六之晨興餧養經文，採精簡 <code># &lt;第X週&gt; 經文匯總：&lt;篇題&gt;</code>（<code>H1</code>）搭配水平分隔線 <code>---</code>（不重複列出特會與讀經 metadata），經文移除最外層 <code>『』</code> 引號，供全週綜覽與禱讀使用。</p>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 經文匯總：雅歌的第一階段—受吸引追求基督以得滿足
+<h2 id="markdown-">三、Markdown 文件格式規範</h2>
+<p>所有 <code>.md</code> 檔案統一採 <strong>UTF-8</strong> 與 <strong>GFM</strong> 語法，標題層級配合 <code>md2html</code> 漢堡選單（僅收錄 <code>H1</code>～<code>H3</code>），並於<strong>全週 9 個檔案文末統一附上右下角浮動「回到頂部（<code>↑</code>）」按鈕</strong>（<code>&lt;a href=&quot;#top&quot; class=&quot;back-to-top&quot; aria-label=&quot;回到頂部&quot; title=&quot;回到頂部&quot;&gt;↑&lt;/a&gt;</code>）。</p>
+<h3 id="1-indexmd">1. 該週首頁／經文匯總（<code>index.md</code>）</h3>
+<ul>
+<li>檔頭採 <code># &lt;第X週&gt; 經文匯總</code>（<code>H1</code>）搭配 <code>主題：`&lt;篇題&gt;`</code>、<code>讀經：[&lt;範圍&gt;](本週讀經.html)</code>（一般段落，不進入漢堡選單 TOC）與 <code>---</code>。</li>
+<li>每日標題指向對應 <code>.html</code>（<code>## [週一](週一.html)</code> ～ <code>## [週六](週六.html)</code>），由 <code>.md2html.css</code> 自動於右側補上柔和的 <code>→</code> 提示引導點擊；經文移除最外層 <code>『』</code> 引號。</li>
+</ul>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 經文匯總
 </span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">主題：<span class="sb">`雅歌的第一階段—受吸引追求基督以得滿足`</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">讀經：[<span class="nt">歌一1～二7，約十四21、23，二一15～17</span>](<span class="na">本週讀經.html</span>)
+</span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">---
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">## 週一
+</span></span><span class="line"><span class="cl"><span class="gu">## [週一](週一.html)
 </span></span></span><span class="line"><span class="cl"><span class="k">
 </span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**歌一1**　歌中的歌，就是所羅門的歌。
 </span></span></span><span class="line"><span class="cl"><span class="k">&gt;
 </span></span></span><span class="line"><span class="cl"><span class="ge">&gt; **傳一14**　我見日光之下所作的一切工，看哪，都是虛空，都是捕風。
 </span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">## 週二
-</span></span></span><span class="line"><span class="cl"><span class="k">
-</span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**約壹三9**　凡從神生的，就不犯罪，因為神的種子住在他裏面；他也不能犯罪，因為他是從神生的。
-</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">...（依序至週六）
-</span></span></code></pre><h3 id="2-md">2. 完整綱目（<code>綱目.md</code>）</h3>
-<p>採精簡 <code># &lt;第X週&gt; 綱目：&lt;篇題&gt;</code> 開頭搭配水平分隔線 <code>---</code>（不重複列出特會與讀經 metadata，並<strong>移除所有每日進度標記</strong>如 <code>&gt; **【週一】**</code>），<strong>完整保留來源網站所有 1～5 層綱目結構</strong>，不截斷任何細點：</p>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;a href=&#34;<span class="ni">#top</span>&#34; class=&#34;back-to-top&#34; aria-label=&#34;回到頂部&#34; title=&#34;回到頂部&#34;&gt;↑&lt;/a&gt;
+</span></span></code></pre><h3 id="2-md">2. 本週讀經（<code>本週讀經.md</code>）</h3>
+<ul>
+<li>依來源「讀經：...」範圍，自動自 <code>https://line.twgbr.org/recoveryversion/bible/</code>（66 卷靜態恢復本聖經）擷取純經文（不含網站原附聖經小綱目）。</li>
+<li>支援全聖經 66 卷、跨章範圍、單章跳節、承接前卷書名、整章與半節標記（如 <code>3上</code>/<code>3下</code> 完整引用時自動合併為單節）。</li>
+<li>經文採<strong>逐節獨立條列（不加綠框）</strong>；章節標題採 <code>## &lt;書卷&gt; 第&lt;章次&gt;章（&lt;節次範圍&gt;）</code>，供本頁漢堡選單快速跳章。</li>
+</ul>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 本週讀經
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">主題：<span class="sb">`雅歌的第一階段—受吸引追求基督以得滿足`</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">讀經：歌一1～二7，約十四21、23，二一15～17
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">---
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gu">## 雅歌 第一章（1～17節）
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gs">**1**</span>　歌中的歌，就是所羅門的歌。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gs">**2**</span>　願他用口與我親嘴！因你的愛情比酒更美。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;a href=&#34;<span class="ni">#top</span>&#34; class=&#34;back-to-top&#34; aria-label=&#34;回到頂部&#34; title=&#34;回到頂部&#34;&gt;↑&lt;/a&gt;
+</span></span></code></pre><h3 id="3-md">3. 完整綱目（<code>綱目.md</code>）</h3>
+<ul>
+<li>檔頭比照 <code>index.md</code> 採 <code># &lt;第X週&gt; 綱目</code>、<code>主題：</code>＋篇題標籤、<code>讀經：[&lt;範圍&gt;](本週讀經.html)</code> 與 <code>---</code>，並<strong>移除所有每日進度標記</strong>（如 <code>&gt; **【週一】**</code>）。</li>
+<li>綱目標題全面降一級（大點 <code>H3</code>、中點 <code>H4</code>），讓漢堡選單僅俐落收錄大點（<code>壹</code>～<code>捌</code>），同時完整保留 1～5 層全部結構：</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -1090,158 +1171,105 @@ html[data-theme="dark"] {
 <tr>
 <td style="text-align:left"><strong>文件標題</strong></td>
 <td style="text-align:left"><code>第一週、...</code></td>
-<td style="text-align:left"><code># &lt;第X週&gt; 綱目：&lt;篇題&gt;</code></td>
-<td style="text-align:left">採 <code>H1</code> 標題，字級與色彩由 <code>.md2html.css</code> 控制</td>
+<td style="text-align:left"><code># &lt;第X週&gt; 綱目</code></td>
+<td style="text-align:left"><code>H1</code> 主標題</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>檔頭分隔線</strong></td>
-<td style="text-align:left">—</td>
-<td style="text-align:left"><code>---</code></td>
-<td style="text-align:left">置於文件標題下方（隔一空行），區隔篇題與綱目正文</td>
+<td style="text-align:left"><strong>主題與讀經</strong></td>
+<td style="text-align:left">篇題、讀經範圍</td>
+<td style="text-align:left"><code>主題：`&lt;篇題&gt;`</code>、<code>讀經：[&lt;範圍&gt;](本週讀經.html)</code></td>
+<td style="text-align:left">與 <code>index.md</code> 對齊，不進入 TOC</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>每日標記</strong></td>
 <td style="text-align:left"><code>【週一】</code>、<code>【週三、週四】</code></td>
-<td style="text-align:left"><em>（解析時識別並略過，不輸出）</em></td>
-<td style="text-align:left">不中斷綱目閱讀動線</td>
+<td style="text-align:left"><em>（解析時略過，不輸出）</em></td>
+<td style="text-align:left">保持綱目閱讀連貫</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>第 1 層（大點）</strong></td>
 <td style="text-align:left"><code>壹、</code>、<code>貳、</code>、<code>叁、</code>…</td>
-<td style="text-align:left"><code>## 壹、&lt;大點標題&gt;</code></td>
-<td style="text-align:left">進入 <code>md2html</code> TOC 導覽</td>
+<td style="text-align:left"><code>### 壹、&lt;大點標題&gt;</code></td>
+<td style="text-align:left"><code>H3</code>，進入漢堡選單 TOC</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>第 2 層（中點）</strong></td>
 <td style="text-align:left"><code>一、</code>、<code>二、</code>、<code>三、</code>…</td>
-<td style="text-align:left"><code>### 一、&lt;中點內容&gt;</code></td>
-<td style="text-align:left">進入 <code>md2html</code> TOC 導覽</td>
+<td style="text-align:left"><code>#### 一、&lt;中點內容&gt;</code></td>
+<td style="text-align:left"><code>H4</code>，不佔用漢堡選單</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>第 3 層（小點）</strong></td>
 <td style="text-align:left"><code>&lt;ol&gt;&lt;li&gt;</code> 或 <code>1.</code>、<code>2.</code>…</td>
 <td style="text-align:left"><code>1. &lt;小點內容&gt;</code></td>
-<td style="text-align:left">標準 Markdown 有序清單</td>
+<td style="text-align:left">標準有序清單</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>第 4 層（細點）</strong></td>
 <td style="text-align:left"><code>&lt;ul&gt;&lt;li&gt;</code> 或 <code>a.</code>、<code>b.</code>…</td>
 <td style="text-align:left"><code>   - **a.** &lt;細點內容&gt;</code>（縮排 3 格）</td>
-<td style="text-align:left">完整保留第 4 層細點</td>
+<td style="text-align:left">保留第 4 層細點</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>第 5 層（再細點）</strong></td>
 <td style="text-align:left">巢狀清單或 <code>(一)</code>、<code>㈠</code>…</td>
 <td style="text-align:left"><code>     - **(一)** &lt;再細點內容&gt;</code>（縮排 5 格）</td>
-<td style="text-align:left">完整保留第 5 層細點</td>
+<td style="text-align:left">保留第 5 層細點</td>
 </tr>
 </tbody>
 </table>
-<p>範例結構：</p>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 綱目：雅歌的第一階段—受吸引追求基督以得滿足
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">---
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">## 壹、『歌中的歌，就是所羅門的歌』，是用詩的辭藻、言語、字句…
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">### 一、雅歌與傳道書是相對的，傳道書表明『日光之下』一切積極和消極的經歷，都是『虛空的虛空』—一2～3。
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="gu">### 四、惟有那在諸天之上，不在『日光之下』的新造，不是虛空，乃是實際；『要緊的乃是作新造』—加六15：
-</span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">1.</span> 舊造沒有神的生命和性情；新造，就是由神所重生的信徒所構成的，卻有—林後五17，約三15，彼後一4。
-</span></span><span class="line"><span class="cl"><span class="k">2.</span> 因此保羅囑咐我們當『尋求在上面的事，那裏有基督坐在神的右邊』；（西三1）；並要『思念在上面的事，不要思念在地上的事』。（2）。
-</span></span><span class="line"><span class="cl">   <span class="k">-</span> **a.** （若有第 4 層細點則依序以縮排清單保留）
-</span></span><span class="line"><span class="cl">     <span class="k">-</span> **(一)** （若有第 5 層細點則再縮排一層保留）
-</span></span></code></pre><h3 id="3-md--md">3. 每日信息（<code>週一.md</code> ～ <code>週六.md</code>）</h3>
-<p>採精簡 <code># &lt;篇題&gt;</code>（<code>H1</code>）開頭（不重複列出特會與讀經 metadata），以 <code>## &lt;週X&gt; 晨興餧養</code> 與 <code>## &lt;週X&gt; 信息選讀</code> 明確標示每日進度，經文移除最外層 <code>『』</code> 引號，並<strong>完整保留所有書籍出處引文與文末參讀書目</strong>：</p>
+<h3 id="4-md--md">4. 每日信息（<code>週一.md</code> ～ <code>週六.md</code>）</h3>
+<ul>
+<li>採精簡 <code># &lt;篇題&gt;</code>（<code>H1</code>）開頭，以 <code>## &lt;週X&gt; 晨興餧養</code> 與 <code>## &lt;週X&gt; 信息選讀</code> 標示每日進度，經文移除最外層 <code>『』</code> 引號，完整保留所有書籍出處引文與文末參讀書目。</li>
+</ul>
 <pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 雅歌的第一階段—受吸引追求基督以得滿足
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="gu">## 週一 晨興餧養
 </span></span></span><span class="line"><span class="cl"><span class="k">
 </span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**歌一1**　歌中的歌，就是所羅門的歌。
-</span></span></span><span class="line"><span class="cl"><span class="k">&gt;
-</span></span></span><span class="line"><span class="cl"><span class="ge">&gt; **傳一14**　我見日光之下所作的一切工，看哪，都是虛空，都是捕風。
 </span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">&lt;晨興餧養內文段落 1...&gt;
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">&lt;晨興餧養內文段落 2...（保留原始書籍出處，如：雅歌生命讀經，一○至一一頁。）&gt;
+</span></span><span class="line"><span class="cl">&lt;晨興餧養段落...（保留原始書籍出處）&gt;
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="gu">## 週一 信息選讀
 </span></span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">&lt;信息選讀內文段落 1...&gt;
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">&lt;信息選讀內文段落 N...（保留原始書籍出處）&gt;
+</span></span><span class="line"><span class="cl">&lt;信息選讀段落...（保留原始書籍出處）&gt;
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">---
 </span></span><span class="line"><span class="cl"><span class="k">
 </span></span></span><span class="line"><span class="cl"><span class="k">&gt; </span><span class="ge">**參讀**：&lt;完整保留原文參讀書目&gt;
-</span></span></span></code></pre><hr>
-<h2 id="-pipeline--validation">四、資料擷取、解析與品管驗證規範 (Pipeline &amp; Validation)</h2>
-<h3 id="1-">1. 執行環境與技術約束</h3>
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;a href=&#34;<span class="ni">#top</span>&#34; class=&#34;back-to-top&#34; aria-label=&#34;回到頂部&#34; title=&#34;回到頂部&#34;&gt;↑&lt;/a&gt;
+</span></span></code></pre><hr>
+<h2 id="-scriptsfetch-mrpy">四、自動化擷取與品管驗證 (<code>scripts/fetch_mr.py</code>)</h2>
+<h3 id="1-">1. 技術約束與容錯</h3>
 <ul>
-<li>使用 <strong>Python 3 標準庫</strong>（<code>urllib.request</code>、<code>html.parser</code>、<code>re</code>、<code>json</code>、<code>pathlib</code>、<code>argparse</code>），<strong>零第三方套件依賴</strong>，確保在 macOS / Windows / Linux 皆可直接執行。</li>
-<li>自動處理 HTTPS SSL 驗證容錯與瀏覽器 <code>User-Agent</code> 標頭，並自動清除 Wix 網頁常見之隱藏控制字元（<code>\u200b</code>、<code>\u200c</code>、<code>\u200d</code>、<code>\ufeff</code>、<code>\xa0</code>）。</li>
+<li><strong>零第三方套件</strong>：純 Python 3 標準庫（<code>urllib.request</code>、<code>html.parser</code>、<code>re</code>、<code>json</code>、<code>pathlib</code>、<code>argparse</code>），跨平台直接執行。</li>
+<li><strong>解析容錯</strong>：自動清除 Wix 隱藏控制字元與頁首／頁尾會所雜訊；支援多元分隔符號（<code>•</code>、<code>■</code>、<code>・</code>、<code>‧</code>、<code>·</code>）與巢狀 <code>&lt;ol&gt;</code>/<code>&lt;ul&gt;</code> 深度追蹤；聖經擷取具記憶體快取與離線容錯提醒。</li>
 </ul>
-<h3 id="2-html-">2. HTML 結構解析與容錯規則</h3>
-<ul>
-<li><strong>巢狀清單精確解析</strong>：解析器須追蹤 <code>&lt;ol&gt;</code> 與 <code>&lt;ul&gt;</code> 之巢狀深度與項次，而非扁平化為純文字行，以精準還原綱目第 3 層（<code>1.</code>）、第 4 層（<code>a.</code>）與第 5 層（<code>(一)</code>）。</li>
-<li><strong>來源格式多樣性容錯</strong>：
-<ul>
-<li>支援不同特會／訓練標題關鍵字（<code>訓練</code>、<code>特會</code>、<code>相調</code>、<code>『...』</code>）。</li>
-<li>支援每日標題不同分隔符號（<code>第一週 • 週一</code>、<code>第一週■週一</code>、<code>第一週・週一</code>、<code>第一週‧週一</code>）。</li>
-<li>支援經文節次含全形／半形波浪號、空白、頓號與逗號（如 <code>創二八 11 ～ 12</code>、<code>創二五22～23</code>）。</li>
-<li>自動剔除來源網站頁首導覽列與頁尾聯絡資訊（淡水會所地址、電話、傳真、Email、Wix 廣告標語）。</li>
-</ul>
-</li>
-<li><strong>原文忠實度</strong>：除清理零寬空白、多餘空行與正規化「參讀」排版外，不任意刪改、替換原文任何字詞或異體字（保留 <code>裏</code>、<code>爲</code>、<code>纔</code>、<code>彀</code>、<code>豫</code>、<code>喫</code>、<code>啓</code> 等原文用字）。</li>
-</ul>
-<h3 id="3-cli-options">3. 命令列介面（CLI Options）</h3>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="c1"># 預設：抓取來源網站最新週次，寫入 &lt;特會名稱&gt;/&lt;第X週&gt;/ 並執行品管驗證</span>
-</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 進階參數</span>
-</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --dry-run                 <span class="c1"># 僅抓取解析並印出摘要，不寫入檔案</span>
-</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --verify-only             <span class="c1"># 僅驗證現有特會與週次目錄之 Markdown 品質</span>
-</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --series <span class="s2">&#34;&lt;自訂特會名稱&gt;&#34;</span>   <span class="c1"># 手動指定特會資料夾名稱</span>
-</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --input-file cache.html   <span class="c1"># 從本地 HTML 檔離線解析（測試／除錯用）</span>
-</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --url <span class="s2">&#34;&lt;自訂網址&gt;&#34;</span>         <span class="c1"># 指定其他來源 URL</span>
-</span></span></code></pre><h3 id="4--validation-rules">4. 自動品管驗證 (Validation Rules)</h3>
-<p>每次產出後自動驗證：</p>
+<h3 id="2-">2. 命令列用法</h3>
+<pre class="chroma"><code><span class="line"><span class="cl">python3 scripts/fetch_mr.py                          <span class="c1"># 抓取最新週次、輸出 9 個 .md 並驗證</span>
+</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --dry-run                <span class="c1"># 僅擷取解析並顯示摘要，不寫入檔案</span>
+</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --verify-only            <span class="c1"># 驗證現有所有特會與週次之 Markdown 品質</span>
+</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --series <span class="s2">&#34;&lt;特會名稱&gt;&#34;</span>     <span class="c1"># 手動指定特會資料夾名稱</span>
+</span></span><span class="line"><span class="cl">python3 scripts/fetch_mr.py --input-file cache.html  <span class="c1"># 從本地 HTML 檔離線解析</span>
+</span></span></code></pre><h3 id="3-">3. 品管驗證項目</h3>
 <ol>
-<li>確認 <code>&lt;特會名稱&gt;/&lt;第X週&gt;/</code> 下 <strong>8 個 <code>.md</code> 檔</strong>（<code>經文匯總.md</code>、<code>綱目.md</code>、<code>週一.md</code> ～ <code>週六.md</code>）皆存在且非空。</li>
-<li>確認 <code>綱目.md</code> 採 <code># &lt;第X週&gt; 綱目：&lt;篇題&gt;</code> 開頭、不含每日進度標記（<code>&gt; **【週X】**</code>），且至少包含第 1 層大點（<code>## 壹、</code>）與第 2 層中點（<code>### 一、</code>），無空白標題。</li>
-<li>確認 <code>經文匯總.md</code> 與每日檔案皆包含「週一」至「週六」內容；若來源網站本身某日漏填（例如經文數為 0 或內文段落為 0），驗證器須<strong>明確發出警告訊息</strong>提醒人工確認或補登。</li>
-<li>確認不含未清除之網站頁首／頁尾雜訊（如 Wix 標語或會所電話傳真）。</li>
+<li>每個週次目錄下 <strong>9 個 <code>.md</code> 檔</strong>皆存在、非空，無網站雜訊，且皆包含 <code>class=&quot;back-to-top&quot;</code> 按鈕。</li>
+<li><code>index.md</code> 含 <code># 第X週 經文匯總</code>、主題標籤、<code>(本週讀經.html)</code> 連結與 <code>週一</code>～<code>週六</code> 連結標題。</li>
+<li><code>本週讀經.md</code> 含 <code># 第X週 本週讀經</code>、主題標籤與章節經文（若擷取失敗發出明確警告）。</li>
+<li><code>綱目.md</code> 含 <code># 第X週 綱目</code>、主題標籤、<code>(本週讀經.html)</code> 連結、大點（<code>### 壹、</code>）與中點（<code>#### 一、</code>），且不含 <code>&gt; **【週X】**</code> 標記。</li>
+<li><code>週一.md</code>～<code>週六.md</code> 皆含 <code>H1</code> 篇題與 <code>晨興餧養</code>／<code>信息選讀</code> 區塊（若來源漏填發出明確警告）。</li>
 </ol>
 <hr>
-<h2 id="-html--phase-2-md2html--github-pages">五、後續 HTML 靜態網頁整合規劃 (Phase 2: <code>md2html</code> &amp; GitHub Pages)</h2>
-<p>本專案採兩階段演進，確保資料層（Markdown）與呈現層（HTML）完全解耦：</p>
-<h3 id="phase-1markdown-">Phase 1（現階段）：Markdown 擷取與檔案產出管線</h3>
-<ul>
-<li>完成 <code>scripts/fetch_mr.py</code> 與單元／實測驗證。</li>
-<li>以目前來源網站（<code>雅歌中所描繪的得勝生活 / 第一週</code>）實測產出 8 個 <code>.md</code> 檔案並人工核對內容與層級完整性。</li>
-</ul>
-<h3 id="phase-2-md2html--github-pages-">Phase 2（後續擴充）：整合 <code>md2html</code> 與 GitHub Pages 部署</h3>
+<h2 id="github-">五、網頁轉換、GitHub 同步與短網址發佈流程</h2>
+<p>完整標準作業流程已封裝於專案技能 <a href=".agents/skills/%E6%9B%B4%E6%96%B0%E6%99%A8%E8%88%88%E8%81%96%E8%A8%80%E7%B6%B2%E9%A0%81/SKILL.md">更新晨興聖言網頁/SKILL.md</a>：</p>
 <ol>
-<li><strong>專案級樣式配置 (<code>.md2html.css</code>)</strong>：
-<ul>
-<li>於專案根目錄透過 <code>md2html init --dir .</code> 與 <code>md2html studio</code> 調校專屬閱讀樣式（如繁體中文字型、高齡友善大字級、行距、<code>blockquote</code> 經文卡片樣式、深淺色護眼配色）。</li>
-<li><code>md2html</code> 轉檔時會自動向上尋找專案根目錄的 <code>.md2html.css</code>，無須手動維護複雜的 HTML 模板。</li>
-</ul>
-</li>
-<li><strong>輕量批次轉檔</strong>：
-<ul>
-<li>使用 <code>--math none</code> 關閉 KaTeX 載入（晨興聖言不含數學公式），減少頁面體積並加快手機載入速度：
+<li><strong>擷取與驗證</strong>：執行 <code>python3 scripts/fetch_mr.py</code> 產出並驗證當週 9 個 <code>.md</code> 檔。</li>
+<li><strong>輕量轉檔</strong>：使用 <code>md2html</code> 關閉 KaTeX 批次轉檔，同目錄產出 9 個 <code>.html</code> 並自動套用 <code>.md2html.css</code>（基準字級 <code>24px</code>、<code>H1</code> <code>1.5rem</code>、亮暗護眼配色、標題連結 <code>→</code> 提示、右下角浮動 <code>↑</code> 回頂部按鈕）：
 <pre class="chroma"><code><span class="line"><span class="cl">md2html -r --math none <span class="s2">&#34;&lt;特會名稱&gt;/&lt;第X週&gt;&#34;</span>
 </span></span></code></pre></li>
-<li>內建獲得置頂導覽列、<code>H1</code>～<code>H3</code> 側欄大綱抽屜（TOC Drawer）、6 段字級縮放（<code>85%</code>～<code>175%</code>）與深淺模式切換。</li>
-</ul>
-</li>
-<li><strong>部署與入口頁（Phase 2 定案項目）</strong>：
-<ul>
-<li>屆時確認 HTML 輸出策略（同目錄並存 <code>.md</code> + <code>.html</code>，或獨立輸出至 <code>docs/</code> / <code>html/</code> 目錄）及是否產生特會／週次總覽入口頁，部署至 GitHub Pages（<code>https://www.blowing-in-the-wind.net/morning-revival/...</code>）。</li>
-</ul>
-</li>
+<li><strong>GitHub 同步</strong>：將變更提交並推送至 <code>origin/main</code>，由 GitHub Pages 自動部署於 <code>https://www.blowing-in-the-wind.net/morning-revival/</code>。</li>
+<li><strong>產生 <code>index</code> 短網址</strong>：對當週首頁網址 <code>https://www.blowing-in-the-wind.net/morning-revival/&lt;URL-Encoded-特會名稱&gt;/&lt;URL-Encoded-第X週&gt;/index.html</code> 呼叫 <code>is.gd</code> API 產生分享短網址。</li>
 </ol>
 
   </main>

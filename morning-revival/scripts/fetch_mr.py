@@ -6,7 +6,7 @@
 遵循《專案規格.md》(SRS 3.0) 規範：
   1. Fetch: 自淡水會所來源網站（或本地快取檔）擷取最新週次內容
   2. Parse: 結構化解析特會名稱、週次、經文、完整 1～5 層綱目與每日信息（忠實保留原文出處與參讀）
-  3. Export: 依 <特會名稱>/<第X週>/ 輸出 8 個獨立 .md 檔案（經文匯總.md、綱目.md、週一.md ～ 週六.md）並維護 series.json
+  3. Export: 依 <特會名稱>/<第X週>/ 輸出 9 個獨立 .md 檔案（index.md、本週讀經.md、綱目.md、週一.md ～ 週六.md）並維護 series.json
   4. Validate: 執行品管驗證，檢查檔案完整性、結構正確性與雜訊排除
 """
 
@@ -26,8 +26,91 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 DEFAULT_SOURCE_URL = "https://churchintamsui.wixsite.com/index/morning-revival"
+BIBLE_BASE_URL = "https://line.twgbr.org/recoveryversion/bible/"
 DAYS = ["週一", "週二", "週三", "週四", "週五", "週六"]
-EXPECTED_MD_FILES = ["經文匯總.md", "綱目.md"] + [f"{d}.md" for d in DAYS]
+EXPECTED_MD_FILES = ["index.md", "本週讀經.md", "綱目.md"] + [f"{d}.md" for d in DAYS]
+BACK_TO_TOP_HTML = '<a href="#top" class="back-to-top" aria-label="回到頂部" title="回到頂部">↑</a>'
+
+# 恢復本聖經 66 卷對照表：(檔案代碼, 全名, 簡稱, 別名串列)
+BIBLE_BOOKS = [
+    ("01", "創世記", "創", []),
+    ("02", "出埃及記", "出", []),
+    ("03", "利未記", "利", []),
+    ("04", "民數記", "民", []),
+    ("05", "申命記", "申", []),
+    ("06", "約書亞記", "書", []),
+    ("07", "士師記", "士", []),
+    ("08", "路得記", "得", []),
+    ("09", "撒母耳記上", "撒上", []),
+    ("10", "撒母耳記下", "撒下", []),
+    ("11", "列王紀上", "王上", []),
+    ("12", "列王紀下", "王下", []),
+    ("13", "歷代志上", "代上", []),
+    ("14", "歷代志下", "代下", []),
+    ("15", "以斯拉記", "拉", []),
+    ("16", "尼希米記", "尼", []),
+    ("17", "以斯帖記", "斯", []),
+    ("18", "約伯記", "伯", []),
+    ("19", "詩篇", "詩", []),
+    ("20", "箴言", "箴", []),
+    ("21", "傳道書", "傳", []),
+    ("22", "雅歌", "歌", []),
+    ("23", "以賽亞書", "賽", []),
+    ("24", "耶利米書", "耶", []),
+    ("25", "耶利米哀歌", "哀", []),
+    ("26", "以西結書", "結", []),
+    ("27", "但以理書", "但", []),
+    ("28", "何西阿書", "何", []),
+    ("29", "約珥書", "珥", []),
+    ("30", "阿摩司書", "摩", []),
+    ("31", "俄巴底亞書", "俄", []),
+    ("32", "約拿書", "拿", []),
+    ("33", "彌迦書", "彌", []),
+    ("34", "那鴻書", "鴻", []),
+    ("35", "哈巴谷書", "哈", []),
+    ("36", "西番雅書", "番", []),
+    ("37", "哈該書", "該", []),
+    ("38", "撒迦利亞書", "亞", []),
+    ("39", "瑪拉基書", "瑪", []),
+    ("40", "馬太福音", "太", []),
+    ("41", "馬可福音", "可", []),
+    ("42", "路加福音", "路", []),
+    ("43", "約翰福音", "約", []),
+    ("44", "使徒行傳", "徒", []),
+    ("45", "羅馬書", "羅", []),
+    ("46", "哥林多前書", "林前", []),
+    ("47", "哥林多後書", "林後", []),
+    ("48", "加拉太書", "加", []),
+    ("49", "以弗所書", "弗", []),
+    ("50", "腓立比書", "腓", []),
+    ("51", "歌羅西書", "西", []),
+    ("52", "帖撒羅尼迦前書", "帖前", []),
+    ("53", "帖撒羅尼迦後書", "帖後", []),
+    ("54", "提摩太前書", "提前", []),
+    ("55", "提摩太後書", "提後", []),
+    ("56", "提多書", "多", []),
+    ("57", "腓利門書", "門", []),
+    ("58", "希伯來書", "來", []),
+    ("59", "雅各書", "雅", []),
+    ("60", "彼得前書", "彼前", []),
+    ("61", "彼得後書", "彼後", []),
+    ("62", "約翰一書", "約壹", ["約一"]),
+    ("63", "約翰二書", "約貳", ["約二"]),
+    ("64", "約翰三書", "約叁", ["約參", "約三"]),
+    ("65", "猶大書", "猶", []),
+    ("66", "啟示錄", "啟", ["啓", "啓示錄"]),
+]
+SINGLE_CHAPTER_BOOK_CODES = {"31", "57", "63", "64", "65"}
+BIBLE_BOOK_BY_CODE = {code: (code, full, abbr) for code, full, abbr, _ in BIBLE_BOOKS}
+BIBLE_BOOK_MATCHERS = sorted(
+    [
+        (alias, code)
+        for code, full, abbr, aliases in BIBLE_BOOKS
+        for alias in ([full, abbr] + aliases)
+    ],
+    key=lambda x: len(x[0]),
+    reverse=True,
+)
 
 SITE_NOISE_KEYWORDS = [
     "新北市召會淡水會所",
@@ -499,6 +582,394 @@ def parse_morning_revival_data(blocks: list) -> dict:
 
 
 # ==============================================================================
+# 2.5 恢復本聖經讀經範圍解析與擷取器 (Recovery Version Bible Fetcher)
+# ==============================================================================
+CN_DIGIT_MAP = {
+    "零": 0, "○": 0, "〇": 0, "Ｏ": 0,
+    "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+    "六": 6, "七": 7, "八": 8, "九": 9,
+}
+CN_CHAPTER_CHARS = "零○〇Ｏ一二三四五六七八九十百"
+
+
+def cn_chapter_to_int(s: str) -> int:
+    """將恢復本中文或阿拉伯數字章次（如『一』、『十四』、『二一』、『一○三』、『一一八』）轉為整數"""
+    s = s.strip()
+    if not s:
+        raise ValueError("空白章次")
+    if s.isdigit():
+        return int(s)
+
+    if "百" in s or "十" in s:
+        total = 0
+        rem = s
+        if "百" in rem:
+            h_part, rem = rem.split("百", 1)
+            h_val = CN_DIGIT_MAP.get(h_part, 1) if h_part else 1
+            total += h_val * 100
+        if "十" in rem:
+            t_part, rem = rem.split("十", 1)
+            t_val = CN_DIGIT_MAP.get(t_part, 1) if t_part else 1
+            total += t_val * 10
+        rem = rem.lstrip("零○〇Ｏ")
+        if rem:
+            if len(rem) == 1 and rem in CN_DIGIT_MAP:
+                total += CN_DIGIT_MAP[rem]
+            else:
+                # 容錯如「一百一十九」或「一百十五」後剩餘多位
+                sub = 0
+                for ch in rem:
+                    sub = sub * 10 + CN_DIGIT_MAP[ch]
+                total += sub
+        return total
+
+    # 位置表示法（恢復本常見：二一=21、三三=33、一○三=103、一一八=118）
+    val = 0
+    for ch in s:
+        if ch not in CN_DIGIT_MAP:
+            raise ValueError(f"無法解析章次字元: {s}")
+        val = val * 10 + CN_DIGIT_MAP[ch]
+    return val
+
+
+def int_to_cn_chapter(n: int) -> str:
+    """將整數章次轉為中文標題數字（如 1->一、14->十四、21->二十一、119->一百一十九）"""
+    digits = "零一二三四五六七八九"
+    if n <= 0:
+        return str(n)
+    if n < 10:
+        return digits[n]
+    if n < 20:
+        return "十" + ("" if n == 10 else digits[n % 10])
+    if n < 100:
+        tens, ones = divmod(n, 10)
+        return digits[tens] + "十" + ("" if ones == 0 else digits[ones])
+    hundreds, rem = divmod(n, 100)
+    if rem == 0:
+        return digits[hundreds] + "百"
+    if rem < 10:
+        return digits[hundreds] + "百零" + digits[rem]
+    tens, ones = divmod(rem, 10)
+    return digits[hundreds] + "百" + digits[tens] + "十" + ("" if ones == 0 else digits[ones])
+
+
+def _match_bible_book(text: str) -> tuple:
+    """從字串開頭比對聖經書卷名，回傳 (book_code 或 None, 剩餘字串)"""
+    for alias, code in BIBLE_BOOK_MATCHERS:
+        if text.startswith(alias):
+            return code, text[len(alias):].strip()
+    return None, text
+
+
+def parse_scripture_ranges(scripture_str: str) -> list:
+    """
+    解析讀經範圍字串（如『讀經：歌一1～二7，約十四21、23，二一15～17』）。
+    回傳 spec 串列，每筆為 dict：
+      book_code, start_ch, start_v (int|None), start_half, end_ch, end_v (int|None), end_half
+    """
+    clean = re.sub(r"^讀經[：:]\s*", "", (scripture_str or "").strip())
+    clean = clean.rstrip("。.")
+    if not clean:
+        return []
+
+    segments = [seg.strip() for seg in re.split(r"[，,；;]", clean) if seg.strip()]
+    specs = []
+    current_book = None
+
+    ch_pat = rf"[{CN_CHAPTER_CHARS}]+"
+    for seg in segments:
+        book_code, rest = _match_bible_book(seg)
+        if book_code:
+            current_book = book_code
+        else:
+            rest = seg
+
+        if not current_book or not rest:
+            continue
+
+        # 統一波浪號與空白
+        rest = re.sub(r"\s+", "", rest)
+        rest = re.sub(r"[~—\-至]", "～", rest)
+
+        # 單章書卷且未寫章次（如『猶3～4』、『門1～7』）
+        if current_book in SINGLE_CHAPTER_BOOK_CODES and re.match(r"^\d+", rest):
+            rest = f"一{rest}"
+
+        # 1. 跨章含節次：一1～二7 / 一16下～二7
+        m_cross = re.match(rf"^({ch_pat})(\d+)([上下]?)～({ch_pat})(\d+)([上下]?)$", rest)
+        if m_cross:
+            specs.append({
+                "book_code": current_book,
+                "start_ch": cn_chapter_to_int(m_cross.group(1)),
+                "start_v": int(m_cross.group(2)),
+                "start_half": m_cross.group(3),
+                "end_ch": cn_chapter_to_int(m_cross.group(4)),
+                "end_v": int(m_cross.group(5)),
+                "end_half": m_cross.group(6),
+            })
+            continue
+
+        # 2. 跨多整章：一～二 / 創一～三
+        m_whole_range = re.match(rf"^({ch_pat})～({ch_pat})$", rest)
+        if m_whole_range:
+            specs.append({
+                "book_code": current_book,
+                "start_ch": cn_chapter_to_int(m_whole_range.group(1)),
+                "start_v": None,
+                "start_half": "",
+                "end_ch": cn_chapter_to_int(m_whole_range.group(2)),
+                "end_v": None,
+                "end_half": "",
+            })
+            continue
+
+        # 3. 單章含節次或跳節：十四21、23 / 二一15～17 / 一1～3、5～7
+        m_single = re.match(rf"^({ch_pat})(\d.*)$", rest)
+        if m_single:
+            ch_num = cn_chapter_to_int(m_single.group(1))
+            v_part = m_single.group(2)
+            for sub in [p.strip() for p in v_part.split("、") if p.strip()]:
+                m_vr = re.match(r"^(\d+)([上下]?)～(\d+)([上下]?)$", sub)
+                if m_vr:
+                    specs.append({
+                        "book_code": current_book,
+                        "start_ch": ch_num,
+                        "start_v": int(m_vr.group(1)),
+                        "start_half": m_vr.group(2),
+                        "end_ch": ch_num,
+                        "end_v": int(m_vr.group(3)),
+                        "end_half": m_vr.group(4),
+                    })
+                    continue
+                m_vs = re.match(r"^(\d+)([上下]?)$", sub)
+                if m_vs:
+                    v_num = int(m_vs.group(1))
+                    half = m_vs.group(2)
+                    specs.append({
+                        "book_code": current_book,
+                        "start_ch": ch_num,
+                        "start_v": v_num,
+                        "start_half": half,
+                        "end_ch": ch_num,
+                        "end_v": v_num,
+                        "end_half": half,
+                    })
+            continue
+
+        # 4. 單一完整章：詩二三 / 弗一
+        m_ch_only = re.match(rf"^({ch_pat})$", rest)
+        if m_ch_only:
+            ch_num = cn_chapter_to_int(m_ch_only.group(1))
+            specs.append({
+                "book_code": current_book,
+                "start_ch": ch_num,
+                "start_v": None,
+                "start_half": "",
+                "end_ch": ch_num,
+                "end_v": None,
+                "end_half": "",
+            })
+
+    return specs
+
+
+class BibleBookHTMLParser(HTMLParser):
+    """解析 line.twgbr.org/recoveryversion/bible/<code >.html 單卷聖經 HTML，僅擷取純經文"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.chapters = {}  # chapter_int -> list of (verse_int, half_str, text_str)
+        self.current_ch = 0
+        self.in_h3 = False
+        self.h3_id = ""
+        self.in_verse_p = False
+        self.in_sup = False
+        self.sup_buf = []
+        self.cur_v_num = None
+        self.cur_v_half = ""
+        self.cur_v_buf = []
+
+    def _flush_verse(self):
+        if self.current_ch > 0 and self.cur_v_num is not None:
+            txt = normalize_text("".join(self.cur_v_buf))
+            if txt:
+                self.chapters.setdefault(self.current_ch, []).append(
+                    (self.cur_v_num, self.cur_v_half, txt)
+                )
+        self.cur_v_num = None
+        self.cur_v_half = ""
+        self.cur_v_buf = []
+
+    def handle_starttag(self, tag, attrs):
+        attr_map = dict(attrs)
+        if tag == "h3":
+            hid = attr_map.get("id", "")
+            m = re.match(r"^C(\d+)", hid)
+            if m:
+                self._flush_verse()
+                self.current_ch = int(m.group(1))
+                self.in_h3 = True
+        elif tag == "p" and self.current_ch > 0:
+            cls = attr_map.get("class", "")
+            if "calibre2" in cls:
+                self.in_verse_p = True
+        elif tag == "sup" and self.in_verse_p:
+            self._flush_verse()
+            self.in_sup = True
+            self.sup_buf = []
+
+    def handle_endtag(self, tag):
+        if tag == "h3":
+            self.in_h3 = False
+        elif tag == "sup" and self.in_sup:
+            self.in_sup = False
+            raw_sup = normalize_text("".join(self.sup_buf))
+            m = re.match(r"^(\d+)([上下]?)$", raw_sup)
+            if m:
+                self.cur_v_num = int(m.group(1))
+                self.cur_v_half = m.group(2)
+                self.cur_v_buf = []
+        elif tag == "p" and self.in_verse_p:
+            self._flush_verse()
+            self.in_verse_p = False
+
+    def handle_data(self, data):
+        if self.in_sup:
+            self.sup_buf.append(data)
+        elif self.in_verse_p and self.cur_v_num is not None:
+            self.cur_v_buf.append(data)
+
+
+def fetch_bible_book_chapters(book_code: str, cache: dict) -> dict:
+    """自 line.twgbr.org 擷取單卷聖經所有章節純經文並快取於記憶體"""
+    if book_code in cache:
+        return cache[book_code]
+    url = f"{BIBLE_BASE_URL}{book_code}.html"
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Safari/537.36"
+            )
+        },
+    )
+    with urllib.request.urlopen(req, context=ctx, timeout=20) as resp:
+        html_text = resp.read().decode("utf-8", errors="ignore")
+    parser = BibleBookHTMLParser()
+    parser.feed(html_text)
+    parser._flush_verse()
+    cache[book_code] = parser.chapters
+    return parser.chapters
+
+
+def _format_verse_range_label(verse_labels: list) -> str:
+    """將一組節次標籤（如 ['1','2',...,'17'] 或 ['21','23']）整理為精簡中文範圍（如『1～17節』、『21、23節』）"""
+    if not verse_labels:
+        return ""
+    groups = []
+    start_lbl = verse_labels[0]
+    prev_lbl = verse_labels[0]
+    prev_num = int(re.match(r"^(\d+)", start_lbl).group(1))
+
+    for lbl in verse_labels[1:]:
+        num = int(re.match(r"^(\d+)", lbl).group(1))
+        if num == prev_num + 1 and not re.search(r"[上下]$", prev_lbl):
+            prev_lbl = lbl
+            prev_num = num
+        else:
+            groups.append(start_lbl if start_lbl == prev_lbl else f"{start_lbl}～{prev_lbl}")
+            start_lbl = lbl
+            prev_lbl = lbl
+            prev_num = num
+    groups.append(start_lbl if start_lbl == prev_lbl else f"{start_lbl}～{prev_lbl}")
+    return "、".join(groups) + "節"
+
+
+def fetch_weekly_reading_sections(scripture_str: str, book_cache: dict = None) -> list:
+    """
+    依讀經範圍字串抓取恢復本聖經純經文，回傳按章分組之串列：
+      [{"book_code": "22", "book_name": "雅歌", "chapter": 1, "range_label": "1～17節", "verses": [("1", "..."), ...]}, ...]
+    """
+    specs = parse_scripture_ranges(scripture_str)
+    if not specs:
+        return []
+
+    cache = book_cache if book_cache is not None else {}
+    sections = []
+
+    for spec in specs:
+        book_code = spec["book_code"]
+        _, book_name, _ = BIBLE_BOOK_BY_CODE[book_code]
+        chapters_map = fetch_bible_book_chapters(book_code, cache)
+
+        for ch in range(spec["start_ch"], spec["end_ch"] + 1):
+            raw_verses = chapters_map.get(ch, [])
+            if not raw_verses:
+                continue
+
+            v_min = spec["start_v"] if ch == spec["start_ch"] else None
+            v_max = spec["end_v"] if ch == spec["end_ch"] else None
+            h_min = spec["start_half"] if ch == spec["start_ch"] else ""
+            h_max = spec["end_half"] if ch == spec["end_ch"] else ""
+
+            selected = []
+            for v_num, v_half, v_txt in raw_verses:
+                if v_min is not None and v_num < v_min:
+                    continue
+                if v_max is not None and v_num > v_max:
+                    continue
+                if v_min is not None and v_num == v_min and h_min == "下" and v_half == "上":
+                    continue
+                if v_max is not None and v_num == v_max and h_max == "上" and v_half == "下":
+                    continue
+                selected.append((v_num, v_half, v_txt))
+
+            # 若同節同時選到「上」與「下」，合併回完整單節（標號不帶上/下）
+            merged = []
+            idx = 0
+            while idx < len(selected):
+                v_num, v_half, v_txt = selected[idx]
+                if (
+                    v_half == "上"
+                    and idx + 1 < len(selected)
+                    and selected[idx + 1][0] == v_num
+                    and selected[idx + 1][1] == "下"
+                ):
+                    merged.append((str(v_num), v_txt + selected[idx + 1][2]))
+                    idx += 2
+                else:
+                    lbl = f"{v_num}{v_half}" if v_half else str(v_num)
+                    merged.append((lbl, v_txt))
+                    idx += 1
+
+            if not merged:
+                continue
+
+            if sections and sections[-1]["book_code"] == book_code and sections[-1]["chapter"] == ch:
+                existing_labels = {lbl for lbl, _ in sections[-1]["verses"]}
+                for lbl, txt in merged:
+                    if lbl not in existing_labels:
+                        sections[-1]["verses"].append((lbl, txt))
+                        existing_labels.add(lbl)
+            else:
+                sections.append({
+                    "book_code": book_code,
+                    "book_name": book_name,
+                    "chapter": ch,
+                    "verses": merged,
+                })
+
+    for sec in sections:
+        sec["range_label"] = _format_verse_range_label([lbl for lbl, _ in sec["verses"]])
+    return sections
+
+
+# ==============================================================================
 # 3. Markdown 生成器 (Markdown Renderers)
 # ==============================================================================
 def _strip_outer_quotes(text: str) -> str:
@@ -510,13 +981,23 @@ def _strip_outer_quotes(text: str) -> str:
 
 
 def render_verses_summary_md(data: dict) -> str:
-    """生成『經文匯總.md』（精簡 H1 標題＋分隔線、移除特會／讀經 metadata、經文去外層引號）"""
-    title = f"{data['week_str']} 經文匯總：{data['main_title']}"
-    lines = [f"# {title}", "", "---", ""]
+    """生成『index.md』（該週首頁／經文匯總：精簡 H1 標題、主題標籤、本週讀經連結、每日標題 .html 連結、經文去外層引號）"""
+    sc = re.sub(r"^讀經[：:]\s*", "", data.get("scripture") or "").strip()
+    reading_link = f"讀經：[{sc}](本週讀經.html)" if sc else "讀經：[本週讀經](本週讀經.html)"
+    lines = [
+        f"# {data['week_str']} 經文匯總",
+        "",
+        f"主題：`{data['main_title']}`",
+        "",
+        reading_link,
+        "",
+        "---",
+        "",
+    ]
 
     for d in DAYS:
         d_info = data["daily"].get(d, {"verses": []})
-        lines.append(f"## {d}")
+        lines.append(f"## [{d}]({d}.html)")
         lines.append("")
         verses = d_info.get("verses", [])
         if verses:
@@ -529,13 +1010,56 @@ def render_verses_summary_md(data: dict) -> str:
             lines.append("> *(來源網站本日尚無經文資料)*")
             lines.append("")
 
+    lines.append(BACK_TO_TOP_HTML)
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_weekly_reading_md(data: dict) -> str:
+    """生成『本週讀經.md』（依讀經範圍自動擷取恢復本聖經純經文，逐節條列不加綠框）"""
+    sc = re.sub(r"^讀經[：:]\s*", "", data.get("scripture") or "").strip()
+    lines = [
+        f"# {data['week_str']} 本週讀經",
+        "",
+        f"主題：`{data['main_title']}`",
+        "",
+    ]
+    if sc:
+        lines.append(f"讀經：{sc}")
+        lines.append("")
+    lines.extend(["---", ""])
+
+    sections = data.get("weekly_reading_sections") or []
+    if sections:
+        for sec in sections:
+            unit = "篇" if sec["book_code"] == "19" else "章"
+            ch_cn = int_to_cn_chapter(sec["chapter"])
+            lines.append(f"## {sec['book_name']} 第{ch_cn}{unit}（{sec['range_label']}）")
+            lines.append("")
+            for lbl, txt in sec["verses"]:
+                lines.append(f"**{lbl}**　{txt}")
+                lines.append("")
+    else:
+        lines.append("> *(尚未擷取到本週讀經經文，請確認網路連線或來源讀經範圍格式)*")
+        lines.append("")
+
+    lines.append(BACK_TO_TOP_HTML)
     return "\n".join(lines).rstrip() + "\n"
 
 
 def render_outline_md(data: dict) -> str:
-    """生成『綱目.md』（精簡 H1 標題＋分隔線、移除特會／讀經與每日進度標記，完整保留 1～5 層結構）"""
-    title = f"{data['week_str']} 綱目：{data['main_title']}"
-    lines = [f"# {title}", "", "---", ""]
+    """生成『綱目.md』（精簡 H1 標題、主題與讀經連結、移除每日進度標記；大點 H3、中點 H4，完整保留 1～5 層結構）"""
+    sc = re.sub(r"^讀經[：:]\s*", "", data.get("scripture") or "").strip()
+    reading_link = f"讀經：[{sc}](本週讀經.html)" if sc else "讀經：[本週讀經](本週讀經.html)"
+    lines = [
+        f"# {data['week_str']} 綱目",
+        "",
+        f"主題：`{data['main_title']}`",
+        "",
+        reading_link,
+        "",
+        "---",
+        "",
+    ]
 
     entries = data.get("outline_entries", [])
     prev_type = None
@@ -550,10 +1074,10 @@ def render_outline_md(data: dict) -> str:
             lines.append("")
 
         if etype == "l1":
-            lines.append(f"## {entry['num']}{entry['text']}")
+            lines.append(f"### {entry['num']}{entry['text']}")
             lines.append("")
         elif etype == "l2":
-            lines.append(f"### {entry['num']}{entry['text']}")
+            lines.append(f"#### {entry['num']}{entry['text']}")
             lines.append("")
         elif etype == "l3":
             lines.append(f"{entry['num']}. {entry['text']}")
@@ -564,6 +1088,9 @@ def render_outline_md(data: dict) -> str:
 
         prev_type = etype
 
+    if lines and lines[-1] != "":
+        lines.append("")
+    lines.append(BACK_TO_TOP_HTML)
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -606,6 +1133,7 @@ def render_daily_md(data: dict, day_name: str) -> str:
             lines.append(f"> **參讀**：{ref}")
         lines.append("")
 
+    lines.append(BACK_TO_TOP_HTML)
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -676,7 +1204,7 @@ def ensure_series_metadata(root_dir: Path, series_dir: Path, parsed_data: dict):
 
 def validate_week_directory(week_dir: Path, label: str) -> tuple:
     """
-    驗證單一週次子目錄之 8 個 Markdown 檔案。
+    驗證單一週次子目錄之 9 個 Markdown 檔案。
     回傳 (passed: bool, warnings: list[str])
     """
     passed = True
@@ -701,32 +1229,64 @@ def validate_week_directory(week_dir: Path, label: str) -> tuple:
                 print(f"    ❌ [{label}/{fname}] 發現未清除之網站雜訊: {noise}")
                 passed = False
 
+        # 回到頂部按鈕檢查（全週 9 個檔案皆須具備）
+        if 'class="back-to-top"' not in content:
+            print(f"    ❌ [{label}/{fname}] 缺少回到頂部浮動按鈕 (class=\"back-to-top\")")
+            passed = False
+
         # 綱目結構檢查
         if fname == "綱目.md":
-            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+綱目：", content, re.M):
-                print(f"    ❌ [{label}/綱目.md] 缺少 H1 綱目主標題 (# 第X週 綱目：...)")
+            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+綱目\s*$", content, re.M):
+                print(f"    ❌ [{label}/綱目.md] 缺少 H1 綱目主標題 (# 第X週 綱目)")
+                passed = False
+            if not re.search(r"^主題：`[^`\n]+`\s*$", content, re.M):
+                print(f"    ❌ [{label}/綱目.md] 缺少主題行內標籤 (主題：`...`)")
+                passed = False
+            if "(本週讀經.html)" not in content:
+                print(f"    ❌ [{label}/綱目.md] 缺少本週讀經連結 ((本週讀經.html))")
                 passed = False
             if re.search(r"^>\s*\*\*【\s*週.+】\*\*", content, re.M):
                 print(f"    ❌ [{label}/綱目.md] 不應包含每日進度標記 (> **【週X】**)")
                 passed = False
-            if not re.search(rf"^##\s+[{CN_NUM_CHARS}]、\S", content, re.M):
-                print(f"    ❌ [{label}/綱目.md] 缺少第 1 層大點標題 (## 壹、...)")
+            if not re.search(rf"^###\s+[{CN_NUM_CHARS}]、\S", content, re.M):
+                print(f"    ❌ [{label}/綱目.md] 缺少第 1 層大點標題 (### 壹、...)")
                 passed = False
-            if not re.search(rf"^###\s+[{CN_ITEM_NUMS}]+、\S", content, re.M):
-                print(f"    ❌ [{label}/綱目.md] 缺少第 2 層中點標題 (### 一、...)")
+            if not re.search(rf"^####\s+[{CN_ITEM_NUMS}]+、\S", content, re.M):
+                print(f"    ❌ [{label}/綱目.md] 缺少第 2 層中點標題 (#### 一、...)")
                 passed = False
 
-        # 經文匯總檢查
-        if fname == "經文匯總.md":
-            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+經文匯總：", content, re.M):
-                print(f"    ❌ [{label}/經文匯總.md] 缺少 H1 經文匯總主標題 (# 第X週 經文匯總：...)")
+        # 首頁／經文匯總檢查 (index.md)
+        if fname == "index.md":
+            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+經文匯總\s*$", content, re.M):
+                print(f"    ❌ [{label}/index.md] 缺少 H1 經文匯總主標題 (# 第X週 經文匯總)")
+                passed = False
+            if not re.search(r"^主題：`[^`\n]+`\s*$", content, re.M):
+                print(f"    ❌ [{label}/index.md] 缺少主題行內標籤 (主題：`...`)")
+                passed = False
+            if "(本週讀經.html)" not in content:
+                print(f"    ❌ [{label}/index.md] 缺少本週讀經連結 ((本週讀經.html))")
                 passed = False
             for d in DAYS:
-                if f"## {d}" not in content:
-                    print(f"    ❌ [{label}/經文匯總.md] 缺少『## {d}』區塊")
+                expected_h2 = f"## [{d}]({d}.html)"
+                if expected_h2 not in content:
+                    print(f"    ❌ [{label}/index.md] 缺少『{expected_h2}』區塊")
                     passed = False
             if "尚無經文資料" in content:
-                warnings.append(f"[{label}/經文匯總.md] 偵測到來源網站有某日缺少經文資料")
+                warnings.append(f"[{label}/index.md] 偵測到來源網站有某日缺少經文資料")
+
+        # 本週讀經檢查
+        if fname == "本週讀經.md":
+            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+本週讀經\s*$", content, re.M):
+                print(f"    ❌ [{label}/本週讀經.md] 缺少 H1 本週讀經主標題 (# 第X週 本週讀經)")
+                passed = False
+            if not re.search(r"^主題：`[^`\n]+`\s*$", content, re.M):
+                print(f"    ❌ [{label}/本週讀經.md] 缺少主題行內標籤 (主題：`...`)")
+                passed = False
+            if "尚未擷取到本週讀經經文" in content:
+                warnings.append(f"[{label}/本週讀經.md] 尚未擷取到恢復本聖經經文內容")
+            elif not re.search(r"^##\s+\S", content, re.M):
+                print(f"    ❌ [{label}/本週讀經.md] 缺少章節標題 (## <書卷> 第X章)")
+                passed = False
 
         # 每日檔案內容完整性檢查
         if fname in [f"{d}.md" for d in DAYS]:
@@ -774,7 +1334,7 @@ def validate_root_directory(root_dir: Path) -> bool:
             ok, warns = validate_week_directory(w_dir, label)
             all_warnings.extend(warns)
             if ok:
-                print(f"    ✔️ [{w_dir.name}] 8 個 Markdown 檔案全數通過驗證")
+                print(f"    ✔️ [{w_dir.name}] {len(EXPECTED_MD_FILES)} 個 Markdown 檔案全數通過驗證")
             else:
                 passed = False
 
@@ -784,7 +1344,7 @@ def validate_root_directory(root_dir: Path) -> bool:
             print(f"  - {w}")
 
     if passed:
-        print(f"\n✅ 共 {len(series_list)} 個特會、{total_weeks} 個週次（{total_weeks * 8} 個 .md 檔案）通過品質驗證！\n")
+        print(f"\n✅ 共 {len(series_list)} 個特會、{total_weeks} 個週次（{total_weeks * len(EXPECTED_MD_FILES)} 個 .md 檔案）通過品質驗證！\n")
     else:
         print("\n❌ 品質驗證未全數通過，請檢視上方錯誤訊息。\n")
 
@@ -821,6 +1381,18 @@ def run_pipeline(
     series_slug = series_override or parsed["series_slug"]
     week_str = parsed["week_str"]
 
+    # 擷取本週讀經範圍經文（自 line.twgbr.org 恢復本聖經）
+    weekly_reading_sections = []
+    if parsed.get("scripture"):
+        try:
+            print(f"📖 正在自恢復本聖經網站擷取讀經範圍：{parsed['scripture']}")
+            weekly_reading_sections = fetch_weekly_reading_sections(parsed["scripture"])
+            total_verses = sum(len(s["verses"]) for s in weekly_reading_sections)
+            print(f"✅ 成功擷取 {len(weekly_reading_sections)} 章、共 {total_verses} 節讀經經文")
+        except Exception as exc:
+            print(f"⚠️ 擷取本週讀經經文失敗（將以提醒訊息輸出）：{exc}")
+    parsed["weekly_reading_sections"] = weekly_reading_sections
+
     l1_count = sum(1 for e in parsed["outline_entries"] if e["type"] == "l1")
     l2_count = sum(1 for e in parsed["outline_entries"] if e["type"] == "l2")
     l3_count = sum(1 for e in parsed["outline_entries"] if e["type"] == "l3")
@@ -854,20 +1426,24 @@ def run_pipeline(
     week_dir = series_dir / week_str
     week_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. 經文匯總.md
-    (week_dir / "經文匯總.md").write_text(render_verses_summary_md(parsed), encoding="utf-8")
-    print(f"✨ 已輸出: {series_slug}/{week_str}/經文匯總.md")
+    # 1. index.md（該週首頁／經文匯總）
+    (week_dir / "index.md").write_text(render_verses_summary_md(parsed), encoding="utf-8")
+    print(f"✨ 已輸出: {series_slug}/{week_str}/index.md")
 
-    # 2. 綱目.md
+    # 2. 本週讀經.md
+    (week_dir / "本週讀經.md").write_text(render_weekly_reading_md(parsed), encoding="utf-8")
+    print(f"✨ 已輸出: {series_slug}/{week_str}/本週讀經.md")
+
+    # 3. 綱目.md
     (week_dir / "綱目.md").write_text(render_outline_md(parsed), encoding="utf-8")
     print(f"✨ 已輸出: {series_slug}/{week_str}/綱目.md")
 
-    # 3. 週一.md ～ 週六.md
+    # 4. 週一.md ～ 週六.md
     for d in DAYS:
         (week_dir / f"{d}.md").write_text(render_daily_md(parsed, d), encoding="utf-8")
         print(f"✨ 已輸出: {series_slug}/{week_str}/{d}.md")
 
-    # 4. 品質驗證
+    # 5. 品質驗證
     ok = validate_root_directory(root_dir)
     if not ok:
         sys.exit(1)
