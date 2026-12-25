@@ -981,15 +981,17 @@ def _strip_outer_quotes(text: str) -> str:
 
 
 def render_verses_summary_md(data: dict) -> str:
-    """生成『index.md』（該週首頁／經文匯總：精簡 H1 標題、主題標籤、本週讀經連結、每日標題 .html 連結、經文去外層引號）"""
+    """生成『index.md』（該週晨興聖言入口：H1 入口標題、主題標籤、本週讀經與綱目連結、每日標題 .html 連結與經文）"""
     sc = re.sub(r"^讀經[：:]\s*", "", data.get("scripture") or "").strip()
     reading_link = f"讀經：[{sc}](本週讀經.html)" if sc else "讀經：[本週讀經](本週讀經.html)"
     lines = [
-        f"# {data['week_str']} 經文匯總",
+        f"# {data['week_str']} 晨興聖言",
         "",
         f"主題：`{data['main_title']}`",
         "",
         reading_link,
+        "",
+        "綱目：[點擊進入](綱目.html)",
         "",
         "---",
         "",
@@ -1255,16 +1257,19 @@ def validate_week_directory(week_dir: Path, label: str) -> tuple:
                 print(f"    ❌ [{label}/綱目.md] 缺少第 2 層中點標題 (#### 一、...)")
                 passed = False
 
-        # 首頁／經文匯總檢查 (index.md)
+        # 首頁／晨興聖言檢查 (index.md)
         if fname == "index.md":
-            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+經文匯總\s*$", content, re.M):
-                print(f"    ❌ [{label}/index.md] 缺少 H1 經文匯總主標題 (# 第X週 經文匯總)")
+            if not re.search(r"^#\s+第[一二三四五六七八九十0-9]+週\s+晨興聖言\s*$", content, re.M):
+                print(f"    ❌ [{label}/index.md] 缺少 H1 首頁主標題 (# 第X週 晨興聖言)")
                 passed = False
             if not re.search(r"^主題：`[^`\n]+`\s*$", content, re.M):
                 print(f"    ❌ [{label}/index.md] 缺少主題行內標籤 (主題：`...`)")
                 passed = False
             if "(本週讀經.html)" not in content:
                 print(f"    ❌ [{label}/index.md] 缺少本週讀經連結 ((本週讀經.html))")
+                passed = False
+            if "綱目：[點擊進入](綱目.html)" not in content:
+                print(f"    ❌ [{label}/index.md] 缺少綱目入口連結 (綱目：[點擊進入](綱目.html))")
                 passed = False
             for d in DAYS:
                 expected_h2 = f"## [{d}]({d}.html)"

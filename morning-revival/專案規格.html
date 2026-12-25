@@ -1030,7 +1030,7 @@ html {
           <a class="md-toc-link" href="#markdown-" data-target-id="markdown-">三、Markdown 文件格式規範</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#1-indexmd" data-target-id="1-indexmd">1. 該週首頁／經文匯總（<code>index.md</code>）</a>
+          <a class="md-toc-link" href="#1-indexmd" data-target-id="1-indexmd">1. 該週首頁／晨興聖言（<code>index.md</code>）</a>
         </li>
         <li class="md-toc-item md-toc-level-3">
           <a class="md-toc-link" href="#2-md" data-target-id="2-md">2. 本週讀經（<code>本週讀經.md</code>）</a>
@@ -1108,16 +1108,18 @@ html {
 <hr>
 <h2 id="markdown-">三、Markdown 文件格式規範</h2>
 <p>所有 <code>.md</code> 檔案統一採 <strong>UTF-8</strong> 與 <strong>GFM</strong> 語法，標題層級配合 <code>md2html</code> 漢堡選單（僅收錄 <code>H1</code>～<code>H3</code>），並於<strong>全週 9 個檔案文末統一附上右下角浮動「回到頂部（<code>↑</code>）」按鈕</strong>（<code>&lt;a href=&quot;#top&quot; class=&quot;back-to-top&quot; aria-label=&quot;回到頂部&quot; title=&quot;回到頂部&quot;&gt;↑&lt;/a&gt;</code>）。</p>
-<h3 id="1-indexmd">1. 該週首頁／經文匯總（<code>index.md</code>）</h3>
+<h3 id="1-indexmd">1. 該週首頁／晨興聖言（<code>index.md</code>）</h3>
 <ul>
-<li>檔頭採 <code># &lt;第X週&gt; 經文匯總</code>（<code>H1</code>）搭配 <code>主題：`&lt;篇題&gt;`</code>、<code>讀經：[&lt;範圍&gt;](本週讀經.html)</code>（一般段落，不進入漢堡選單 TOC）與 <code>---</code>。</li>
+<li>檔頭採 <code># &lt;第X週&gt; 晨興聖言</code>（<code>H1</code>）搭配 <code>主題：`&lt;篇題&gt;`</code>、<code>讀經：[&lt;範圍&gt;](本週讀經.html)</code>、<code>綱目：[點擊進入](綱目.html)</code>（皆為一般段落，不進入漢堡選單 TOC）與 <code>---</code>。</li>
 <li>每日標題指向對應 <code>.html</code>（<code>## [週一](週一.html)</code> ～ <code>## [週六](週六.html)</code>），由 <code>.md2html.css</code> 自動於右側補上柔和的 <code>→</code> 提示引導點擊；經文移除最外層 <code>『』</code> 引號。</li>
 </ul>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 經文匯總
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="gh"># 第一週 晨興聖言
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">主題：<span class="sb">`雅歌的第一階段—受吸引追求基督以得滿足`</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">讀經：[<span class="nt">歌一1～二7，約十四21、23，二一15～17</span>](<span class="na">本週讀經.html</span>)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">綱目：[<span class="nt">點擊進入</span>](<span class="na">綱目.html</span>)
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">---
 </span></span><span class="line"><span class="cl">
@@ -1255,7 +1257,7 @@ html {
 </span></span></code></pre><h3 id="3-">3. 品管驗證項目</h3>
 <ol>
 <li>每個週次目錄下 <strong>9 個 <code>.md</code> 檔</strong>皆存在、非空，無網站雜訊，且皆包含 <code>class=&quot;back-to-top&quot;</code> 按鈕。</li>
-<li><code>index.md</code> 含 <code># 第X週 經文匯總</code>、主題標籤、<code>(本週讀經.html)</code> 連結與 <code>週一</code>～<code>週六</code> 連結標題。</li>
+<li><code>index.md</code> 含 <code># 第X週 晨興聖言</code>、主題標籤、<code>(本週讀經.html)</code> 連結、<code>綱目：[點擊進入](綱目.html)</code> 與 <code>週一</code>～<code>週六</code> 連結標題。</li>
 <li><code>本週讀經.md</code> 含 <code># 第X週 本週讀經</code>、主題標籤與章節經文（若擷取失敗發出明確警告）。</li>
 <li><code>綱目.md</code> 含 <code># 第X週 綱目</code>、主題標籤、<code>(本週讀經.html)</code> 連結、大點（<code>### 壹、</code>）與中點（<code>#### 一、</code>），且不含 <code>&gt; **【週X】**</code> 標記。</li>
 <li><code>週一.md</code>～<code>週六.md</code> 皆含 <code>H1</code> 篇題與 <code>晨興餧養</code>／<code>信息選讀</code> 區塊（若來源漏填發出明確警告）。</li>
