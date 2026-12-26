@@ -1,11 +1,17 @@
+/* 專案專屬 md2html 樣式設定（.md2html.css）
+ * 1. 本專案底下所有 .md 轉檔時都會自動套用此樣式，不影響其他專案。
+ * 2. 推薦直接執行 "md2html studio" 用網頁互動調整，滿意後一鍵寫入此檔！
+ * 3. 您也可以在下方直接覆寫任何 CSS 變數或標準 CSS 規則。
+ */
+
 /* md2html:studio:start */
 /* 此區塊由 md2html studio 自動管理；您可在結束標記下方自由手寫額外 CSS，不會被覆蓋。 */
 :root {
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   --font-size-base: 24px;
   --font-weight-body: 400;
-  --letter-spacing: 0em;
-  --line-height: 1.75;
+  --letter-spacing: 0.02em;
+  --line-height: 1.8;
   --list-indent: 1.75rem;
   --list-item-gap: 0.35rem;
   --list-marker-size: 1em;
@@ -13,17 +19,17 @@
   --max-width: 860px;
   --paragraph-spacing: 1rem;
   --quote-border-bottom: 0px solid transparent;
-  --quote-border-left-width: 4px;
+  --quote-border-left-width: 5px;
   --quote-border-right: 0px solid transparent;
   --quote-border-top: 0px solid transparent;
-  --quote-font-style: normal;
+  --quote-font-style: italic;
   --quote-mark-content: none;
   --quote-padding-x: 1.25rem;
   --quote-padding-y: 0.75rem;
-  --quote-radius: 6px;
+  --quote-radius: 15px;
   --quote-shadow: none;
   --quote-style: classic;
-  --size-h1: 2rem;
+  --size-h1: 1.5rem;
   --size-h2: 1.5rem;
   --size-h3: 1.25rem;
   --size-h4: 1.1rem;
@@ -46,7 +52,7 @@
   --color-text: #1f2937;
   --list-marker-color: currentColor;
   --quote-bg: #f8fafc;
-  --quote-border-color: #3b82f6;
+  --quote-border-color: #27d01b;
   --quote-text: #1f2937;
 }
 
@@ -69,3 +75,38 @@ html[data-theme="dark"] {
   --quote-text: #e2e8f0;
 }
 /* md2html:studio:end */
+
+
+/* ==== 以下為手寫自訂樣式（studio 不會覆寫）==== */
+
+/* ```xxx``` 寫在同一行時只會產生行內 <code>，不會是 <pre><code> */
+code {
+  font-family: var(--font-mono) !important;
+  background-color: #faf6f9 !important;
+  color: #b91c5c !important;
+  padding: 0.15em 0.4em !important;
+  border-radius: 4px !important;
+}
+
+pre {
+  background-color: #faf6f9 !important;
+  border-radius: 8px !important;
+  overflow-x: auto !important;
+  padding: 12px 16px !important;
+}
+
+pre code {
+  background-color: transparent !important;
+  color: inherit !important;
+  font-size: 16px !important;
+  padding: 0 !important;
+}
+
+html[data-theme="dark"] code {
+  background-color: #2a1f33 !important;
+  color: #f472b6 !important;
+}
+
+html[data-theme="dark"] pre {
+  background-color: #1a1420 !important;
+}

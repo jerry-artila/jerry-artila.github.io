@@ -19,9 +19,6 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&amp;display=swap">
   <style>
 /* md2html 預設樣式表 (v0.3.0)
  * 1. 使用語意化 CSS 變數 (:root) 定義排版、標題、Quote、清單與色彩，方便專案級 .md2html.css 或 Studio 覆寫。
@@ -682,15 +679,20 @@ img {
 }
   </style>
   <style>
+/* 專案專屬 md2html 樣式設定（.md2html.css）
+ * 1. 本專案底下所有 .md 轉檔時都會自動套用此樣式，不影響其他專案。
+ * 2. 推薦直接執行 "md2html studio" 用網頁互動調整，滿意後一鍵寫入此檔！
+ * 3. 您也可以在下方直接覆寫任何 CSS 變數或標準 CSS 規則。
+ */
+
 /* md2html:studio:start */
 /* 此區塊由 md2html studio 自動管理；您可在結束標記下方自由手寫額外 CSS，不會被覆蓋。 */
-
 :root {
-  --font-body: "Iansui", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   --font-size-base: 24px;
   --font-weight-body: 400;
-  --letter-spacing: 0em;
-  --line-height: 1.75;
+  --letter-spacing: 0.02em;
+  --line-height: 1.8;
   --list-indent: 1.75rem;
   --list-item-gap: 0.35rem;
   --list-marker-size: 1em;
@@ -698,19 +700,19 @@ img {
   --max-width: 860px;
   --paragraph-spacing: 1rem;
   --quote-border-bottom: 0px solid transparent;
-  --quote-border-left-width: 4px;
+  --quote-border-left-width: 5px;
   --quote-border-right: 0px solid transparent;
   --quote-border-top: 0px solid transparent;
-  --quote-font-style: normal;
+  --quote-font-style: italic;
   --quote-mark-content: none;
   --quote-padding-x: 1.25rem;
   --quote-padding-y: 0.75rem;
-  --quote-radius: 6px;
+  --quote-radius: 15px;
   --quote-shadow: none;
   --quote-style: classic;
-  --size-h1: 2rem;
+  --size-h1: 1.5rem;
   --size-h2: 1.5rem;
-  --size-h3: 1.3rem;
+  --size-h3: 1.25rem;
   --size-h4: 1.1rem;
   --size-h5: 1rem;
   --size-h6: 0.925rem;
@@ -720,8 +722,8 @@ img {
   --color-bg: #ffffff;
   --color-border: #e5e7eb;
   --color-h1: #0f172a;
-  --color-h2: #5458d9;
-  --color-h3: #606a85;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
   --color-h4: #334155;
   --color-h5: #475569;
   --color-h6: #64748b;
@@ -731,7 +733,7 @@ img {
   --color-text: #1f2937;
   --list-marker-color: currentColor;
   --quote-bg: #f8fafc;
-  --quote-border-color: #3b82f6;
+  --quote-border-color: #27d01b;
   --quote-text: #1f2937;
 }
 

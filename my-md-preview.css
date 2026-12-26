@@ -1,0 +1,373 @@
+/* =========================================================
+ * my-md-preview.css
+ * 參考已統一的專案樣式表（group-meeting / morning-revival / 宗教哲學 的
+ * .md2html.css，以 morning-revival 為基準）與 md2html v0.3.0 預設樣式表，
+ * 在 VS Code 內建 Markdown 預覽（markdown.styles）中
+ * 儘可能重現 md2html 產出的 HTML 外觀。
+ * 固定使用淺色主題，即使 VS Code 是暗色模式也維持亮色配色。
+ * ========================================================= */
+
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-weight-body: 400;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-size-base: 24px;
+  --font-scale: 1;
+  --max-width: 860px;
+  --line-height: 1.8;
+  --letter-spacing: 0.02em;
+  --paragraph-spacing: 1rem;
+
+  /* 清單（List）變數 */
+  --list-style-type: disc;
+  --list-marker-color: currentColor;
+  --list-marker-size: 1em;
+  --list-indent: 1.75rem;
+  --list-item-gap: 0.35rem;
+
+  /* 標題尺寸 */
+  --size-h1: 1.5rem;
+  --size-h2: 1.5rem;
+  --size-h3: 1.25rem;
+  --size-h4: 1.1rem;
+  --size-h5: 1rem;
+  --size-h6: 0.925rem;
+
+  /* 引用區塊（Quote）變數 */
+  --quote-bg: #f8fafc;
+  --quote-text: #1f2937;
+  --quote-border-color: #27d01b;
+  --quote-border-top: 0px solid transparent;
+  --quote-border-right: 0px solid transparent;
+  --quote-border-bottom: 0px solid transparent;
+  --quote-border-left-width: 5px;
+  --quote-radius: 15px;
+  --quote-shadow: none;
+  --quote-padding-y: 0.75rem;
+  --quote-padding-x: 1.25rem;
+  --quote-font-style: italic;
+  --quote-style: classic;
+  --quote-mark-content: none;
+  --quote-mark-color: rgba(59, 130, 246, 0.28);
+
+  /* 亮色色彩系統 */
+  --color-bg: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-link: #2563eb;
+  --color-link-hover: #1d4ed8;
+  --color-code-bg: #faf6f9;
+  --color-code-text: #b91c5c;
+  --color-pre-bg: #faf6f9;
+  --color-table-header-bg: #f1f5f9;
+  --color-table-stripe-bg: #f8fafc;
+  --color-h1: #0f172a;
+  --color-h2: #1e3a8a;
+  --color-h3: #1d4ed8;
+  --color-h4: #334155;
+  --color-h5: #475569;
+  --color-h6: #64748b;
+}
+
+/* 固定使用淺色主題（不跟隨 VS Code 暗色模式，對應 .md2html.css 的亮色設定） */
+html {
+  font-size: calc(var(--font-size-base) * var(--font-scale, 1)) !important;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: #ffffff !important;
+}
+
+/* 文章主體：md2html 用 main.md-content 置中 860px，這裡改套在 body 上 */
+body {
+  margin: 0 auto !important;
+  max-width: var(--max-width);
+  padding: 2rem 1.25rem 4rem !important;
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height) !important;
+  letter-spacing: var(--letter-spacing);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 標題樣式 */
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.3;
+  scroll-margin-top: 72px;
+}
+
+body h1 {
+  margin-top: 0;
+  color: var(--color-h1) !important;
+  font-size: var(--size-h1);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border) !important;
+}
+
+body h2 {
+  color: var(--color-h2) !important;
+  font-size: var(--size-h2);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+body h3 {
+  color: var(--color-h3) !important;
+  font-size: var(--size-h3);
+}
+
+body h4 {
+  color: var(--color-h4) !important;
+  font-size: var(--size-h4);
+}
+
+body h5 {
+  color: var(--color-h5) !important;
+  font-size: var(--size-h5);
+}
+
+body h6 {
+  color: var(--color-h6) !important;
+  font-size: var(--size-h6);
+}
+
+/* 段落、連結與分隔線 */
+body p {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+}
+
+body a {
+  color: var(--color-link) !important;
+  text-decoration: none;
+}
+
+body a:hover {
+  color: var(--color-link-hover) !important;
+  text-decoration: underline;
+}
+
+body hr {
+  border: 0 !important;
+  border-top: 1px solid var(--color-border) !important;
+  margin: 2rem 0;
+}
+
+/* 清單 */
+body ul,
+body ol {
+  margin-top: 0;
+  margin-bottom: var(--paragraph-spacing);
+  padding-left: var(--list-indent) !important;
+}
+
+body ul {
+  list-style-type: var(--list-style-type);
+}
+
+body li {
+  margin-bottom: var(--list-item-gap);
+}
+
+body li::marker {
+  color: var(--list-marker-color);
+  font-size: var(--list-marker-size);
+}
+
+body li > p {
+  margin-bottom: 0.4rem;
+}
+
+/* 引用區塊 */
+body blockquote {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x) !important;
+  background-color: var(--quote-bg) !important;
+  color: var(--quote-text) !important;
+  border-top: var(--quote-border-top);
+  border-right: var(--quote-border-right);
+  border-bottom: var(--quote-border-bottom);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color) !important;
+  border-radius: var(--quote-radius) !important;
+  box-shadow: var(--quote-shadow);
+  font-style: var(--quote-font-style);
+}
+
+body blockquote::before {
+  content: var(--quote-mark-content);
+  position: absolute;
+  top: -0.15rem;
+  left: 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  line-height: 1;
+  font-style: normal;
+  color: var(--quote-mark-color);
+  pointer-events: none;
+}
+
+body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行內程式碼與程式碼區塊
+ * ```xxx``` 寫在同一行時只會產生行內 <code>，不會是 <pre><code> */
+body code {
+  font-family: var(--font-mono) !important;
+  font-size: 0.9em;
+  letter-spacing: 0;
+  padding: 0.15em 0.4em !important;
+  background-color: var(--color-code-bg) !important;
+  color: var(--color-code-text) !important;
+  border-radius: 4px !important;
+}
+
+body pre {
+  margin: 1.25rem 0;
+  padding: 12px 16px !important;
+  background-color: var(--color-pre-bg) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+body pre code {
+  padding: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 16px !important;
+}
+
+/* 表格 */
+body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body thead th {
+  background-color: var(--color-table-header-bg) !important;
+  font-weight: 700;
+  text-align: left;
+}
+
+body th,
+body td {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-border) !important;
+  vertical-align: top;
+}
+
+body tbody tr:nth-child(even) {
+  background-color: var(--color-table-stripe-bg) !important;
+}
+
+/* 圖片 */
+body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* 數學公式區塊（兼顧手機大字閱讀不撐爆版面） */
+body .math-display {
+  margin: 1.25rem 0;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+body .math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+/* 手機窄螢幕自適應 */
+@media (max-width: 640px) {
+  body {
+    padding: 1.25rem 1rem 3.5rem !important;
+  }
+
+  body blockquote {
+    padding: var(--quote-padding-y) min(var(--quote-padding-x), 1.5rem) !important;
+  }
+}
+
+/* 列印（如 VS Code 的 Print 擴充功能）也比照畫面樣式，但字級與行距較緊湊 */
+@media print {
+  :root {
+    --font-size-base: 12pt;
+    --line-height: 1.5;
+    --paragraph-spacing: 0.5rem;
+    --list-item-gap: 0.15rem;
+    --size-h1: 1.5rem;
+    --size-h2: 1.4rem;
+    --size-h3: 1.2rem;
+    --size-h4: 1.05rem;
+    --size-h5: 1rem;
+    --size-h6: 0.9rem;
+  }
+
+  html,
+  body {
+    /* 讓底色與色塊在列印時完整輸出，不要被印表機白化 */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: #ffffff !important;
+    color: var(--color-text) !important;
+  }
+
+  body {
+    max-width: var(--max-width) !important;
+    padding: 0 !important;
+  }
+
+  body pre code {
+    font-size: 0.875em !important;
+  }
+
+  body h1,
+  body h2,
+  body h3,
+  body h4,
+  body h5,
+  body h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  body pre,
+  body blockquote,
+  body table,
+  body img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
